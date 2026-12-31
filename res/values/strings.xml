@@ -75,7 +75,6 @@
     <string name="sec_accessibility">Accessibility settings</string>
     <string name="sec_feedback">Feedback</string>
     <string name="sec_about">About</string>
-    <string name="language_note">Question text is in English in this first build. Malayalam, Hindi and Tamil translations of the app labels will be added in a later update.</string>
     <string name="lang_english">English</string>
     <string name="lang_malayalam">Malayalam</string>
     <string name="lang_hindi">Hindi</string>
@@ -199,13 +198,11 @@ Some phones pause apps that are in the background, which can stop a test clock. 
     <string name="reset_confirm">Reset</string>
     <string name="reset_done">The test in progress has been cleared.</string>
     <string name="reset_nothing">There is no test in progress.</string>
-    <string name="about_source_title">Where the questions come from</string>
-    <string name="about_source_body">This app has 1500 number series questions.\n\n1005 of them are real questions from previous year papers: SSC CGL, SSC CHSL, SSC MTS, SSC CPO, SSC Stenographer, SSC GD Constable, SSC Selection Post, RRB NTPC, RRB Group D, RRB ALP, IBPS PO, IBPS Clerk, SBI PO, SBI Clerk, LIC Assistant, and UPSC Civil Services Prelims CSAT. The papers range from 2015 to 2026.\n\nThe other 495 questions were written by us at the same difficulty, because these exams do not contain enough number series questions in this format to reach 1500. They are not taken from any paper.\n\nEvery answer was worked out by solving the pattern. Where a paper\'s printed answer key disagreed with the pattern, the question was left out rather than patched.\n\nDifficulty: 128 easy, 791 medium and 581 hard.</string>
     <string name="test_state_stale">The saved test is no longer available. Start a new test.</string>
     <string name="loading_questions">Loading questions</string>
     <string name="load_failed">The questions could not be loaded. Please reinstall the app.</string>
     <string name="about_version">Version %1$s, build %2$d</string>
-    <string name="about_app_body">Number Series by Afsal is practice for number series questions in SSC, RRB, IBPS, SBI, LIC and UPSC exams.\n\nIt has %5$d questions, each with four options, one correct answer and a short explanation that shows the working.\n\nThe questions come from previous year papers of those exams, from %1$d to %2$d: %3$d of them are real questions from those papers, and %4$d were written for this app at the same level.\n\nThe app works in English, Malayalam, Hindi and Tamil. You can change the language in Settings.\n\nEverything works with TalkBack. The question is read first, then the four options, then the buttons. The text is large, the buttons are large and the contrast is high. Text size can be increased in Settings.\n\nThe app works without internet. Your settings, your place in practice and any test in progress are kept on this phone, and nothing is sent anywhere.</string>
+    <string name="about_app_body">Number Series by Afsal is practice for number series questions in SSC, RRB, IBPS, SBI, LIC and UPSC exams.\n\nIt has %5$d questions, each with four options, one correct answer and a short explanation that shows the working.\n\nThe questions come from previous year papers of those exams, from %1$d to %2$d: %3$d of them are real questions from those papers, and %4$d were written for this app at the same level.\n\nThe app works in English, Malayalam, Hindi, Tamil and Kannada. You can change the language in Settings.\n\nEverything works with TalkBack. The question is read first, then the four options, then the buttons. The text is large, the buttons are large and the contrast is high. Text size can be increased in Settings.\n\nThe app works without internet. Your settings, your test history and any test in progress are kept on this phone, and nothing is sent anywhere.</string>
     <string name="menu_test_series">Test series</string>
     <string name="menu_practice_mode">Practice mode</string>
     <string name="settings_intro">Settings holds every choice in the app. Each item opens its own screen, and the back button brings you back to the list.</string>
@@ -266,4 +263,6 @@ Some phones pause apps that are in the background, which can stop a test clock. 
     <string name="summary_time">Total time: %1$s</string>
     <string name="practice_finish">Finish</string>
     <string name="lang_kannada">Kannada</string>
+    <!-- The launcher label: never translated, so the app keeps its place in the app drawer -->
+    <string name="app_label" translatable="false">Number Series by Afsal</string>
 </resources>

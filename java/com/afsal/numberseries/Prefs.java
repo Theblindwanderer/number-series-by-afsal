@@ -54,8 +54,8 @@ public class Prefs {
     public int wrongSound() { return sp.getInt(K_WRONG_SOUND, 1); }
     public void setWrongSound(int v) { sp.edit().putInt(K_WRONG_SOUND, v).apply(); }
 
-    // 3 is Chime in Sounds.TIMER_RES; his chosen default for the timer
-    public int timerSound() { return sp.getInt(K_TIMER_SOUND, 3); }
+    // 1 is Beep in Sounds.TIMER_RES: the timer must sound different from a correct answer
+    public int timerSound() { return sp.getInt(K_TIMER_SOUND, 1); }
     public void setTimerSound(int v) { sp.edit().putInt(K_TIMER_SOUND, v).apply(); }
 
     public boolean shuffle() { return sp.getBoolean(K_SHUFFLE, true); }

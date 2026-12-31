@@ -1,0 +1,169 @@
+NUMBER SERIES BY AFSAL - HANDOVER NOTE
+======================================
+Release:     1.14
+VersionCode: 16
+Package:     com.afsal.numberseries
+Built:       2026-12-31
+Signed with: keystore.jks, alias numberseries
+APK:         NumberSeries-by-Afsal-1.14.apk (973790 bytes)
+Runs on:     Android 10 (API 29) and up, targets Android 14 (API 34)
+Languages:   English, Malayalam, Hindi, Tamil, Kannada, complete for the interface and
+             the questions
+Questions:   2000 per language, five banks inside the APK
+
+WHAT IS IN THIS PACK
+  NumberSeries-by-Afsal-1.14.apk          the signed app, ready to install
+  numberseries-1.14-source.zip            the full source tree, buildable
+  numberseries-1.14-signing.zip           the keystore and its password (PRIVATE)
+  questions_en.json, questions_ml.json,
+  questions_hi.json, questions_ta.json,
+  questions_kn.json                       the five banks exactly as shipped
+  NumberSeries-handover-1.14.txt          this note
+  NumberSeries-blueprint-1.14.txt         the reusable specification, for building a
+                                          sibling app on another reasoning topic
+
+WHAT CHANGED IN 1.14
+  The launcher label is fixed in English
+  - The name under the icon now always reads "Number Series by Afsal", whatever language
+    the phone is in. It was coming from app_name, which is translated, so on a phone set to
+    Malayalam, Hindi, Tamil or Kannada the icon's name changed with it, and a translated
+    name moves the app's place in the alphabet of the app drawer.
+  - The two uses are split: app_label is the launcher label, English only and marked not
+    translatable; app_name stays translated and still titles the home screen and the About
+    screen in the chosen language. The manifest now points the application and the launch
+    activity at app_label.
+
+WHAT CHANGED IN 1.13
+  Kannada, a complete fifth language
+  - res/values-kn/strings.xml: all 253 interface strings, translated.
+  - assets/questions_kn.json: 2000 questions, the same ids in the same order as English,
+    with the question and the working in Kannada. Options, answer indexes, difficulty and
+    pattern type are identical to the English bank.
+  - The language picker lists English, Malayalam, Hindi, Tamil, Kannada, and the Kannada
+    entry reads ಕನ್ನಡ in its own picker.
+  Sounds
+  - The timer default sound goes back to Beep, so the three defaults are Chime for a
+    correct answer, Buzz for a wrong one and Beep for the timer. Vibration stays on by
+    default with them, under the one "Sound and vibration" tick.
+  Text corrections
+  - language_note is gone from all five languages. It still said only Malayalam, Hindi and
+    Tamil translations were coming in a later update, which stopped being true, and it was
+    no longer shown anywhere.
+  - The About text now names five languages, in all five languages.
+  - The About text said "your settings, your place in practice and any test in progress are
+    kept on this phone". Practice no longer keeps a place, so that clause now reads "your
+    test history", which is what the app actually keeps.
+  - about_source_body and about_source_title are removed. They were an older About text,
+    never shown, and about_source_body carried a hard-coded 1500 questions. The About text
+    that is shown (about_app_body) is driven entirely by five placeholders filled from the
+    loaded bank: questions, first paper year, last paper year, questions from papers, and
+    questions written for the app. Nothing in it is typed by hand.
+
+WHAT WAS REPLACED OR TAKEN OUT
+  - The timer default changed from Chime to Beep (it had been changed to Chime in 1.12 at
+    his request, then changed back when he decided the timer should sound different from a
+    correct answer).
+  - language_note, about_source_body and about_source_title were removed. Everything else
+    that is unused but still in the files is listed at the end of this note.
+  - The launcher label no longer comes from app_name. It has its own string now, so the
+    name under the icon no longer changes with the phone's language.
+
+WHAT IS STILL OPEN
+  - No Android device or emulator is available in the build workspace, so the APK was not
+    installed or opened. Everything below was checked by reading the signed package and by
+    running the app's own code outside it. Nothing about how the app sounds has been heard
+    on a phone.
+  - Three translated labels were composed by me in 1.10 and have never been confirmed by
+    the translator: Language settings, Accessibility settings, and Current question.
+  - The Kannada name of the language in the Malayalam, Hindi and Tamil pickers (കന്നഡ,
+    कन्नड़, கன்னடம்) and the Kannada addition to the About language list in those three
+    languages were composed by me on the same pattern; the translator should confirm them.
+  - app_label is English only by design, so it is the one string with no translations. A
+    language check that counts strings per locale will always report it as missing; that is
+    correct, not a gap.
+  - The history file has no migration path yet: a future version that changes the fields
+    must keep reading the old file. Fields are read with defaults, so an older file loads.
+  - Still in the files but not shown anywhere, kept in case they are wanted again:
+    sec_permissions and the perm_* strings, level_bank_info, questions_in_level,
+    howto_new_title and howto_new_body, vibration, and the old practice place keys.
+
+WHERE EACH FILE LIVES
+  Source (public):      numberseries-1.14-source.zip
+      AndroidManifest.xml                 package, versionCode 16, versionName 1.14
+      build.sh                            the whole build, six steps
+      check-bank.py                       structural check for a bank
+      README.txt                          what the tree is
+      res/values/strings.xml              English interface, 254 strings
+      res/values-ml|hi|ta|kn/strings.xml  the four translations
+      res/layout/                         activity_main, activity_practice,
+                                          activity_test, activity_result, activity_panel
+      res/drawable/                       button and option shapes
+      res/raw/                            thirteen sounds, 4 to 11 KB each
+      assets/questions_*.json             the five banks, 2000 each
+      java/com/afsal/numberseries/        the app code, 32 files
+  Signing (PRIVATE):    numberseries-1.14-signing.zip
+      keystore.jks, ks.pass, README.txt
+
+HOW TO BUILD
+  Needs a JDK 17 and the Android SDK with platform android-34 and build-tools 34.0.0.
+      unzip numberseries-1.14-source.zip
+      cp keystore.jks ks.pass numberseries-1.14/       (only for a signed build)
+      cd numberseries-1.14
+      SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
+  build.sh runs:
+      1. aapt2 compile --dir res -o build/res.zip
+      2. aapt2 link ... --min-sdk-version 29 --target-sdk-version 34
+           --version-code 16 --version-name 1.14 -A assets
+      3. javac -source 8 -target 8 -bootclasspath android.jar -d build/classes
+      4. d8 --release --min-api 29 --output build/dex
+      5. zip the dex into the APK, then zipalign -f 4
+      6. apksigner sign --ks keystore.jks --ks-key-alias numberseries --ks-pass file:ks.pass
+  The script stops if javac reports an error and stops if the dex comes out without
+  MainActivity, so a half-built APK cannot be signed by accident.
+
+HOW TO SIGN
+  Keystore:   keystore.jks (JKS, RSA 2048, validity 10950 days)
+  Alias:      numberseries
+  Password:   the first line of ks.pass
+  Certificate: CN=Number Series by Afsal, O=Afsal, L=Kerala, C=IN
+  SHA-256: bde35bfccb30302764f3bac2337437238ed479c8597a44536d56d2634848114e
+  SHA-1:   152f70a4e4fe933ddb92136852158bd4fb1d8a01
+  apksigner signs v1, v2 and v3. If the keystore or the password is lost, no further
+  version can be installed over an installed one: Android only accepts an update signed
+  with the same key. Keep a copy that is not the public repository and not only one laptop.
+
+WHAT A FUTURE BUILD MUST NOT FORGET
+  - The launcher label is app_label, English only and not translatable. Do not point the
+    manifest back at app_name: a localized label moves the app in the app drawer. app_name
+    stays translated for the screens.
+  - Bump versionCode and versionName in AndroidManifest.xml AND in build.sh. The aapt2
+    link flags do not override the manifest attributes, so both must change together.
+  - Keep the five string files in step: same names, same placeholders. A missing name falls
+    back to English, which is how an untranslated label would show up.
+  - The banks are assets/questions_<lang>.json and are never edited at runtime. Series
+    commas and the spoken "question mark" are applied when the text is shown, not stored.
+  - A test must never reveal whether an answer was right before the test ends, and must
+    never offer a hint. Hints belong in practice only.
+  - Practice is a set, not the whole bank: it is built on the start screen from the count
+    and the order, and a new set is built on every start.
+  - The practice clock counts only time on screen: stop it in onPause, stop it before the
+    summary, and carry the elapsed seconds and the session through onSaveInstanceState.
+  - The history keeps 50 records, newest first, and stores no question text. Anything added
+    to the record must stay readable by the loader (fields are read with defaults).
+  - About the app builds its numbers from the loaded bank (2000 questions, 1096 from
+    papers, 904 written for the app, papers from 2015 to 2026 in this release). Nothing
+    in that text is typed by hand.
+  - The default sounds are Chime for a correct answer, Buzz for a wrong one, Beep for the
+    timer, and the timer must stay different from the correct sound.
+  - Accessibility rules used throughout: buttons at least 56 dp, no maxLines or
+    ellipsize anywhere, focus moves to the explanation, to the hint and to a question
+    opened from the palette, and on the test screen the top bar is last in the reading
+    order.
+  - The sounds are generated files in res/raw, so no licensing attaches to them.
+
+WHAT MUST NEVER GO INTO A PUBLIC REPOSITORY
+  keystore.jks and ks.pass. Together they let anyone sign a fake update that Android will
+  accept over the real app. They belong in the signing zip only, never in the source zip,
+  never in a git repository that is public or shared.
+  Nothing else in this pack is secret. The question banks are the app's own content;
+  whether they are published is a choice about the content, not about security.

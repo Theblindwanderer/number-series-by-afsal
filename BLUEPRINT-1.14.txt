@@ -1,6 +1,6 @@
 NUMBER SERIES BY AFSAL - BLUEPRINT
 ==================================
-A reusable specification of the app as built in version 1.12 (versionCode 14), written
+A reusable specification of the app as built in version 1.14 (versionCode 16), written
 for whoever builds the next app on the same pattern. It describes the design, not the
 history: read it as the rules a sibling app should follow, with a section at the end
 saying what carries over unchanged and what is specific to number series.
@@ -19,6 +19,13 @@ CHANGE RECORD
         ends in a practice summary. Practice no longer remembers his place, and the practice
         order list is now its own list. Practice settings gained the count. Kannada added as
         a fifth language choice, with its files still to come.
+  1.13  Kannada complete: its interface strings and its 2000 questions, so five languages
+        ship in full. Timer default back to Beep, the stale language_note and the old
+        hard-coded about_source strings removed, and the About text corrected to five
+        languages and to what the app really keeps on the phone.
+  1.14  The launcher label split out of app_name into app_label, English only and never
+        translated, so the name under the icon does not move with the phone's language.
+        app_name stays translated for the screens.
 
 
 1. WHAT THE APP IS
@@ -83,9 +90,11 @@ setting scales everything on every screen.
 
 2.3 Language settings
   What is on it: heading, then five radio choices: English, Malayalam, Hindi, Tamil,
-  Kannada. A language whose files are not in the build yet is still listed: choosing it
-  shows the English interface and a dialog saying the translations are not in this build
-  yet, so a half-translated language can never look broken.
+  Kannada, each named in its own language. The app's own name under the icon is not one of
+  the things a language changes: see the label rule in section 5. All five are complete in this release. A
+  language whose files are not in a future build is still listed: choosing it shows the
+  English interface and a dialog saying the translations are not in this build yet, so a
+  half-translated language can never look broken.
   What it does: choosing one switches the interface and the question language at once.
   No restart: the screen rebuilds itself in the new language, and every other screen in
   the back stack does the same when it comes back to the front.
@@ -148,7 +157,9 @@ setting scales everything on every screen.
   settings.
   The body says what the app is, how many questions it holds, where they come from, the
   year range of the papers, how many are real paper questions and how many were written
-  for the app, that it works in four languages, and how it behaves with TalkBack. Every
+  for the app, that it works in five languages, what the app keeps on the phone (settings,
+  test history, a test in progress, nothing sent anywhere), and how it behaves with
+  TalkBack. Every
   number in it is computed from the loaded bank at the moment the screen opens; none of
   it is typed by hand. In this release: 2000 questions, 1096 from papers, 904 written for
   the app, papers from 2015 to 2026.
@@ -471,6 +482,11 @@ These are rules for any sibling app, not preferences:
     offers a hint: help belongs where the point is learning, not where the point is
     measuring.
   - A language change applies at once, on every screen, with no restart.
+  - The launcher label is fixed: one string, English only, marked not translatable, and the
+    manifest points both the application and the launch activity at it. Everything inside
+    the app can be translated, including the app's name on the home and About screens. A
+    translated label moves the app's place in the alphabet of the app drawer, which a blind
+    user navigates by position and by name.
   - Settings rows that are all buttons do not each announce the word "button"; they are
     still focusable, clickable and announced with the action hint.
   - The same information is never carried by colour alone: every colour-coded state also
@@ -509,7 +525,7 @@ These are rules for any sibling app, not preferences:
 
 6.2 The banks
   One file per language in assets: questions_en.json, questions_ml.json,
-  questions_hi.json, questions_ta.json, and questions_kn.json when Kannada lands.
+  questions_hi.json, questions_ta.json and questions_kn.json, 2000 questions each.
   English is the object form {"questions": [...]}; the three translations are bare arrays.
   The loader accepts both
   shapes. The file name is derived from the chosen language, and if a translation is
@@ -548,8 +564,8 @@ These are rules for any sibling app, not preferences:
 7.2 Version numbers
   Package name: com.afsal.numberseries. Key alias: numberseries.
   versionCode increases by one on every release and is never reused: 1.8 was 10, 1.9 was
-  11, 1.10 was 12, 1.11 was 13, 1.12 is 14. versionName is the number the user sees and
-  follows major.minor.
+  11, 1.10 was 12, 1.11 was 13, 1.12 was 14, 1.13 was 15, 1.14 is 16. versionName is the
+  number the user sees and follows major.minor.
   Both live in AndroidManifest.xml, and build.sh passes the same values to aapt2 link. The
   link flags do not override attributes already set in the manifest, so the two must be
   changed together, and the APK file name should carry the version name.
@@ -600,8 +616,9 @@ Copy as is, because none of it is about number series:
     and time instead of a score.
   - The settings shape: a list of categories, each on its own screen, saved on tap, with
     labels spoken before their choices.
-  - The four-language resource layout, the loader with English fallback, and applying a
-    language change without a restart.
+  - The five-language resource layout, the loader with English fallback, applying a
+    language change without a restart, and the split between the untranslated launcher
+    label and the translated name used on screens.
   - The build: aapt2, javac, d8, zipalign, apksigner, the javac and MainActivity guards,
     and the version and signing policy.
   - The whole of section 5, the accessibility rules.

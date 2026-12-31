@@ -12,8 +12,10 @@ copy both of them into this folder first (build.sh reads them from here).
 Build:
     SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
 
-Languages: English, Malayalam, Hindi, Tamil are complete. Kannada is listed in the
-language picker; add res/values-kn/strings.xml and assets/questions_kn.json to fill it in.
+Languages: English, Malayalam, Hindi, Tamil and Kannada, complete for the interface
+(res/values*) and the questions (assets/questions_*.json), 2000 questions each.
+The launcher label is app_label, English only and never translated, so the app keeps
+its place in the app drawer. app_name is the translated name used on the screens.
 
 See the handover note and the blueprint that came with this release for versions,
 changes, the full build and signing steps, and the design rules.
@@ -23,7 +25,7 @@ Layout:
     build.sh                   aapt2 -> javac -> d8 -> zipalign -> apksigner
     check-bank.py              structural check for a question bank
     res/values/strings.xml     English interface
-    res/values-ml|hi|ta/       Malayalam, Hindi, Tamil interface
+    res/values-ml|hi|ta|kn/    the four translations
     res/layout, res/drawable, res/raw   screens, shapes, the thirteen sounds
-    assets/questions_*.json    the question banks, 2000 questions each
+    assets/questions_*.json    the five question banks, 2000 questions each
     java/com/afsal/numberseries/        the app code
