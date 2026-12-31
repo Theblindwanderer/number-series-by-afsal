@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.afsal.numberseries"
-    android:versionCode="12"
-    android:versionName="1.10">
+    android:versionCode="14"
+    android:versionName="1.12">
 
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -25,11 +25,14 @@
         <activity android:name=".TestActivity" android:exported="false" android:label="@string/menu_test" />
         <activity android:name=".ResultActivity" android:exported="false" android:label="@string/result_title" />
         <activity android:name=".PracticeStartActivity" android:exported="false" android:label="@string/menu_practice_mode" />
+        <activity android:name=".PracticeSummaryActivity" android:exported="false" android:label="@string/practice_summary_title" />
         <activity android:name=".HowToActivity" android:exported="false" android:label="@string/sec_how_to_use" />
         <activity android:name=".HowToSectionActivity" android:exported="false" android:label="@string/sec_how_to_use" />
         <activity android:name=".SettingsActivity" android:exported="false" android:label="@string/menu_settings" />
         <activity android:name=".SettingsSectionActivity" android:exported="false" android:label="@string/menu_settings" />
         <activity android:name=".FeedbackActivity" android:exported="false" android:label="@string/menu_feedback" />
         <activity android:name=".AboutActivity" android:exported="false" android:label="@string/menu_about" />
+        <activity android:name=".HistoryActivity" android:exported="false" android:label="@string/history_title" />
+        <activity android:name=".HistoryDetailActivity" android:exported="false" android:label="@string/history_title" />
     </application>
 </manifest>

@@ -88,10 +88,10 @@ public class Report {
                 }
             }
             if (fastType != null) {
-                out.add(c.getString(R.string.rep_fastest, name(c, fastType), Math.round(fastAvg)));
+                out.add(c.getString(R.string.rep_fastest, typeName(c, fastType), Math.round(fastAvg)));
             }
             if (slowType != null && !slowType.equals(fastType)) {
-                out.add(c.getString(R.string.rep_slowest, name(c, slowType), Math.round(slowAvg)));
+                out.add(c.getString(R.string.rep_slowest, typeName(c, slowType), Math.round(slowAvg)));
             }
         }
 
@@ -106,7 +106,7 @@ public class Report {
                 }
             }
             if (worst != null && worstWrong >= 2) {
-                out.add(c.getString(R.string.rep_wrong_type, name(c, worst)));
+                out.add(c.getString(R.string.rep_wrong_type, typeName(c, worst)));
             }
         }
 
@@ -116,7 +116,7 @@ public class Report {
             Stat st = e.getValue();
             if (st.n >= 3 && st.wrong == 0 && steady.length() < 60) {
                 if (steady.length() > 0) steady.append(", ");
-                steady.append(name(c, e.getKey()));
+                steady.append(typeName(c, e.getKey()));
             }
         }
         if (steady.length() > 0) {
@@ -142,7 +142,7 @@ public class Report {
         return out;
     }
 
-    private static String name(Context c, String patternType) {
+    public static String typeName(Context c, String patternType) {
         if (patternType == null) return c.getString(R.string.pt_mixed);
         String t = patternType.trim().toLowerCase();
         if (t.equals("increasing difference")) return c.getString(R.string.pt_increasing_difference);

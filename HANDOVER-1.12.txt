@@ -1,0 +1,167 @@
+NUMBER SERIES BY AFSAL - HANDOVER NOTE
+======================================
+Release:     1.12
+VersionCode: 14
+Package:     com.afsal.numberseries
+Built:       2026-12-31
+Signed with: keystore.jks, alias numberseries
+APK:         NumberSeries-by-Afsal-1.12.apk (813976 bytes)
+Runs on:     Android 10 (API 29) and up, targets Android 14 (API 34)
+Languages:   English, Malayalam, Hindi, Tamil, and Kannada listed as a fifth. Kannada
+             has no translation in this build yet: choosing it shows English with a
+             message saying so. The other four are complete.
+Questions:   2000 per language, four banks inside the APK
+
+This is the archive milestone: the version published to GitHub and Drive.
+
+WHAT IS IN THIS PACK
+  NumberSeries-by-Afsal-1.12.apk          the signed app, ready to install
+  numberseries-1.12-source.zip            the full source tree, buildable
+  numberseries-1.12-signing.zip           the keystore and its password (PRIVATE)
+  questions_en.json, questions_ml.json,
+  questions_hi.json, questions_ta.json    the four banks exactly as shipped
+  NumberSeries-handover-1.12.txt          this note
+  NumberSeries-blueprint-1.12.txt         the reusable specification, for building a
+                                          sibling app on another reasoning topic
+
+WHAT CHANGED IN 1.12
+  Practice rebuilt
+  - Choosing Practice mode no longer loads all 2000 questions. It opens a start screen with
+    two choices and one button: the order, and how many questions in the set (10, 20, 25,
+    30, 35, 40). Start practice builds the set and opens question 1.
+  - The six practice orders are: easy to hard, hard to easy, easy questions only, medium
+    questions only, hard questions only, and shuffle. This is a different list from the
+    test orders, which stay as they were.
+  - The set is built from a share of each difficulty for easy to hard and hard to easy, and
+    from the one level for the three single level orders. If a level has fewer questions
+    than asked for, the set is as large as that level allows.
+  - A new set is built every time Start practice is pressed. Practice no longer resumes
+    where it left off; Reset clears the set, returns to question 1 and restarts the clock.
+  - Practice has no countdown, but an elapsed clock counts up at the top of the screen. It
+    stops while the app is in the background, stops when the set ends, and survives a
+    rotation without resetting. A rotation keeps the questions, the answers and the clock.
+  - On the last question the Next button reads Finish. Pressing it opens a summary: how many
+    questions were attempted out of the set, and the total time taken. No right or wrong
+    totals, because in practice every question is cleared before he moves on.
+  - Practice settings gains the question count and uses the six practice orders, sharing the
+    same saved values as the start screen, so the two can never disagree.
+  Sounds and vibration
+  - Vibration was already on by default and still is, with one tick, "Sound and vibration",
+    covering the sounds and the buzz together. No change was needed there.
+  - The defaults on a fresh install are now his choice: Chime for a correct answer, Buzz for
+    a wrong one, and Chime for the timer, which changed from Beep in this build. He was told
+    the timer now sounds the same as a correct answer and may change his mind.
+  Kannada
+  - Kannada is now a fifth choice in the language picker. Until its files arrive, choosing
+    it shows the English interface and the English questions, and a message says the
+    translations are not in this build yet. Nothing else changes for the four languages
+    that are complete.
+  - The picker lists English, Malayalam, Hindi, Tamil, Kannada. A Kannada bank would go in
+    as assets/questions_kn.json and a Kannada interface as res/values-kn/strings.xml; the
+    app already falls back safely while either is missing.
+  Strings
+  - 256 string names in English, 255 of them in each of the other three languages, none
+    missing, none empty, placeholders identical. The only English-only name is lang_kannada,
+    the name of the language in the picker. The seven new practice strings came from the
+    translator.
+
+WHAT WAS REPLACED OR TAKEN OUT
+  - Practice used to show the whole bank in one order and remember his place between visits.
+    Both are gone, replaced by the set built on the start screen.
+  - The practice start screen no longer says the choices are changed in Settings; they are
+    on that screen. Practice settings still exists and holds the same two choices.
+  - The old practice order list (Mixed, Shuffle and the four block orders) is no longer used
+    by practice. Tests keep their own six orders unchanged.
+  - Still in the files but not shown anywhere, kept in case they are wanted again:
+    sec_permissions and the perm_* strings, language_note, level_bank_info,
+    questions_in_level, howto_new_title and howto_new_body, vibration, and the old
+    practice place keys (practice_index, practice_seed).
+
+WHAT IS STILL OPEN
+  - No Android device or emulator is available in the build workspace, so the APK was not
+    installed or opened. Everything below was checked by reading the signed package and by
+    running the app's own code outside it. Nothing about how the new practice screens sound
+    has been heard on a phone.
+  - Three translated labels were composed by me in 1.10 and have never been confirmed by the
+    translator: Language settings, Accessibility settings, and Current question. They are
+    built from words already in his translated screens.
+  - Kannada: the interface translation and the 2000 questions are not in this build. The
+    translator has the whole English strings.xml; the questions are a separate job.
+  - The history file has no migration path yet: a future version that changes the fields
+    must keep reading the old file. Fields are read with defaults, so an older file loads.
+
+WHERE EACH FILE LIVES
+  Source (public):      numberseries-1.12-source.zip
+      AndroidManifest.xml                 package, versionCode 14, versionName 1.12
+      build.sh                            the whole build, six steps
+      check-bank.py                       structural check for a bank
+      README.txt                          what the tree is
+      res/values/strings.xml              English interface, 256 strings
+      res/values-ml|hi|ta/strings.xml     Malayalam, Hindi, Tamil
+      res/layout/                         activity_main, activity_practice,
+                                          activity_test, activity_result, activity_panel
+      res/drawable/                       button and option shapes
+      res/raw/                            thirteen sounds, 4 to 11 KB each
+      assets/questions_*.json             the four banks, 2000 each
+      java/com/afsal/numberseries/        the app code, 32 files
+  Signing (PRIVATE):    numberseries-1.12-signing.zip
+      keystore.jks, ks.pass, README.txt
+
+HOW TO BUILD
+  Needs a JDK 17 and the Android SDK with platform android-34 and build-tools 34.0.0.
+      unzip numberseries-1.12-source.zip
+      cp keystore.jks ks.pass numberseries-1.12/       (only for a signed build)
+      cd numberseries-1.12
+      SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
+  build.sh runs:
+      1. aapt2 compile --dir res -o build/res.zip
+      2. aapt2 link ... --min-sdk-version 29 --target-sdk-version 34
+           --version-code 14 --version-name 1.12 -A assets
+      3. javac -source 8 -target 8 -bootclasspath android.jar -d build/classes
+      4. d8 --release --min-api 29 --output build/dex
+      5. zip the dex into the APK, then zipalign -f 4
+      6. apksigner sign --ks keystore.jks --ks-key-alias numberseries --ks-pass file:ks.pass
+  The script stops if javac reports an error and stops if the dex comes out without
+  MainActivity, so a half-built APK cannot be signed by accident.
+
+HOW TO SIGN
+  Keystore:   keystore.jks (JKS, RSA 2048, validity 10950 days)
+  Alias:      numberseries
+  Password:   the first line of ks.pass
+  Certificate: CN=Number Series by Afsal, O=Afsal, L=Kerala, C=IN
+  SHA-256: bde35bfccb30302764f3bac2337437238ed479c8597a44536d56d2634848114e
+  SHA-1:   152f70a4e4fe933ddb92136852158bd4fb1d8a01
+  apksigner signs v1, v2 and v3. If the keystore or the password is lost, no further
+  version can be installed over an installed one: Android only accepts an update signed
+  with the same key. Keep a copy that is not the public repository and not only one laptop.
+
+WHAT A FUTURE BUILD MUST NOT FORGET
+  - Bump versionCode and versionName in AndroidManifest.xml AND in build.sh. The aapt2
+    link flags do not override the manifest attributes, so both must change together.
+  - Keep the four string files in step: same names, same placeholders. A missing name
+    falls back to English, which is how untranslated text would show up.
+  - The banks are assets/questions_<lang>.json and are never edited at runtime. Series
+    commas and the spoken "question mark" are applied when the text is shown, not stored.
+  - A test must never reveal whether an answer was right before the test ends, and must
+    never offer a hint. Hints belong in practice only.
+  - Practice is a set, not the whole bank: it is built on the start screen from the count
+    and the order, and a new set is built on every start.
+  - The practice clock counts only time on screen: stop it in onPause, stop it before the
+    summary, and carry the elapsed seconds and the session through onSaveInstanceState.
+  - The history keeps 50 records, newest first, and stores no question text. Anything added
+    to the record must stay readable by the loader (fields are read with defaults).
+  - About the app builds its numbers from the loaded bank (2000 questions, 1096 from
+    papers, 904 written for the app, papers from 2015 to 2026 in this release). Nothing
+    in that text is typed by hand.
+  - Accessibility rules used throughout: buttons at least 56 dp, no maxLines or
+    ellipsize anywhere, focus moves to the explanation, to the hint and to a question
+    opened from the palette, and on the test screen the top bar is last in the reading
+    order.
+  - The sounds are generated files in res/raw, so no licensing attaches to them.
+
+WHAT MUST NEVER GO INTO A PUBLIC REPOSITORY
+  keystore.jks and ks.pass. Together they let anyone sign a fake update that Android will
+  accept over the real app. They belong in the signing zip only, never in the source zip,
+  never in a git repository that is public or shared.
+  Nothing else in this pack is secret. The question banks are the app's own content;
+  whether they are published is a choice about the content, not about security.

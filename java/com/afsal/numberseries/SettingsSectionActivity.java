@@ -18,7 +18,7 @@ public class SettingsSectionActivity extends BaseActivity {
     public static final int ACCESS = 4;
     public static final int FEEDBACK = 5;
 
-    private static final String[] LANG_CODES = {"en", "ml", "hi", "ta"};
+    private static final String[] LANG_CODES = {"en", "ml", "hi", "ta", "kn"};
     private static final int[] COUNTS = {10, 20, 25, 30, 35, 40};
     private static final int[] RATES = {10, 15, 20, 25, 30};
 
@@ -69,8 +69,9 @@ public class SettingsSectionActivity extends BaseActivity {
     private void buildLanguage() {
         Panel.choices(this, container,
                 new String[]{getString(R.string.lang_english), getString(R.string.lang_malayalam),
-                        getString(R.string.lang_hindi), getString(R.string.lang_tamil)},
-                new int[]{0, 1, 2, 3}, langIndex(), new Panel.OnInt() {
+                        getString(R.string.lang_hindi), getString(R.string.lang_tamil),
+                        getString(R.string.lang_kannada)},
+                new int[]{0, 1, 2, 3, 4}, langIndex(), new Panel.OnInt() {
                     @Override public void on(int value) { setLanguage(LANG_CODES[value]); }
                 });
     }
@@ -107,11 +108,17 @@ public class SettingsSectionActivity extends BaseActivity {
 
     private void buildPractice() {
         Panel.label(this, container, getString(R.string.question_order));
-        Panel.body(this, container, getString(R.string.order_hint));
-        Panel.choices(this, container, Orders.labels(this), new int[]{0, 1, 2, 3, 4, 5},
+        Panel.choices(this, container, Orders.practiceLabels(this), new int[]{0, 1, 2, 3, 4, 5},
                 prefs.practiceOrder(), new Panel.OnInt() {
                     @Override public void on(int value) { prefs.setPracticeOrder(value); }
                 });
+        Panel.label(this, container, getString(R.string.start_practice_questions));
+        Panel.choices(this, container, new String[]{
+                getString(R.string.count_10), getString(R.string.count_20), getString(R.string.count_25),
+                getString(R.string.count_30), getString(R.string.count_35), getString(R.string.count_40)
+        }, COUNTS, prefs.practiceCount(), new Panel.OnInt() {
+            @Override public void on(int value) { prefs.setPracticeCount(value); }
+        });
     }
 
     private void buildSound() {

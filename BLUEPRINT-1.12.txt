@@ -1,11 +1,24 @@
 NUMBER SERIES BY AFSAL - BLUEPRINT
 ==================================
-A reusable specification of the app as built in version 1.10 (versionCode 12), written
+A reusable specification of the app as built in version 1.12 (versionCode 14), written
 for whoever builds the next app on the same pattern. It describes the design, not the
 history: read it as the rules a sibling app should follow, with a section at the end
 saying what carries over unchanged and what is specific to number series.
 
 Package: com.afsal.numberseries
+
+CHANGE RECORD
+  1.10  First edition, written from the app as built in 1.10 (versionCode 12).
+  1.11  The word level is gone from everything the user sees: Series 1, Next series. A
+        hint button in practice, one hint per pattern type. Test history and a progress
+        screen (new sections 2.18 and 2.19, new rules in 4.10), the result screen's wrong
+        question practice made to stand out, and the test history record's shape. Nothing
+        was removed from the design in this version.
+  1.12  Practice rebuilt: it is a set built on a start screen from a count and one of six
+        practice orders, not the whole bank; an elapsed clock counts up; the last question
+        ends in a practice summary. Practice no longer remembers his place, and the practice
+        order list is now its own list. Practice settings gained the count. Kannada added as
+        a fifth language choice, with its files still to come.
 
 
 1. WHAT THE APP IS
@@ -54,10 +67,12 @@ setting scales everything on every screen.
   What is on it: the heading Settings; one short paragraph saying that every choice in
   the app is in Settings and that each item opens its own screen; then, in order,
   Language settings, Test settings, Practice settings, Sound settings, Accessibility
-  settings; then How to use, About the app, Feedback; then Back to menu.
-  What each row does: the first five open one settings screen each. How to use opens the
-  guide's index. About the app opens the About screen. Feedback opens the feedback
-  screen. Back to menu returns to the home screen.
+  settings; then Test history; then How to use, About the app, Feedback; then Back to
+  menu.
+  What each row does: the first five open one settings screen each. Test history opens
+  the history and progress screen (2.18). How to use opens the guide's index. About the
+  app opens the About screen. Feedback opens the feedback screen. Back to menu returns to
+  the home screen.
   What the screen reader says: the five settings rows are announced as their labels with
   no role word, so it hears "Language settings" and then "double tap to activate". The
   other rows are ordinary buttons and say "button". The reason for the difference is the
@@ -67,7 +82,10 @@ setting scales everything on every screen.
   settings screen with everything on it is hard to navigate by ear.
 
 2.3 Language settings
-  What is on it: heading, then four radio choices: English, Malayalam, Hindi, Tamil.
+  What is on it: heading, then five radio choices: English, Malayalam, Hindi, Tamil,
+  Kannada. A language whose files are not in the build yet is still listed: choosing it
+  shows the English interface and a dialog saying the translations are not in this build
+  yet, so a half-translated language can never look broken.
   What it does: choosing one switches the interface and the question language at once.
   No restart: the screen rebuilds itself in the new language, and every other screen in
   the back stack does the same when it comes back to the front.
@@ -91,16 +109,19 @@ setting scales everything on every screen.
   test" and then the six options, instead of six bare numbers.
 
 2.5 Practice settings
-  What is on it: heading, then Question order, with the same six orders and the same
-  default, Mixed. Nothing else, because practice has no clock and no count.
-  What it changes: the order questions come in for practice.
+  What is on it: heading, then Question order, then Questions in this set.
+  The practice orders are their own six: easy to hard, hard to easy, easy questions only,
+  medium questions only, hard questions only, and shuffle. Default easy to hard.
+  The count is the same six choices as a test, 10 to 40. Default 20.
+  These are the same saved values the practice start screen shows, so the two screens can
+  never disagree.
 
 2.6 Sound settings
   What is on it: heading; a hint line; one check box, "Sound and vibration", default on;
   then three labelled groups:
     Correct answer sound: Off, Chime, Applause, Sparkle, Bell, Fanfare. Default Chime.
     Wrong answer sound: Off, Buzz, Thud, Descend, Click, Womp. Default Buzz.
-    Timer sound: Off, Beep, Tick, Chime. Default Beep.
+    Timer sound: Off, Beep, Tick, Chime. Default Chime.
   What it does: tapping a choice plays that sound straight away and saves it at once, so
   the user hears what he is choosing. The check box turns the sounds and the vibration on
   or off together, because they are one idea for this user: a sign that an answer landed.
@@ -144,7 +165,7 @@ setting scales everything on every screen.
   Why: two routes, because a blind user may have one and not the other.
 
 2.11 Test start screen
-  What is on it, in order: heading Test series; a line "Level N"; if a test is in progress,
+  What is on it, in order: heading Test series; a line "Series N"; if a test is in progress,
   a Resume test button reading "Resume test, question 7 of 20"; the label "Questions in
   this test" with the number underneath; the label "Total time" with the total spoken as
   words ("12 minutes") underneath, or "No time limit for this test"; the line "Both can be
@@ -202,7 +223,7 @@ setting scales everything on every screen.
   content, the colours are for anyone looking.
 
 2.14 Result and report
-  What is on it, in order: the heading "Result, level N"; six lines, Attempted: 18 of 20,
+  What is on it, in order: the heading "Result, series N"; six lines, Attempted: 18 of 20,
   Correct: 15, Wrong: 3, Left unattempted: 2, Score: 15 out of 20, 75 percent, Time taken:
   11 minutes 40 seconds; the heading "What this test shows"; the report lines; then
   Practice wrong questions (3), or a disabled "No wrong questions. Well done."; Next
@@ -210,19 +231,33 @@ setting scales everything on every screen.
   What the screen reader says: the heading carries the whole summary as its description,
   so one swipe reads the result rather than seven separate items, and the six lines are
   still there underneath for anyone who wants them one at a time.
-  Practice wrong questions opens practice limited to the questions answered wrongly in
-  this test. Next level raises the level and starts a fresh test; Repeat this level starts
-  another test at the same level with a different question set.
+  Practice wrong questions is the first button under the report, full width, bold and
+  larger than the rest, because it is the one action a learner most often wants. It opens
+  practice limited to the questions answered wrongly in this test. Next series moves to the
+  next series and starts a fresh test; Repeat this series starts another test at the same
+  series with a different question set.
 
 2.15 Practice start screen
-  What is on it: heading Practice mode; the label "Questions in this set" with the bank
-  size under it; the label "Order" with the current practice order under it; "Both can be
-  changed in Settings."; Start practice; Back to menu.
+  What is on it: heading Practice mode; the label Order with the six practice orders; the
+  label "Questions in this set" with the six counts; Start practice; Back to menu. Both
+  choices are made here and saved as they are tapped.
+  Start practice builds a new set from those two choices and opens question 1. Nothing is
+  carried over from an earlier set.
 
 2.16 Practice screen
-  What is on it, top to bottom: Reset at the top left; the question counter "Question 3 of
-  2000"; the question text; four options; Show explanation; the explanation area; Previous
-  and Next; Back to menu; a feedback line.
+  What is on it, top to bottom: Reset at the top left; the elapsed clock, right aligned;
+  the question counter "Question 3 of 20"; the question text; four options; Show hint; the
+  hint area; Show explanation; the explanation area; Previous and Next; Back to menu; a
+  feedback line.
+  The clock counts up from zero for the set. It is shown as 1:23 and read as "Time used 1
+  minute 23 seconds." when he reaches it. It stops while the app is in the background, stops
+  when the set ends, and is carried through a rotation along with the questions, the
+  answers and the place, so turning the phone does not restart anything.
+  Show hint is off by default. Pressing it shows one short hint chosen from the question's
+  pattern type (six hints cover the whole bank, they are never written per question), moves
+  focus to it so it is read whole, and the button turns into Hide hint. Hiding it puts
+  focus back on the button, whose label now says Show hint. The hint is per question and
+  disappears when the question changes. A test screen never has a hint.
   What each control does: choosing an option marks it. A wrong option turns red, is
   disabled, and the app plays the wrong sound and says "Wrong answer. Try again."; the
   question stays open, so practice is try-until-right. The right option turns green and
@@ -232,11 +267,11 @@ setting scales everything on every screen.
   Show explanation reveals the answer and the working, and moves focus to the explanation
   so TalkBack reads it whole however long it is. Pressing it again hides it and says
   "Explanation hidden."
-  Previous and Next move between questions, and the place is saved, so leaving the app and
-  coming back returns to the same question. At the ends it says "This is the first
-  question." or "This is the last question."
-  Reset asks first, clears the place, clears every answer state on screen, reshuffles the
-  practice order, and says "The test in progress has been cleared."
+  Previous moves back one question; on the first question it says "This is the first
+  question." Next moves on, and on the last question the button reads Finish: pressing it
+  ends the set and opens the practice summary (2.20).
+  Reset asks first, then clears every answer state, returns to question 1, restarts the
+  clock, and says "The test in progress has been cleared." The set itself stays the same.
 
 2.17 Dialogs
   Every destructive action asks first, with a title, a sentence saying exactly what will
@@ -254,6 +289,33 @@ setting scales everything on every screen.
   Why: a dialog a blind user can cancel is the only safe shape for anything that throws
   work away.
 
+
+2.18 Test history and progress
+  Reached from Settings. What is on it, in order: heading Test history; the heading
+  Progress; the label "Last five tests, newest first"; one line for each of the last five
+  tests, reading "31 Dec 2026, 18:05. 20 questions, 15 correct, 3 wrong, 2 unattempted.
+  Time 11 minutes 40 seconds."; the best score line; the average line; one plain sentence
+  saying whether he is improving; then every saved test as a button with the same line, and
+  Back to settings.
+  With no saved tests the screen says so and nothing else.
+  Everything is computed on the phone from records kept on the phone. No network.
+  Why: the single test report says how one test went; this says how the last several went,
+  in one screen, without charts.
+
+2.19 One saved test
+  Opened by tapping a test in the history. What is on it: heading "Test N", where 1 is the
+  newest; the attempted, correct, wrong and unattempted counts; the time taken; then, under
+  the heading "What this test shows", one line per pattern type: "multiplication: 2 of 3
+  correct, 1 minute 12 seconds."; then Back to settings.
+  Why: the per type numbers are already stored for the progress screen; showing them per
+  test is what makes them useful.
+
+2.20 Practice summary
+  The end of a practice set. What is on it: heading Practice finished; "Questions
+  attempted: 18 of 20"; "Total time: 12 minutes 5 seconds"; Back to menu.
+  It deliberately has no right and wrong totals: in practice every question is cleared
+  before he moves on, so those numbers would say nothing. A question counts as attempted
+  when he picked an option on it.
 
 3. EVERY SETTING
 ----------------
@@ -273,7 +335,7 @@ Name (as it appears) | Where | Options | Default | What it changes
     Chime | the sound for a right answer in practice
   Wrong answer sound | Sound settings | Off, Buzz, Thud, Descend, Click, Womp | Buzz | the
     sound for a wrong answer in practice
-  Timer sound | Sound settings | Off, Beep, Tick, Chime | Beep | the beep used for half
+  Timer sound | Sound settings | Off, Beep, Tick, Chime | Chime | the beep used for half
     time, ninety percent and time up
   Text size | Accessibility settings | Normal, Large, Extra large | Normal | every label on
     every screen
@@ -314,7 +376,8 @@ Every setting is saved the moment it is chosen; there is no Save button anywhere
   screen is announced as the current question.
 
 4.6 Question order
-  Six orders, the same list in test and practice settings:
+  Tests have six orders. Practice has its own six, listed in 2.5; both lists are described
+  here for the test case:
     Mixed: easy, medium and hard interleaved by a deficit rule, so the set feels like an
       exam instead of a ramp; reproducible for a given seed.
     Shuffle, a different order every time: a new random order on each start.
@@ -353,12 +416,36 @@ Every setting is saved the moment it is chosen; there is no Save button anywhere
   guesses a pattern.
 
 4.9 Practice rules
-  Practice has no clock and no count: the whole bank, in the chosen order. A question is
-  open until it is answered correctly or its explanation is shown. Wrong options are
-  marked and disabled one by one, so the user sees how many tries a question took. The
-  working is available on demand. The place in the set is saved across app restarts, and
-  Reset clears it. Practice opened from the result screen is limited to the questions
-  answered wrongly in that test, and does not touch the saved place.
+  A practice session is a set, not the whole bank. The set is built when Start practice is
+  pressed, from the count and the order on the start screen:
+    Easy to hard and hard to easy: a share of each difficulty, in proportion to the bank,
+      laid out as difficulty blocks in that direction.
+    Easy only, medium only, hard only: questions of that level only, shuffled; if that level
+      holds fewer questions than asked for, the set is as large as the level allows.
+    Shuffle: any difficulty, shuffled.
+  No timer runs, but an elapsed clock counts up on screen. It counts only time on screen:
+  it stops when the app goes to the background, stops when the set ends, and is carried
+  through a rotation with the rest of the session.
+  A question is open until it is answered correctly or its explanation is shown. Wrong
+  options are marked and disabled one by one, so he sees how many tries a question took. A
+  hint and the working are available on demand.
+  A new set is built every time Start practice is pressed; nothing is resumed. Reset clears
+  the set in place and restarts the clock. Practice opened from a result screen is limited
+  to the questions answered wrongly in that test and ends in the same summary.
+
+4.10 Test history and the progress statement
+  Every finished test, whether submitted, timed out or closed, saves one compact record:
+  the date and time, the number of questions, correct, wrong, unattempted, seconds taken,
+  and for each pattern type that appeared: attempted, correct and seconds. Question text
+  and question ids are never stored.
+  The records live in one small JSON file in the app's own storage, newest first, capped at
+  50; the oldest is dropped when the 51st arrives. A damaged file is treated as an empty
+  history rather than a crash.
+  Progress is computed from those records: the best score is the highest percentage among
+  all saved tests, the average is the mean percentage of the newest five, and the improving
+  sentence compares the newest three with the three before them. It needs six tests before
+  it will say anything; the difference has to be more than five percentage points either
+  way, because one question in a 20 question test is five points and that is not a trend.
 
 
 5. ACCESSIBILITY, AS RULES
@@ -375,8 +462,14 @@ These are rules for any sibling app, not preferences:
     button says Save and Next.
   - A revealed explanation takes focus, so it is read whole rather than announced in part.
   - Anything that throws work away asks first, and the question says exactly what is lost.
+  - State that the user is in the middle of must survive a rotation: the questions, the
+    answers, the place and any elapsed time. Save it in onSaveInstanceState and put it back
+    on create.
+  - A clock that measures his work counts only time on screen, never background time.
   - A test must never reveal correctness before it ends: no colour, no sound, no words.
-    Not on an option, not in the feedback line, not in the palette.
+    Not on an option, not in the feedback line, not in the palette. A test also never
+    offers a hint: help belongs where the point is learning, not where the point is
+    measuring.
   - A language change applies at once, on every screen, with no restart.
   - Settings rows that are all buttons do not each announce the word "button"; they are
     still focusable, clickable and announced with the action hint.
@@ -416,8 +509,9 @@ These are rules for any sibling app, not preferences:
 
 6.2 The banks
   One file per language in assets: questions_en.json, questions_ml.json,
-  questions_hi.json, questions_ta.json. English is the object form
-  {"questions": [...]}; the three translations are bare arrays. The loader accepts both
+  questions_hi.json, questions_ta.json, and questions_kn.json when Kannada lands.
+  English is the object form {"questions": [...]}; the three translations are bare arrays.
+  The loader accepts both
   shapes. The file name is derived from the chosen language, and if a translation is
   missing, empty or broken the app falls back to English rather than showing nothing.
   A bank loads off the UI thread, behind the "Loading questions" line, and the counts used
@@ -454,7 +548,8 @@ These are rules for any sibling app, not preferences:
 7.2 Version numbers
   Package name: com.afsal.numberseries. Key alias: numberseries.
   versionCode increases by one on every release and is never reused: 1.8 was 10, 1.9 was
-  11, 1.10 is 12. versionName is the number the user sees and follows major.minor.
+  11, 1.10 was 12, 1.11 was 13, 1.12 is 14. versionName is the number the user sees and
+  follows major.minor.
   Both live in AndroidManifest.xml, and build.sh passes the same values to aapt2 link. The
   link flags do not override attributes already set in the manifest, so the two must be
   changed together, and the APK file name should carry the version name.
@@ -496,6 +591,13 @@ Copy as is, because none of it is about number series:
     confirmation, and no correctness until the end.
   - The report model: computed on the phone from recorded per-question time and outcome,
     one line per condition, and a "not enough in this test" line instead of a guess.
+  - The history and progress model: one compact record per session with counts, time and
+    per type numbers, a 50 record cap, and a plain improving sentence with a stated margin
+    instead of a chart.
+  - Hints derived from the question taxonomy rather than written per question: one hint per
+    type, in practice only.
+  - The practice set builder: a count, an order, a seed, and a summary of attempted count
+    and time instead of a score.
   - The settings shape: a list of categories, each on its own screen, saved on tap, with
     labels spoken before their choices.
   - The four-language resource layout, the loader with English fallback, and applying a
@@ -510,10 +612,11 @@ Specific to number series, and would change:
   - Series formatting and the spoken "question mark" (Series.java). A sibling on, say,
     coding-decoding or blood relations has no series to format; it needs its own rule for
     how a question and its options are spoken.
-  - pattern_type and its six values, and the report's wording about types. Another topic
-    needs its own taxonomy, or the report falls back to time and accuracy alone.
-  - The difficulty split when a test is built, which assumes every question carries
-    easy, medium or hard.
+  - pattern_type and its six values, the six hints chosen from it, and the report's wording
+    about types. Another topic needs its own taxonomy and its own six hints, or the report
+    falls back to time and accuracy alone.
+  - The difficulty split when a test or a practice set is built, which assumes every
+    question carries easy, medium or hard, and the practice order list itself.
   - The bank fields exam and year, and the About text that counts papers and years.
   - The four banks themselves, and check-bank.py's rules, which encode the shape of a
     number series question.

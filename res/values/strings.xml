@@ -27,7 +27,7 @@
     <string name="fb_explain_hidden">Explanation hidden.</string>
     <string name="wrong_set_title">Wrong questions</string>
     <!-- Test -->
-    <string name="level_n">Level %1$d</string>
+    <string name="series_n">Series %1$d</string>
     <string name="questions_in_level">Questions in this level</string>
     <string name="time_per_question">Time per question</string>
     <string name="timer_label">Timer</string>
@@ -57,7 +57,7 @@
     <string name="status_line_no_timer">Question %1$d/%2$d   Score %3$d   Time used %4$s</string>
     <!-- Result -->
     <string name="result_title">Result</string>
-    <string name="result_heading">Result, level %1$d</string>
+    <string name="result_heading">Result, series %1$d</string>
     <string name="result_attempted">Attempted: %1$d of %2$d</string>
     <string name="result_correct">Correct: %1$d</string>
     <string name="result_wrong">Wrong: %1$d</string>
@@ -66,8 +66,8 @@
     <string name="result_time">Time taken: %1$s</string>
     <string name="result_none_wrong">No wrong questions. Well done.</string>
     <string name="practice_wrong_questions">Practice wrong questions (%1$d)</string>
-    <string name="next_level">Next level</string>
-    <string name="repeat_level">Repeat this level</string>
+    <string name="next_series">Next series</string>
+    <string name="repeat_series">Repeat this series</string>
     <!-- Settings -->
     <string name="sec_language">Language settings</string>
     <string name="sec_test">Test settings</string>
@@ -236,4 +236,34 @@ Some phones pause apps that are in the background, which can stop a test clock. 
     <string name="pt_mixed">mixed</string>
     <string name="sec_about_app">About the app</string>
     <string name="palette_current">Current question</string>
+    <string name="show_hint">Show hint</string>
+    <string name="hide_hint">Hide hint</string>
+    <string name="hint_increasing">Look at the gaps between the terms. The gaps are growing.</string>
+    <string name="hint_constant">Look at the gaps between the terms. They stay the same all the way along.</string>
+    <string name="hint_multiplication">Try dividing each term by the one before it. The answer may be the same every time.</string>
+    <string name="hint_square_cube">Compare the terms with the squares and cubes of small numbers. A term may be one more or one less than a square or a cube.</string>
+    <string name="hint_alternating">This may be two series in one. Read every other term and see if each set has its own rule.</string>
+    <string name="hint_mixed">Look at the gaps first. If they do not settle into a rule, try multiplying or dividing.</string>
+    <string name="sec_history">Test history</string>
+    <string name="history_title">Test history</string>
+    <string name="history_empty">No tests yet. Finish a test and it is saved here.</string>
+    <string name="history_row">%1$s. %2$d questions, %3$d correct, %4$d wrong, %5$d unattempted. Time %6$s.</string>
+    <string name="progress_title">Progress</string>
+    <string name="progress_last_five">Last five tests, newest first</string>
+    <string name="progress_best">Best score: %1$d out of %2$d, %3$d percent, on %4$s.</string>
+    <string name="progress_average">Average of the last five: %1$d percent.</string>
+    <string name="progress_improving">You are improving. The last three tests average %1$d percent, against %2$d percent for the three before them.</string>
+    <string name="progress_steady">Your scores are holding steady, around %1$d percent.</string>
+    <string name="progress_slipping">Your scores have slipped. The last three tests average %1$d percent, against %2$d percent for the three before them.</string>
+    <string name="progress_need_more">A few more tests and this will say whether you are improving.</string>
+    <string name="detail_title">Test %1$d</string>
+    <string name="type_row">%1$s: %2$d of %3$d correct, %4$s.</string>
+    <string name="order_easy_only">Easy questions only</string>
+    <string name="order_medium_only">Medium questions only</string>
+    <string name="order_hard_only">Hard questions only</string>
+    <string name="practice_summary_title">Practice finished</string>
+    <string name="summary_attempted">Questions attempted: %1$d of %2$d</string>
+    <string name="summary_time">Total time: %1$s</string>
+    <string name="practice_finish">Finish</string>
+    <string name="lang_kannada">Kannada</string>
 </resources>

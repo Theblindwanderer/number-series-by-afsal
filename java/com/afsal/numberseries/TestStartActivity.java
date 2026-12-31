@@ -21,7 +21,7 @@ public class TestStartActivity extends BaseActivity {
         container.removeAllViews();
 
         Panel.heading(this, container, getString(R.string.menu_test_series));
-        Panel.body(this, container, getString(R.string.level_n, prefs.level()));
+        Panel.body(this, container, getString(R.string.series_n, prefs.level()));
 
         final TestState saved = TestState.fromJson(prefs.testStateRaw());
         if (saved != null) {

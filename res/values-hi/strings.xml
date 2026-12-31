@@ -30,7 +30,6 @@
     <string name="wrong_set_title">गलत प्रश्न</string>
 
     <!-- Test -->
-    <string name="level_n">लेवल %1$d</string>
     <string name="questions_in_level">इस लेवल के प्रश्न</string>
     <string name="time_per_question">हर प्रश्न के लिए समय</string>
     <string name="timer_label">टाइमर</string>
@@ -61,7 +60,6 @@
 
     <!-- Result -->
     <string name="result_title">नतीजा</string>
-    <string name="result_heading">नतीजा, लेवल %1$d</string>
     <string name="result_attempted">कोशिश की: %2$d में से %1$d</string>
     <string name="result_correct">सही: %1$d</string>
     <string name="result_wrong">गलत: %1$d</string>
@@ -70,8 +68,6 @@
     <string name="result_time">लगा समय: %1$s</string>
     <string name="result_none_wrong">कोई गलत प्रश्न नहीं. बढ़िया.</string>
     <string name="practice_wrong_questions">गलत प्रश्नों का अभ्यास (%1$d)</string>
-    <string name="next_level">अगला लेवल</string>
-    <string name="repeat_level">यही लेवल दोहराएँ</string>
 
     <!-- Settings -->
     <string name="sec_language">भाषा सेटिंग्स</string>
@@ -256,4 +252,37 @@
     <string name="reset_test_title">टेस्ट रीसेट करें</string>
     <string name="reset_test_msg">यह चल रहा टेस्ट और सहेजे गए उत्तर मिटा देता है, इसलिए अगला टेस्ट पहले प्रश्न से फिर शुरू होता है.</string>
     <string name="palette_current">मौजूदा प्रश्न</string>
+    <string name="series_n">श्रेणी %1$d</string>
+    <string name="result_heading">नतीजा, श्रेणी %1$d</string>
+    <string name="next_series">अगली श्रेणी</string>
+    <string name="repeat_series">यह श्रेणी दोहराएँ</string>
+    <string name="show_hint">संकेत दिखाएँ</string>
+    <string name="hide_hint">संकेत छिपाएँ</string>
+    <string name="hint_increasing">पदों के बीच के अंतर देखिए. अंतर बढ़ता जा रहा है.</string>
+    <string name="hint_constant">पदों के बीच के अंतर देखिए. वे शुरू से आख़िर तक एक जैसे रहते हैं.</string>
+    <string name="hint_multiplication">हर पद को उससे पिछले पद से भाग देकर देखिए. हर बार एक ही उत्तर आ सकता है.</string>
+    <string name="hint_square_cube">पदों की तुलना छोटी संख्याओं के वर्गों और घनों से कीजिए. कोई पद किसी वर्ग या घन से एक ज़्यादा या एक कम हो सकता है.</string>
+    <string name="hint_alternating">यह दो श्रेणियाँ एक साथ हो सकती हैं. हर दूसरा पद पढ़िए और देखिए कि क्या हर समूह का अपना नियम है.</string>
+    <string name="hint_mixed">पहले अंतर देखिए. अगर वे किसी नियम पर न ठहरें, तो गुणा या भाग देकर देखिए.</string>
+    <string name="sec_history">टेस्ट इतिहास</string>
+    <string name="history_title">टेस्ट इतिहास</string>
+    <string name="history_empty">अभी कोई टेस्ट नहीं है. कोई टेस्ट पूरा कीजिए, वह यहाँ सहेजा जाएगा.</string>
+    <string name="history_row">%1$s. %2$d प्रश्न, %3$d सही, %4$d गलत, %5$d छूटे. समय %6$s.</string>
+    <string name="progress_title">प्रगति</string>
+    <string name="progress_last_five">पिछले पाँच टेस्ट, नया पहले</string>
+    <string name="progress_best">सबसे अच्छा स्कोर: %1$d / %2$d, %3$d प्रतिशत, %4$s को.</string>
+    <string name="progress_average">पिछले पाँच का औसत: %1$d प्रतिशत.</string>
+    <string name="progress_improving">आप बेहतर हो रहे हैं. पिछले तीन टेस्ट का औसत %1$d प्रतिशत है, जबकि उनसे पहले के तीन का %2$d प्रतिशत.</string>
+    <string name="progress_steady">आपके स्कोर एक जैसे बने हुए हैं, लगभग %1$d प्रतिशत.</string>
+    <string name="progress_slipping">आपके स्कोर गिरे हैं. पिछले तीन टेस्ट का औसत %1$d प्रतिशत है, जबकि उनसे पहले के तीन का %2$d प्रतिशत.</string>
+    <string name="progress_need_more">कुछ और टेस्ट हो जाएँ, तो यह बताएगा कि आप बेहतर हो रहे हैं या नहीं.</string>
+    <string name="detail_title">टेस्ट %1$d</string>
+    <string name="type_row">%1$s: %2$d / %3$d सही, %4$s.</string>
+    <string name="order_easy_only">सिर्फ़ आसान प्रश्न</string>
+    <string name="order_medium_only">सिर्फ़ मध्यम प्रश्न</string>
+    <string name="order_hard_only">सिर्फ़ कठिन प्रश्न</string>
+    <string name="practice_summary_title">अभ्यास पूरा हुआ</string>
+    <string name="summary_attempted">कोशिश किए प्रश्न: %1$d / %2$d</string>
+    <string name="summary_time">कुल समय: %1$s</string>
+    <string name="practice_finish">पूरा करें</string>
 </resources>

@@ -38,6 +38,11 @@ public class SettingsActivity extends BaseActivity {
             });
         }
 
+        Panel.button(this, container, getString(R.string.sec_history), true, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, HistoryActivity.class));
+            }
+        });
         Panel.button(this, container, getString(R.string.sec_how_to_use), true, new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(SettingsActivity.this, HowToActivity.class));

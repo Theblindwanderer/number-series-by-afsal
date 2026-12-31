@@ -523,6 +523,10 @@ public class TestActivity extends BaseActivity {
                 wids.put(q.id);
             }
         }
+        int usedSeconds = st.timerOn ? (st.totalSeconds - remainingFromClock()) : elapsedFromClock();
+        if (usedSeconds < 0) usedSeconds = 0;
+        History.add(this, record(wrong, unanswered, usedSeconds));
+
         prefs.clearTestState();
 
         final Intent it = new Intent(this, ResultActivity.class);
@@ -531,8 +535,6 @@ public class TestActivity extends BaseActivity {
         it.putExtra(ResultActivity.E_CORRECT, st.correct);
         it.putExtra(ResultActivity.E_WRONG, wrong);
         it.putExtra(ResultActivity.E_UNANSWERED, unanswered);
-        int usedSeconds = st.timerOn ? (st.totalSeconds - remainingFromClock()) : elapsedFromClock();
-        if (usedSeconds < 0) usedSeconds = 0;
         it.putExtra(ResultActivity.E_ELAPSED, usedSeconds);
         it.putExtra(ResultActivity.E_WRONG_IDS, wids.toString());
         it.putExtra(ResultActivity.E_IDS, st.ids);
@@ -546,6 +548,35 @@ public class TestActivity extends BaseActivity {
                 finish();
             }
         }, timeUp ? 1700 : 300);
+    }
+
+    /** One compact record for the history: counts, time, and per type numbers. No question text. */
+    private History.Record record(int wrong, int unanswered, int usedSeconds) {
+        History.Record rec = new History.Record();
+        rec.when = System.currentTimeMillis();
+        rec.count = st.count;
+        rec.correct = st.correct;
+        rec.wrong = wrong;
+        rec.unattempted = unanswered;
+        rec.seconds = usedSeconds;
+        java.util.Map<String, History.TypeStat> byType =
+                new java.util.LinkedHashMap<String, History.TypeStat>();
+        for (int i = 0; i < st.count && i < list.size(); i++) {
+            if (!st.submitted[i]) continue;
+            Q q = list.get(i);
+            String type = q.patternType == null || q.patternType.length() == 0 ? "mixed" : q.patternType;
+            History.TypeStat ts = byType.get(type);
+            if (ts == null) {
+                ts = new History.TypeStat();
+                ts.type = type;
+                byType.put(type, ts);
+            }
+            ts.attempted++;
+            ts.seconds += Math.max(0, st.seconds[i]);
+            if (st.chosen[i] == q.answerIndex) ts.correct++;
+        }
+        rec.types.addAll(byType.values());
+        return rec;
     }
 
     @Override

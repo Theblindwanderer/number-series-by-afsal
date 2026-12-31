@@ -30,7 +30,6 @@
     <string name="wrong_set_title">തെറ്റായ ചോദ്യങ്ങൾ</string>
 
     <!-- Test -->
-    <string name="level_n">ലെവൽ %1$d</string>
     <string name="questions_in_level">ഈ ലെവലിലെ ചോദ്യങ്ങൾ</string>
     <string name="time_per_question">ഓരോ ചോദ്യത്തിനും സമയം</string>
     <string name="timer_label">ടൈമർ</string>
@@ -61,7 +60,6 @@
 
     <!-- Result -->
     <string name="result_title">ഫലം</string>
-    <string name="result_heading">ഫലം, ലെവൽ %1$d</string>
     <string name="result_attempted">ശ്രമിച്ചത്: %2$d ൽ %1$d</string>
     <string name="result_correct">ശരി: %1$d</string>
     <string name="result_wrong">തെറ്റ്: %1$d</string>
@@ -70,8 +68,6 @@
     <string name="result_time">എടുത്ത സമയം: %1$s</string>
     <string name="result_none_wrong">തെറ്റായ ചോദ്യങ്ങളില്ല. നന്നായി.</string>
     <string name="practice_wrong_questions">തെറ്റായ ചോദ്യങ്ങൾ പ്രാക്ടീസ് ചെയ്യുക (%1$d)</string>
-    <string name="next_level">അടുത്ത ലെവൽ</string>
-    <string name="repeat_level">ഈ ലെവൽ വീണ്ടും</string>
 
     <!-- Settings -->
     <string name="sec_language">ഭാഷ സെറ്റിംഗ്സ്</string>
@@ -256,4 +252,37 @@
     <string name="reset_test_title">ടെസ്റ്റ് റീസെറ്റ് ചെയ്യുക</string>
     <string name="reset_test_msg">ഇത് നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റും സേവ് ചെയ്ത ഉത്തരങ്ങളും മായ്ക്കും, അതുകൊണ്ട് അടുത്ത ടെസ്റ്റ് ആദ്യ ചോദ്യത്തിൽ നിന്ന് വീണ്ടും തുടങ്ങും.</string>
     <string name="palette_current">നിലവിലെ ചോദ്യം</string>
+    <string name="series_n">ശ്രേണി %1$d</string>
+    <string name="result_heading">ഫലം, ശ്രേണി %1$d</string>
+    <string name="next_series">അടുത്ത ശ്രേണി</string>
+    <string name="repeat_series">ഈ ശ്രേണി ആവർത്തിക്കുക</string>
+    <string name="show_hint">സൂചന കാണിക്കുക</string>
+    <string name="hide_hint">സൂചന മറയ്ക്കുക</string>
+    <string name="hint_increasing">പദങ്ങൾക്കിടയിലെ വ്യത്യാസങ്ങൾ നോക്കുക. വ്യത്യാസങ്ങൾ കൂടിവരുന്നു.</string>
+    <string name="hint_constant">പദങ്ങൾക്കിടയിലെ വ്യത്യാസങ്ങൾ നോക്കുക. അവ എല്ലായിടത്തും ഒരേപോലെ നിൽക്കുന്നു.</string>
+    <string name="hint_multiplication">ഓരോ പദത്തെയും അതിനു മുൻപത്തെ പദം കൊണ്ട് ഹരിച്ചു നോക്കുക. ഓരോ തവണയും ഒരേ ഉത്തരം വരാം.</string>
+    <string name="hint_square_cube">പദങ്ങളെ ചെറിയ സംഖ്യകളുടെ വർഗങ്ങളുമായും ക്യൂബുകളുമായും താരതമ്യം ചെയ്യുക. ഒരു പദം ഒരു വർഗത്തേക്കാൾ ഒന്ന് കൂടിയതോ ഒന്ന് കുറഞ്ഞതോ ആകാം.</string>
+    <string name="hint_alternating">ഇത് രണ്ട് ശ്രേണികൾ ചേർന്നതാകാം. ഓരോ രണ്ടാമത്തെ പദവും വായിച്ച് ഓരോ കൂട്ടത്തിനും സ്വന്തം ക്രമമുണ്ടോ എന്ന് നോക്കുക.</string>
+    <string name="hint_mixed">ആദ്യം വ്യത്യാസങ്ങൾ നോക്കുക. അവ ഒരു ക്രമത്തിൽ എത്തുന്നില്ലെങ്കിൽ ഗുണിക്കാനോ ഹരിക്കാനോ ശ്രമിക്കുക.</string>
+    <string name="sec_history">ടെസ്റ്റ് ചരിത്രം</string>
+    <string name="history_title">ടെസ്റ്റ് ചരിത്രം</string>
+    <string name="history_empty">ഇതുവരെ ടെസ്റ്റുകളില്ല. ഒരു ടെസ്റ്റ് പൂർത്തിയാക്കിയാൽ അത് ഇവിടെ സേവ് ആകും.</string>
+    <string name="history_row">%1$s. %2$d ചോദ്യങ്ങൾ, %3$d ശരി, %4$d തെറ്റ്, %5$d ശ്രമിക്കാത്തവ. സമയം %6$s.</string>
+    <string name="progress_title">പുരോഗതി</string>
+    <string name="progress_last_five">അവസാന അഞ്ച് ടെസ്റ്റുകൾ, പുതിയത് ആദ്യം</string>
+    <string name="progress_best">മികച്ച സ്കോർ: %1$d / %2$d, %3$d ശതമാനം, %4$s-ന്.</string>
+    <string name="progress_average">അവസാന അഞ്ചിന്റെ ശരാശരി: %1$d ശതമാനം.</string>
+    <string name="progress_improving">നിങ്ങൾ മെച്ചപ്പെടുന്നു. അവസാന മൂന്ന് ടെസ്റ്റുകളുടെ ശരാശരി %1$d ശതമാനം, അതിനു മുൻപത്തെ മൂന്നിന്റേത് %2$d ശതമാനം.</string>
+    <string name="progress_steady">നിങ്ങളുടെ സ്കോറുകൾ ഒരേ നിലയിൽ തുടരുന്നു, ഏകദേശം %1$d ശതമാനം.</string>
+    <string name="progress_slipping">നിങ്ങളുടെ സ്കോറുകൾ കുറഞ്ഞു. അവസാന മൂന്ന് ടെസ്റ്റുകളുടെ ശരാശരി %1$d ശതമാനം, അതിനു മുൻപത്തെ മൂന്നിന്റേത് %2$d ശതമാനം.</string>
+    <string name="progress_need_more">ഇനി കുറച്ച് ടെസ്റ്റുകൾ കൂടി ചെയ്താൽ നിങ്ങൾ മെച്ചപ്പെടുന്നുണ്ടോ എന്ന് ഇത് പറയും.</string>
+    <string name="detail_title">ടെസ്റ്റ് %1$d</string>
+    <string name="type_row">%1$s: %2$d / %3$d ശരി, %4$s.</string>
+    <string name="order_easy_only">എളുപ്പമുള്ള ചോദ്യങ്ങൾ മാത്രം</string>
+    <string name="order_medium_only">ഇടത്തരം ചോദ്യങ്ങൾ മാത്രം</string>
+    <string name="order_hard_only">ബുദ്ധിമുട്ടുള്ള ചോദ്യങ്ങൾ മാത്രം</string>
+    <string name="practice_summary_title">പ്രാക്ടീസ് പൂർത്തിയായി</string>
+    <string name="summary_attempted">ശ്രമിച്ച ചോദ്യങ്ങൾ: %1$d / %2$d</string>
+    <string name="summary_time">ആകെ സമയം: %1$s</string>
+    <string name="practice_finish">പൂർത്തിയാക്കുക</string>
 </resources>

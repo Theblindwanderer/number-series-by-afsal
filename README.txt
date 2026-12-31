@@ -12,6 +12,9 @@ copy both of them into this folder first (build.sh reads them from here).
 Build:
     SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
 
+Languages: English, Malayalam, Hindi, Tamil are complete. Kannada is listed in the
+language picker; add res/values-kn/strings.xml and assets/questions_kn.json to fill it in.
+
 See the handover note and the blueprint that came with this release for versions,
 changes, the full build and signing steps, and the design rules.
 
@@ -22,5 +25,5 @@ Layout:
     res/values/strings.xml     English interface
     res/values-ml|hi|ta/       Malayalam, Hindi, Tamil interface
     res/layout, res/drawable, res/raw   screens, shapes, the thirteen sounds
-    assets/questions_*.json    the four question banks, 2000 questions each
+    assets/questions_*.json    the question banks, 2000 questions each
     java/com/afsal/numberseries/        the app code

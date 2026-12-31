@@ -19,7 +19,7 @@ echo "[2/6] aapt2 link"
   --manifest AndroidManifest.xml -R build/res.zip \
   --java build/gen \
   --min-sdk-version 29 --target-sdk-version 34 \
-  --version-code 12 --version-name 1.10 \
+  --version-code 14 --version-name 1.12 \
   -A assets --auto-add-overlay
 
 echo "[3/6] javac"
@@ -49,6 +49,6 @@ fi
 echo "[6/6] sign"
 "$BT/apksigner" sign --ks keystore.jks --ks-key-alias numberseries \
   --ks-pass "file:ks.pass" \
-  --out build/NumberSeries-by-Afsal-1.10.apk build/app-aligned.apk
-"$BT/apksigner" verify --print-certs build/NumberSeries-by-Afsal-1.10.apk | head -6
-echo "APK: $(pwd)/build/NumberSeries-by-Afsal-1.10.apk"
+  --out build/NumberSeries-by-Afsal-1.12.apk build/app-aligned.apk
+"$BT/apksigner" verify --print-certs build/NumberSeries-by-Afsal-1.12.apk | head -6
+echo "APK: $(pwd)/build/NumberSeries-by-Afsal-1.12.apk"

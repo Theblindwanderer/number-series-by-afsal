@@ -22,6 +22,7 @@ public class Prefs {
     public static final String K_STATE = "test_state";
     public static final String K_PRACTICE_SEED = "practice_seed";
     public static final String K_PRACTICE_INDEX = "practice_index";
+    public static final String K_PRACTICE_COUNT = "practice_count";
     public static final String K_PRACTICE_ORDER = "practice_order";
     public static final String K_TEST_ORDER = "test_order";
 
@@ -53,7 +54,8 @@ public class Prefs {
     public int wrongSound() { return sp.getInt(K_WRONG_SOUND, 1); }
     public void setWrongSound(int v) { sp.edit().putInt(K_WRONG_SOUND, v).apply(); }
 
-    public int timerSound() { return sp.getInt(K_TIMER_SOUND, 1); }
+    // 3 is Chime in Sounds.TIMER_RES; his chosen default for the timer
+    public int timerSound() { return sp.getInt(K_TIMER_SOUND, 3); }
     public void setTimerSound(int v) { sp.edit().putInt(K_TIMER_SOUND, v).apply(); }
 
     public boolean shuffle() { return sp.getBoolean(K_SHUFFLE, true); }
@@ -93,6 +95,9 @@ public class Prefs {
 
     public int testOrder() { return sp.getInt(K_TEST_ORDER, 0); }
     public void setTestOrder(int v) { sp.edit().putInt(K_TEST_ORDER, v).apply(); }
+
+    public int practiceCount() { return sp.getInt(K_PRACTICE_COUNT, 20); }
+    public void setPracticeCount(int v) { sp.edit().putInt(K_PRACTICE_COUNT, v).apply(); }
 
     public int practiceIndex() { return sp.getInt(K_PRACTICE_INDEX, 0); }
     public void setPracticeIndex(int v) { sp.edit().putInt(K_PRACTICE_INDEX, v).apply(); }

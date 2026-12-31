@@ -30,7 +30,6 @@
     <string name="wrong_set_title">தவறான கேள்விகள்</string>
 
     <!-- Test -->
-    <string name="level_n">நிலை %1$d</string>
     <string name="questions_in_level">இந்த நிலையில் உள்ள கேள்விகள்</string>
     <string name="time_per_question">ஒரு கேள்விக்கான நேரம்</string>
     <string name="timer_label">நேரக்கணக்கு</string>
@@ -61,7 +60,6 @@
 
     <!-- Result -->
     <string name="result_title">முடிவு</string>
-    <string name="result_heading">முடிவு, நிலை %1$d</string>
     <string name="result_attempted">முயற்சித்தது: %2$d இல் %1$d</string>
     <string name="result_correct">சரி: %1$d</string>
     <string name="result_wrong">தவறு: %1$d</string>
@@ -70,8 +68,6 @@
     <string name="result_time">எடுத்த நேரம்: %1$s</string>
     <string name="result_none_wrong">தவறான கேள்விகள் இல்லை. நன்று.</string>
     <string name="practice_wrong_questions">தவறான கேள்விகளைப் பயிற்சி செய் (%1$d)</string>
-    <string name="next_level">அடுத்த நிலை</string>
-    <string name="repeat_level">இதே நிலையை மீண்டும்</string>
 
     <!-- Settings -->
     <string name="sec_language">மொழி அமைப்புகள்</string>
@@ -256,4 +252,37 @@
     <string name="reset_test_title">தேர்வை மீட்டமை</string>
     <string name="reset_test_msg">இது நடந்துகொண்டிருக்கும் தேர்வையும் சேமித்த விடைகளையும் அழிக்கும், அதனால் அடுத்த தேர்வு முதல் கேள்வியிலிருந்து மீண்டும் தொடங்கும்.</string>
     <string name="palette_current">தற்போதைய கேள்வி</string>
+    <string name="series_n">தொடர் %1$d</string>
+    <string name="result_heading">முடிவு, தொடர் %1$d</string>
+    <string name="next_series">அடுத்த தொடர்</string>
+    <string name="repeat_series">இந்தத் தொடரை மீண்டும் செய்யவும்</string>
+    <string name="show_hint">குறிப்பைக் காட்டு</string>
+    <string name="hide_hint">குறிப்பை மறை</string>
+    <string name="hint_increasing">பதங்களுக்கு இடையிலான வித்தியாசங்களைப் பாருங்கள். வித்தியாசங்கள் அதிகரிக்கின்றன.</string>
+    <string name="hint_constant">பதங்களுக்கு இடையிலான வித்தியாசங்களைப் பாருங்கள். அவை இறுதி வரை ஒரே மாதிரியாகவே இருக்கின்றன.</string>
+    <string name="hint_multiplication">ஒவ்வொரு பதத்தையும் அதற்கு முந்தைய பதத்தால் வகுத்துப் பாருங்கள். ஒவ்வொரு முறையும் ஒரே விடை வரலாம்.</string>
+    <string name="hint_square_cube">பதங்களைச் சிறிய எண்களின் வர்க்கங்கள், கனங்களுடன் ஒப்பிடுங்கள். ஒரு பதம் ஒரு வர்க்கத்தை விட ஒன்று அதிகமாகவோ ஒன்று குறைவாகவோ இருக்கலாம்.</string>
+    <string name="hint_alternating">இது இரண்டு தொடர்கள் சேர்ந்ததாக இருக்கலாம். ஒவ்வொரு இரண்டாவது பதத்தைப் படித்து, ஒவ்வொரு குழுவுக்கும் அதன் சொந்த விதி உள்ளதா என்று பாருங்கள்.</string>
+    <string name="hint_mixed">முதலில் வித்தியாசங்களைப் பாருங்கள். அவை ஒரு விதியாக அமையவில்லை என்றால், பெருக்கவோ வகுக்கவோ முயற்சி செய்யுங்கள்.</string>
+    <string name="sec_history">தேர்வு வரலாறு</string>
+    <string name="history_title">தேர்வு வரலாறு</string>
+    <string name="history_empty">இதுவரை தேர்வுகள் இல்லை. ஒரு தேர்வை முடித்தால் அது இங்கே சேமிக்கப்படும்.</string>
+    <string name="history_row">%1$s. %2$d கேள்விகள், %3$d சரி, %4$d தவறு, %5$d முயற்சிக்காதவை. நேரம் %6$s.</string>
+    <string name="progress_title">முன்னேற்றம்</string>
+    <string name="progress_last_five">கடைசி ஐந்து தேர்வுகள், புதியது முதலில்</string>
+    <string name="progress_best">சிறந்த மதிப்பெண்: %1$d / %2$d, %3$d சதவீதம், %4$s அன்று.</string>
+    <string name="progress_average">கடைசி ஐந்தின் சராசரி: %1$d சதவீதம்.</string>
+    <string name="progress_improving">நீங்கள் முன்னேறுகிறீர்கள். கடைசி மூன்று தேர்வுகளின் சராசரி %1$d சதவீதம், அதற்கு முந்தைய மூன்றின் சராசரி %2$d சதவீதம்.</string>
+    <string name="progress_steady">உங்கள் மதிப்பெண்கள் ஒரே அளவில் உள்ளன, சுமார் %1$d சதவீதம்.</string>
+    <string name="progress_slipping">உங்கள் மதிப்பெண்கள் குறைந்துள்ளன. கடைசி மூன்று தேர்வுகளின் சராசரி %1$d சதவீதம், அதற்கு முந்தைய மூன்றின் சராசரி %2$d சதவீதம்.</string>
+    <string name="progress_need_more">இன்னும் சில தேர்வுகள் செய்தால், நீங்கள் முன்னேறுகிறீர்களா என்று இது சொல்லும்.</string>
+    <string name="detail_title">தேர்வு %1$d</string>
+    <string name="type_row">%1$s: %2$d / %3$d சரி, %4$s.</string>
+    <string name="order_easy_only">எளிதான கேள்விகள் மட்டும்</string>
+    <string name="order_medium_only">நடுத்தரமான கேள்விகள் மட்டும்</string>
+    <string name="order_hard_only">கடினமான கேள்விகள் மட்டும்</string>
+    <string name="practice_summary_title">பயிற்சி முடிந்தது</string>
+    <string name="summary_attempted">முயற்சித்த கேள்விகள்: %1$d / %2$d</string>
+    <string name="summary_time">மொத்த நேரம்: %1$s</string>
+    <string name="practice_finish">முடிக்கவும்</string>
 </resources>
