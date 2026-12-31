@@ -1,0 +1,15 @@
+# Signing material. Never commit the keystore or its password: together they
+# let anyone sign a fake update that Android will accept over the real app.
+keystore.jks
+ks.pass
+*.jks
+*.keystore
+*.pass
+signing/
+signing-*/
+
+# Build output
+build/
+*.apk
+*.ap_
+*.dex

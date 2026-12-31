@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">संख्या श्रेणी - अफ़सल</string>
+    <string name="app_subtitle">SSC, RRB और बैंक परीक्षाओं के लिए संख्या श्रेणी अभ्यास और टेस्ट</string>
+
+    <string name="menu_practice">अभ्यास</string>
+    <string name="menu_test">टेस्ट</string>
+    <string name="menu_settings">सेटिंग्स</string>
+    <string name="menu_feedback">फ़ीडबैक</string>
+    <string name="menu_about">ऐप के बारे में</string>
+
+    <!-- Practice -->
+    <string name="question_of">प्रश्न %1$d / %2$d</string>
+    <string name="option_n">विकल्प %1$d: %2$s</string>
+    <string name="option_n_correct">विकल्प %1$d: %2$s, सही उत्तर</string>
+    <string name="option_n_wrong">विकल्प %1$d: %2$s, गलत उत्तर</string>
+    <string name="option_n_pending">विकल्प %1$d: %2$s, चुना गया</string>
+    <string name="show_explanation">समझाइश दिखाएँ</string>
+    <string name="hide_explanation">समझाइश छिपाएँ</string>
+    <string name="explanation_text">सही उत्तर: %1$s.\n%2$s</string>
+    <string name="next">अगला</string>
+    <string name="previous">पिछला</string>
+    <string name="back_to_menu">मेन्यू पर वापस</string>
+    <string name="fb_correct">सही.</string>
+    <string name="fb_wrong">गलत उत्तर. फिर से कोशिश कीजिए.</string>
+    <string name="fb_already_right">यह आप पहले ही सही कर चुके हैं. तर्क सुनने के लिए समझाइश दिखाएँ दबाइए, या अगला दबाइए.</string>
+    <string name="fb_last">यह आख़िरी प्रश्न है.</string>
+    <string name="fb_first">यह पहला प्रश्न है.</string>
+    <string name="fb_explain_hidden">समझाइश छिपा दी गई.</string>
+    <string name="wrong_set_title">गलत प्रश्न</string>
+
+    <!-- Test -->
+    <string name="level_n">लेवल %1$d</string>
+    <string name="questions_in_level">इस लेवल के प्रश्न</string>
+    <string name="time_per_question">हर प्रश्न के लिए समय</string>
+    <string name="timer_label">टाइमर</string>
+    <string name="count_10">10 प्रश्न</string>
+    <string name="count_20">20 प्रश्न</string>
+    <string name="count_25">25 प्रश्न</string>
+    <string name="count_30">30 प्रश्न</string>
+    <string name="count_35">35 प्रश्न</string>
+    <string name="count_40">40 प्रश्न</string>
+    <string name="rate_1">हर प्रश्न के लिए 1 मिनट</string>
+    <string name="rate_15">हर प्रश्न के लिए 1 मिनट 30 सेकंड</string>
+    <string name="rate_2">हर प्रश्न के लिए 2 मिनट</string>
+    <string name="on">चालू</string>
+    <string name="off">बंद</string>
+    <string name="start_test">टेस्ट शुरू करें</string>
+    <string name="resume_test">टेस्ट जारी रखें, प्रश्न %1$d / %2$d</string>
+    <string name="test_total_time">इस टेस्ट का कुल समय: %1$s</string>
+    <string name="test_no_timer">इस टेस्ट की कोई समय सीमा नहीं है</string>
+    <string name="submit">उत्तर जमा करें</string>
+    <string name="fb_choose_first">पहले एक विकल्प चुनिए, फिर सहेजें और अगला दबाइए.</string>
+    <string name="fb_pending">%1$s चुना गया. उत्तर पक्का करने के लिए सहेजें और अगला दबाइए. आप इसे बदल भी सकते हैं.</string>
+    <string name="fb_locked">उत्तर पक्का हो गया.</string>
+    <string name="fb_time_up">समय ख़त्म. टेस्ट बंद हो रहा है और आपका नतीजा तैयार है.</string>
+    <string name="fb_half_time">टेस्ट का आधा समय बीत गया.</string>
+    <string name="fb_ninety">टेस्ट का नब्बे प्रतिशत समय बीत गया.</string>
+    <string name="status_line">प्रश्न %1$d/%2$d   स्कोर %3$d   बचा समय %4$s</string>
+    <string name="status_line_no_timer">प्रश्न %1$d/%2$d   स्कोर %3$d   लगा समय %4$s</string>
+
+    <!-- Result -->
+    <string name="result_title">नतीजा</string>
+    <string name="result_heading">नतीजा, लेवल %1$d</string>
+    <string name="result_attempted">कोशिश की: %2$d में से %1$d</string>
+    <string name="result_correct">सही: %1$d</string>
+    <string name="result_wrong">गलत: %1$d</string>
+    <string name="result_unanswered">छोड़े गए: %1$d</string>
+    <string name="result_score">स्कोर: %2$d में से %1$d, %3$d प्रतिशत</string>
+    <string name="result_time">लगा समय: %1$s</string>
+    <string name="result_none_wrong">कोई गलत प्रश्न नहीं. बढ़िया.</string>
+    <string name="practice_wrong_questions">गलत प्रश्नों का अभ्यास (%1$d)</string>
+    <string name="next_level">अगला लेवल</string>
+    <string name="repeat_level">यही लेवल दोहराएँ</string>
+
+    <!-- Settings -->
+    <string name="sec_language">भाषा सेटिंग्स</string>
+    <string name="sec_test">टेस्ट सेटिंग्स</string>
+    <string name="sec_practice">अभ्यास सेटिंग्स</string>
+    <string name="sec_accessibility">सुगम्यता सेटिंग्स</string>
+    <string name="sec_feedback">फ़ीडबैक</string>
+    <string name="sec_about">ऐप के बारे में</string>
+    <string name="language_note">इस पहले बिल्ड में प्रश्न अंग्रेज़ी में हैं. ऐप के लेबल के मलयालम, हिंदी और तमिल अनुवाद अगले अपडेट में आएँगे.</string>
+    <string name="lang_english">अंग्रेज़ी</string>
+    <string name="lang_malayalam">मलयालम</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_tamil">तमिल</string>
+    <string name="lang_not_ready">इस बिल्ड में अनुवाद नहीं हैं. अभी अंग्रेज़ी दिखाई जाएगी.</string>
+    <string name="practice_sounds">आवाज़ें</string>
+    <string name="practice_shuffle">अभ्यास के प्रश्न मिला दें</string>
+    <string name="text_size">अक्षरों का आकार</string>
+    <string name="text_normal">सामान्य</string>
+    <string name="text_large">बड़ा</string>
+    <string name="text_xlarge">बहुत बड़ा</string>
+    <string name="vibration">गलत उत्तर पर कंपन</string>
+    <string name="feedback_email">ईमेल फ़ीडबैक</string>
+    <string name="feedback_whatsapp">WhatsApp चैट</string>
+    <string name="feedback_note">पता और विषय भरकर आपका ईमेल ऐप खुलेगा. अपना संदेश लिखकर भेजिए.</string>
+    <string name="no_email_app">इस डिवाइस पर कोई ईमेल ऐप नहीं मिला.</string>
+    <string name="no_whatsapp">इस डिवाइस पर न ब्राउज़र मिला न WhatsApp ऐप.</string>
+    <string name="about_body">संख्या श्रेणी - अफ़सल\nवर्ज़न %1$s\n\nSSC, RRB और बैंक परीक्षा पेपर से %2$d अभ्यास प्रश्न, पूरी समझाइश के साथ.\n\nहर स्क्रीन TalkBack के साथ चलती है. फ़ोकस प्रश्न से चारों विकल्पों पर और फिर बटनों पर जाता है. सभी बटन कम से कम 48 dp ऊँचे हैं, अक्षर बड़े और साफ़ हैं, और सेटिंग्स में अक्षरों का आकार बढ़ाया जा सकता है.\n\nअभ्यास मोड में आप प्रश्न सही होने तक फिर से कोशिश कर सकते हैं. टेस्ट मोड में हर प्रश्न पर एक ही मौका मिलता है, जमा करने का चरण और पूरे टेस्ट के लिए समय सीमा होती है.</string>
+    <string name="about_bank">प्रश्न बैंक: %1$d प्रश्न</string>
+    <string name="resume_practice">अभ्यास जारी रखें, प्रश्न %1$d / %2$d</string>
+
+    <!-- Durations -->
+    <string name="dur_h_m">%1$d मिनट %2$d सेकंड</string>
+    <string name="dur_m">%1$d मिनट</string>
+    <string name="dur_s">%1$d सेकंड</string>
+    <string name="dur_hour_m">%1$d घंटे %2$d मिनट</string>
+
+    <string name="feedback_subject">संख्या श्रेणी ऐप के लिए फ़ीडबैक</string>
+    <string name="fb_press_explain_hint">तर्क सुनने के लिए समझाइश दिखाएँ दबाइए, या अगला दबाइए.</string>
+    <string name="fb_wrong_test">गलत उत्तर.</string>
+    <string name="cd_question">प्रश्न %1$d / %2$d. %3$s</string>
+    <string name="cd_question_test">प्रश्न %1$d / %2$d. स्कोर %3$d. बचा समय %4$s.</string>
+    <string name="cd_question_test_notimer">प्रश्न %1$d / %2$d. स्कोर %3$d.</string>
+    <string name="level_bank_info">लेवल %1$d. बैंक में %2$d प्रश्न.</string>
+    <string name="time_left">बचा समय %1$s.</string>
+    <string name="test_settings_note">टाइमर पूरे टेस्ट के लिए चलता है. कुल समय हर प्रश्न का समय गुणा प्रश्नों की संख्या है.</string>
+
+    <string name="close_test">टेस्ट बंद करें</string>
+    <string name="clear_response">उत्तर हटाएँ</string>
+    <string name="mark_for_review">समीक्षा के लिए चिह्नित करें</string>
+    <string name="unmark_for_review">चिह्न हटाएँ</string>
+    <string name="save_and_next">सहेजें और अगला</string>
+    <string name="question_palette">प्रश्न पैलेट</string>
+    <string name="submit_test">टेस्ट जमा करें</string>
+    <string name="palette_title">प्रश्न पैलेट</string>
+    <string name="status_answered">उत्तर दिया</string>
+    <string name="status_not_answered">उत्तर नहीं दिया</string>
+    <string name="status_marked">समीक्षा के लिए चिह्नित</string>
+    <string name="status_answered_marked">उत्तर दिया, समीक्षा के लिए चिह्नित</string>
+    <string name="palette_entry">प्रश्न %1$d. %2$s</string>
+    <string name="cd_palette_entry">प्रश्न %1$d. %2$s. खोलने के लिए दो बार टैप करें.</string>
+    <string name="fb_cleared">उत्तर हटा दिया. एक विकल्प चुनकर सहेजें और अगला दबाइए.</string>
+    <string name="fb_marked">समीक्षा के लिए चिह्नित किया.</string>
+    <string name="fb_unmarked">चिह्न हटा दिया.</string>
+    <string name="fb_saved">उत्तर सहेजा गया.</string>
+    <string name="fb_cannot_clear">यह उत्तर पहले ही सहेजा जा चुका है. इसे हटाया नहीं जा सकता.</string>
+    <string name="fb_closed">टेस्ट बंद हुआ. आपके उत्तर सहेजे गए हैं और आप टेस्ट स्क्रीन से यह टेस्ट जारी रख सकते हैं.</string>
+    <string name="confirm_submit_title">टेस्ट जमा करें</string>
+    <string name="confirm_submit_msg">आपने %2$d में से %1$d प्रश्नों के उत्तर दिए. %3$d प्रश्नों के उत्तर नहीं दिए. अभी टेस्ट जमा करें?</string>
+    <string name="confirm_close_title">टेस्ट बंद करें</string>
+    <string name="confirm_close_msg">आपके उत्तर सहेजे गए हैं. आप टेस्ट स्क्रीन से यह टेस्ट जारी रख सकते हैं.</string>
+    <string name="yes_submit">टेस्ट जमा करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="num_of">%1$d/%2$d</string>
+    <string name="rate_25">हर प्रश्न के लिए 2 मिनट 30 सेकंड</string>
+    <string name="rate_3">हर प्रश्न के लिए 3 मिनट</string>
+    <string name="fb_all_answered">हर प्रश्न का उत्तर दिया जा चुका है. टेस्ट जमा हो रहा है.</string>
+    <string name="time_used">लगा समय %1$s.</string>
+    <string name="back_to_settings">सेटिंग्स पर वापस</string>
+    <string name="question_mark_words">प्रश्नवाचक चिह्न</string>
+    <bool name="ui_translated">true</bool>
+    <string name="sec_sound">ध्वनि सेटिंग्स</string>
+    <string name="sound_master">ध्वनि और कंपन</string>
+    <string name="sound_master_hint">एक टिक ध्वनि और कंपन दोनों को साथ में चालू या बंद करता है।</string>
+    <string name="correct_sound">सही उत्तर की ध्वनि</string>
+    <string name="wrong_sound">गलत उत्तर की ध्वनि</string>
+    <string name="timer_sound">टाइमर ध्वनि</string>
+    <string name="sound_off">बंद</string>
+    <string name="sound_chime">झंकार</string>
+    <string name="sound_applause">तालियाँ</string>
+    <string name="sound_sparkle">चमक</string>
+    <string name="sound_bell">घंटी</string>
+    <string name="sound_fanfare">फैनफेयर</string>
+    <string name="sound_buzz">गुंजन</string>
+    <string name="sound_thud">धप</string>
+    <string name="sound_descend">उतार</string>
+    <string name="sound_click">क्लिक</string>
+    <string name="sound_womp">वूम्प</string>
+    <string name="sound_beep">बीप</string>
+    <string name="sound_tick">टिक</string>
+    <string name="question_order">प्रश्नों का क्रम</string>
+    <string name="order_mixed">मिला-जुला</string>
+    <string name="order_shuffle">शफल, हर बार अलग क्रम</string>
+    <string name="order_easy_medium_hard">आसान, फिर मध्यम, फिर कठिन</string>
+    <string name="order_hard_medium_easy">कठिन, फिर मध्यम, फिर आसान</string>
+    <string name="order_medium_hard_easy">मध्यम, फिर कठिन, फिर आसान</string>
+    <string name="order_hard_easy_medium">कठिन, फिर आसान, फिर मध्यम</string>
+    <string name="order_hint">मिला-जुला आसान, मध्यम और कठिन प्रश्न पूरे सेट में फैला देता है, इसलिए परीक्षा जैसा लगता है। शफल हर बार अलग क्रम देता है।</string>
+    <string name="sec_permissions">अनुमतियाँ</string>
+    <string name="perm_vibrate_title">कंपन</string>
+    <string name="perm_vibrate_body">ऐप सिर्फ़ एक अनुमति माँगता है, वाइब्रेट। यह अनुमति सही उत्तर के बाद तीन छोटे कंपन और गलत उत्तर के बाद एक लंबे कंपन के लिए इस्तेमाल होती है। ऐप इंस्टॉल होते समय Android यह अनुमति खुद दे देता है, इसलिए स्वीकार करने के लिए कोई पॉप अप नहीं आता और हाथ से कुछ अनुमति देने की ज़रूरत नहीं।</string>
+    <string name="perm_none_title">कोई और अनुमति नहीं</string>
+    <string name="perm_none_body">ऐप स्टोरेज, संपर्क, लोकेशन, कैमरा, माइक्रोफ़ोन या सूचनाएँ नहीं माँगता। कुछ भी फ़ोन से बाहर नहीं जाता: प्रश्न ऐप के अंदर हैं, और प्रगति सिर्फ़ फ़ोन में सहेजी जाती है।</string>
+    <string name="perm_blocked_title">अगर कुछ काम न करे</string>
+    <string name="perm_blocked_body">कंपन: अगर कंपन न हो, तो देखें कि फ़ोन की सेटिंग्स में कंपन चालू है, फ़ोन डू नॉट डिस्टर्ब में नहीं है, और बैटरी सेवर बंद है। कुछ फ़ोन में टच या सिस्टम कंपन के लिए अलग स्विच भी होता है।\n\nध्वनि: अगर ध्वनि न हो, तो मीडिया वॉल्यूम देखें, और देखें कि ध्वनि सेटिंग्स में ध्वनि और कंपन का टिक चालू है।\n\nध्वनि और कंपन का टिक बंद हो तो, अलग-अलग ध्वनियाँ चाहे जो चुनी हों, ध्वनि और कंपन दोनों बंद रहते हैं।\n\nकुछ फ़ोन बैकग्राउंड में चल रहे ऐप को रोक देते हैं, जिससे टेस्ट की टाइमर रुक सकती है। टेस्ट स्क्रीन सामने न हो तो टाइमर अपने आप रुक जाती है, और टेस्ट फिर खोलने पर वहीं से चलती है।</string>
+    <string name="sec_how_to_use">कैसे इस्तेमाल करें</string>
+    <string name="howto_intro">यहाँ सब कुछ TalkBack के साथ काम करता है। आगे बढ़ने के लिए दाएँ स्वाइप करें और पीछे जाने के लिए बाएँ। चुनने के लिए दो बार टैप करें।</string>
+    <string name="howto_question_title">प्रश्न स्क्रीन</string>
+    <string name="howto_question_body">प्रश्न सबसे ऊपर है, फिर चार विकल्प, फिर बटन। हर विकल्प अपने नंबर के साथ पढ़ा जाता है, जैसे विकल्प 2: 322। श्रृंखला पदों के बीच ठहराव के साथ पढ़ी जाती है, और छूटा हुआ पद प्रश्नवाचक चिह्न के रूप में पढ़ा जाता है। समझाइश दिखाएँ सही उत्तर और उसका कारण पढ़ता है।</string>
+    <string name="howto_practice_title">अभ्यास मोड</string>
+    <string name="howto_practice_body">अभ्यास मोड में टाइमर नहीं है. पैटर्न सीखने की जगह यही है.\n\nहोम स्क्रीन पर अभ्यास मोड खोलें. सेट में कितने प्रश्न हैं और वे किस क्रम में आते हैं, यह शुरू की स्क्रीन बताती है. दोनों सेटिंग्स में बदले जाते हैं. अभ्यास शुरू करें दबाइए.\n\nप्रश्न सबसे ऊपर है. उसके नीचे चार विकल्प हैं, जो विकल्प 1, विकल्प 2, विकल्प 3 और विकल्प 4 के रूप में पढ़े जाते हैं. उनमें आगे बढ़ने के लिए दाएँ स्वाइप करें और चुनने के लिए दो बार टैप करें.\n\nगलत विकल्प चुनने पर ऐप गलत ध्वनि बजाता है और उस विकल्प को गलत के रूप में चिह्नित कर देता है. सही होने तक उसी प्रश्न पर फिर कोशिश कर सकते हैं.\n\nसही विकल्प चुनने पर ऐप सही ध्वनि बजाता है.\n\nसमझाइश दिखाएँ सही उत्तर और हल पढ़ता है.\n\nअगला और पिछला प्रश्नों के बीच ले जाते हैं. आपकी जगह सहेजी रहती है, इसलिए ऐप छोड़कर बाद में आगे बढ़ सकते हैं.\n\nरीसेट स्क्रीन के ऊपर बाईं तरफ़ है. यह आपकी जगह मिटाकर अभ्यास फिर पहले प्रश्न से शुरू करता है.</string>
+    <string name="howto_test_title">टेस्ट मोड</string>
+    <string name="howto_test_body">टेस्ट में हर प्रश्न पर एक ही मौका होता है, और पूरे टेस्ट के लिए एक टाइमर.
+
+होम स्क्रीन पर टेस्ट सीरीज़ खोलें. कितने प्रश्न हैं और टेस्ट में कितना समय लगेगा, यह शुरू की स्क्रीन बताती है. दोनों सेटिंग्स में बदले जाते हैं. टेस्ट शुरू करें दबाइए.
+
+स्क्रीन के ऊपर टेस्ट बंद करें, प्रश्न संख्या और बचा समय रहते हैं.
+
+किसी विकल्प को चुनकर उस पर निशान लगाइए. सहेजने तक अपना मन बदल सकते हैं. सहेजें और अगला उत्तर पक्का करके अगले प्रश्न पर ले जाता है. सहेजने से पहले उत्तर हटाएँ निशान हटा देता है. समीक्षा के लिए चिह्नित करें प्रश्न पर झंडा लगाता है ताकि आप उस पर वापस आ सकें.
+
+प्रश्न पैलेट हर प्रश्न को उसकी स्थिति के साथ दिखाता है: उत्तर दिया, उत्तर नहीं दिया, या समीक्षा के लिए चिह्नित. किसी पर दो बार टैप करके उस पर पहुँच सकते हैं.
+
+पिछला एक प्रश्न पीछे ले जाता है. टेस्ट जमा करें टेस्ट जल्दी खत्म करने से पहले पूछता है.
+
+आधे समय पर टाइमर दो बार बीप करता है, नब्बे प्रतिशत पर तीन बार, और समय खत्म होने पर चार बार. समय खत्म होने पर टेस्ट अपने आप बंद होकर नतीजा दिखाता है.
+
+रीसेट स्क्रीन के ऊपर बाईं तरफ़ है. यह चल रहा टेस्ट और उसके सहेजे गए उत्तर मिटा देता है.
+
+आख़िरी प्रश्न के बाद एक रिपोर्ट आती है: कितने सही, कितने गलत, कितने छूटे, स्कोर, लगा समय, और आपके पैटर्न के बारे में यह टेस्ट क्या दिखाता है. रिपोर्ट से गलत प्रश्नों का अभ्यास तुरंत किया जा सकता है.</string>
+    <string name="howto_settings_title">सेटिंग्स</string>
+    <string name="howto_settings_body">ऐप की हर पसंद सेटिंग्स में है. होम स्क्रीन के ऊपर बाईं तरफ़ से इसे खोलें. हर आइटम अपनी अलग स्क्रीन पर खुलता है, और बैक बटन आपको सूची पर वापस लाता है.\n\nभाषा ऐप के शब्द और प्रश्नों की भाषा बदलती है. अंग्रेज़ी, मलयालम, हिंदी या तमिल चुनें. बदलाव तुरंत हो जाता है, ऐप दोबारा खोलने की ज़रूरत नहीं.\n\nटेस्ट सेटिंग्स में एक टेस्ट के प्रश्नों की संख्या, हर प्रश्न के लिए मिनट, टाइमर चालू है या नहीं, और प्रश्नों का क्रम रहता है. एक टेस्ट का कुल समय हर प्रश्न के मिनट गुणा प्रश्नों की संख्या है.\n\nअभ्यास सेटिंग्स में अभ्यास के प्रश्नों का क्रम रहता है.\n\nध्वनि सेटिंग्स में एक टिक है जो ध्वनि और कंपन दोनों को साथ में चालू या बंद करता है. उसके नीचे तीन पसंद हैं: सही उत्तर की ध्वनि, गलत उत्तर की ध्वनि और टाइमर ध्वनि. सुनने के लिए किसी पसंद पर टैप करें. टैप करते ही वह सहेजी जाती है, और बैक बटन उसे बनाए रखता है.\n\nसुगम्यता अक्षरों का आकार सामान्य, बड़ा या बहुत बड़ा करती है.\n\nकैसे इस्तेमाल करें यही गाइड है, तीन हिस्सों में.\n\nऐप के बारे में बताता है कि ऐप क्या है और प्रश्न कहाँ से आते हैं.\n\nफ़ीडबैक ऐप बनाने वाले व्यक्ति के साथ ईमेल या WhatsApp चैट खोलता है.</string>
+    <string name="howto_new_title">संस्करण 1.7 में नया क्या है</string>
+    <string name="howto_new_body">नई इनाम ध्वनियाँ: पुरानी बीप की जगह झंकार, तालियाँ, चमक, घंटी या फैनफेयर, साथ में गलत उत्तर की ध्वनि, और इन्हें चुनने के लिए ध्वनि सेटिंग्स स्क्रीन। अब एक टिक ध्वनि और कंपन दोनों को साथ में चालू या बंद करता है। अभ्यास और टेस्ट दोनों में प्रश्नों का क्रम मिलाया जा सकता है, शफल किया जा सकता है, या आसान से कठिन और कठिन से आसान चलाया जा सकता है। होम स्क्रीन का रीसेट बटन चल रहा टेस्ट मिटा देता है। ऐप अब Android 10 और उससे ऊपर चलता है।</string>
+    <string name="reset">रीसेट</string>
+    <string name="reset_title">चल रहा टेस्ट रीसेट करें</string>
+    <string name="reset_msg">इससे चल रहा टेस्ट और सहेजे गए उत्तर मिट जाते हैं, इसलिए अगला टेस्ट पहले प्रश्न से फिर शुरू होगा। आपकी सेटिंग्स और आपका लेवल बने रहते हैं।</string>
+    <string name="reset_confirm">रीसेट</string>
+    <string name="reset_done">चल रहा टेस्ट मिटा दिया गया है।</string>
+    <string name="reset_nothing">कोई टेस्ट नहीं चल रहा है।</string>
+    <string name="about_source_body">इस ऐप में 1500 संख्या श्रेणी प्रश्न हैं।\n\nइनमें 1005 प्रश्न पिछले सालों के पेपरों से लिए गए असली प्रश्न हैं: SSC CGL, SSC CHSL, SSC MTS, SSC CPO, SSC Stenographer, SSC GD Constable, SSC Selection Post, RRB NTPC, RRB Group D, RRB ALP, IBPS PO, IBPS Clerk, SBI PO, SBI Clerk, LIC Assistant और UPSC Civil Services Prelims CSAT. पेपर 2015 से 2026 तक के हैं।\n\nबाकी 495 प्रश्न हमने खुद उसी कठिनाई पर लिखे हैं, क्योंकि इन परीक्षाओं में इस तरह के संख्या श्रेणी प्रश्न 1500 तक पहुँचने के लिए पर्याप्त नहीं हैं। ये किसी पेपर से नहीं लिए गए हैं।\n\nहर उत्तर पैटर्न सुलझाकर निकाला गया है। जहाँ किसी पेपर की छपी उत्तर कुंजी पैटर्न से मेल नहीं खाती थी, वहाँ प्रश्न को ठीक करने के बजाय छोड़ दिया गया।\n\nकठिनाई: 128 आसान, 791 मध्यम, 581 कठिन।</string>
+    <string name="loading_questions">प्रश्न लोड हो रहे हैं</string>
+    <string name="load_failed">प्रश्न लोड नहीं हो सके. ऐप को फिर से इंस्टॉल करें.</string>
+    <string name="test_state_stale">सहेजा गया टेस्ट अब उपलब्ध नहीं है. नया टेस्ट शुरू करें.</string>
+    <string name="about_version">वर्ज़न %1$s, बिल्ड %2$d</string>
+    <string name="about_source_title">प्रश्न कहाँ से आते हैं</string>
+    <string name="about_app_body">संख्या श्रेणी - अफ़सल, SSC, RRB, IBPS, SBI, LIC और UPSC परीक्षाओं के संख्या श्रेणी प्रश्नों का अभ्यास है.\n\nइसमें %5$d प्रश्न हैं, हर प्रश्न के चार विकल्प, एक सही उत्तर और हल दिखाने वाली एक छोटी समझाइश है.\n\nप्रश्न उन परीक्षाओं के पिछले सालों के पेपरों से हैं, %1$d से %2$d तक: इनमें %3$d प्रश्न उन पेपरों के असली प्रश्न हैं, और %4$d इसी स्तर पर इस ऐप के लिए लिखे गए हैं.\n\nऐप अंग्रेज़ी, मलयालम, हिंदी और तमिल में चलता है. सेटिंग्स में भाषा बदली जा सकती है.\n\nसब कुछ TalkBack के साथ काम करता है. पहले प्रश्न पढ़ा जाता है, फिर चार विकल्प, फिर बटन. अक्षर बड़े हैं, बटन बड़े हैं और कंट्रास्ट ज़्यादा है. सेटिंग्स में अक्षरों का आकार बढ़ाया जा सकता है.\n\nऐप बिना इंटरनेट भी चलता है. आपकी सेटिंग्स, अभ्यास में आपकी जगह और चल रहा टेस्ट इसी फ़ोन में रहते हैं, और कुछ भी कहीं नहीं भेजा जाता.</string>
+    <string name="menu_test_series">टेस्ट सीरीज़</string>
+    <string name="menu_practice_mode">अभ्यास मोड</string>
+    <string name="start_questions">इस टेस्ट के प्रश्न</string>
+    <string name="start_total_time">कुल समय</string>
+    <string name="start_change_in_settings">दोनों सेटिंग्स में बदले जा सकते हैं.</string>
+    <string name="start_practice_questions">इस सेट के प्रश्न</string>
+    <string name="start_order">क्रम</string>
+    <string name="start_practice">अभ्यास शुरू करें</string>
+    <string name="report_title">यह टेस्ट क्या दिखाता है.</string>
+    <string name="rep_fastest">आपके सबसे तेज़ प्रश्न %1$s थे, हर एक लगभग %2$d सेकंड में.</string>
+    <string name="rep_slowest">आपके सबसे धीमे प्रश्न %1$s थे, हर एक लगभग %2$d सेकंड में.</string>
+    <string name="rep_wrong_type">आप सबसे ज़्यादा %1$s पर गलत हुए.</string>
+    <string name="rep_steady">%1$s पर आप स्थिर हैं.</string>
+    <string name="rep_rushing">जो गलत हुए उनका उत्तर आपने सही हुए प्रश्नों से तेज़ दिया, लगभग %1$d सेकंड बनाम %2$d. यह जानकारी न होने जैसा नहीं, जल्दबाज़ी जैसा लगता है.</string>
+    <string name="rep_hard">%2$d कठिन प्रश्नों में से %1$d गलत हुए.</string>
+    <string name="rep_none">इस टेस्ट में कोई पैटर्न दिखाने के लिए पर्याप्त नहीं है.</string>
+    <string name="pt_increasing_difference">बढ़ता अंतर</string>
+    <string name="pt_constant_difference">स्थिर अंतर</string>
+    <string name="pt_multiplication">गुणा</string>
+    <string name="pt_square_cube">वर्ग या घन पर आधारित</string>
+    <string name="pt_alternating">बारी-बारी वाला</string>
+    <string name="pt_mixed">मिला-जुला</string>
+    <string name="settings_intro">ऐप की हर पसंद सेटिंग्स में है. हर आइटम अपनी अलग स्क्रीन पर खुलता है, और बैक बटन आपको सूची पर वापस लाता है.</string>
+    <string name="sec_about_app">ऐप के बारे में</string>
+    <string name="reset_practice_title">अभ्यास रीसेट करें</string>
+    <string name="reset_practice_msg">यह अभ्यास में आपकी जगह मिटाकर पहले प्रश्न से फिर शुरू कर देता है.</string>
+    <string name="reset_test_title">टेस्ट रीसेट करें</string>
+    <string name="reset_test_msg">यह चल रहा टेस्ट और सहेजे गए उत्तर मिटा देता है, इसलिए अगला टेस्ट पहले प्रश्न से फिर शुरू होता है.</string>
+    <string name="palette_current">मौजूदा प्रश्न</string>
+</resources>

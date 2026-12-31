@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">எண் தொடர் - அப்சல்</string>
+    <string name="app_subtitle">SSC, RRB மற்றும் வங்கித் தேர்வுகளுக்கான எண் தொடர் பயிற்சி மற்றும் தேர்வுகள்</string>
+
+    <string name="menu_practice">பயிற்சி</string>
+    <string name="menu_test">தேர்வு</string>
+    <string name="menu_settings">அமைப்புகள்</string>
+    <string name="menu_feedback">கருத்து</string>
+    <string name="menu_about">செயலி பற்றி</string>
+
+    <!-- Practice -->
+    <string name="question_of">கேள்வி %1$d / %2$d</string>
+    <string name="option_n">விருப்பம் %1$d: %2$s</string>
+    <string name="option_n_correct">விருப்பம் %1$d: %2$s, சரியான விடை</string>
+    <string name="option_n_wrong">விருப்பம் %1$d: %2$s, தவறான விடை</string>
+    <string name="option_n_pending">விருப்பம் %1$d: %2$s, தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="show_explanation">விளக்கம் காட்டு</string>
+    <string name="hide_explanation">விளக்கத்தை மறை</string>
+    <string name="explanation_text">சரியான விடை: %1$s.\n%2$s</string>
+    <string name="next">அடுத்து</string>
+    <string name="previous">முந்தையது</string>
+    <string name="back_to_menu">மெனுவுக்குத் திரும்பு</string>
+    <string name="fb_correct">சரி.</string>
+    <string name="fb_wrong">தவறான விடை. மீண்டும் முயற்சி செய்யுங்கள்.</string>
+    <string name="fb_already_right">இதை ஏற்கனவே சரியாகச் செய்துவிட்டீர்கள். தர்க்கத்தைக் கேட்க விளக்கம் காட்டு அழுத்துங்கள், இல்லையெனில் அடுத்து அழுத்துங்கள்.</string>
+    <string name="fb_last">இது கடைசிக் கேள்வி.</string>
+    <string name="fb_first">இது முதல் கேள்வி.</string>
+    <string name="fb_explain_hidden">விளக்கம் மறைக்கப்பட்டது.</string>
+    <string name="wrong_set_title">தவறான கேள்விகள்</string>
+
+    <!-- Test -->
+    <string name="level_n">நிலை %1$d</string>
+    <string name="questions_in_level">இந்த நிலையில் உள்ள கேள்விகள்</string>
+    <string name="time_per_question">ஒரு கேள்விக்கான நேரம்</string>
+    <string name="timer_label">நேரக்கணக்கு</string>
+    <string name="count_10">10 கேள்விகள்</string>
+    <string name="count_20">20 கேள்விகள்</string>
+    <string name="count_25">25 கேள்விகள்</string>
+    <string name="count_30">30 கேள்விகள்</string>
+    <string name="count_35">35 கேள்விகள்</string>
+    <string name="count_40">40 கேள்விகள்</string>
+    <string name="rate_1">ஒரு கேள்விக்கு 1 நிமிடம்</string>
+    <string name="rate_15">ஒரு கேள்விக்கு 1 நிமிடம் 30 வினாடி</string>
+    <string name="rate_2">ஒரு கேள்விக்கு 2 நிமிடம்</string>
+    <string name="on">இயக்கு</string>
+    <string name="off">நிறுத்து</string>
+    <string name="start_test">தேர்வைத் தொடங்கு</string>
+    <string name="resume_test">தேர்வைத் தொடரவும், கேள்வி %1$d / %2$d</string>
+    <string name="test_total_time">இந்தத் தேர்வுக்கான மொத்த நேரம்: %1$s</string>
+    <string name="test_no_timer">இந்தத் தேர்வுக்கு நேர வரம்பு இல்லை</string>
+    <string name="submit">விடையைச் சமர்ப்பி</string>
+    <string name="fb_choose_first">முதலில் ஒரு விருப்பத்தைத் தேர்ந்தெடுங்கள், பிறகு சேமித்து அடுத்து அழுத்துங்கள்.</string>
+    <string name="fb_pending">%1$s தேர்ந்தெடுக்கப்பட்டது. விடையை உறுதி செய்ய சேமித்து அடுத்து அழுத்துங்கள். இன்னும் மாற்றலாம்.</string>
+    <string name="fb_locked">விடை உறுதி செய்யப்பட்டது.</string>
+    <string name="fb_time_up">நேரம் முடிந்தது. தேர்வு மூடப்படுகிறது, உங்கள் முடிவு தயார்.</string>
+    <string name="fb_half_time">தேர்வு நேரத்தின் பாதி முடிந்தது.</string>
+    <string name="fb_ninety">தேர்வு நேரத்தின் தொண்ணூறு சதவீதம் முடிந்தது.</string>
+    <string name="status_line">கேள்வி %1$d/%2$d   மதிப்பெண் %3$d   மீதமுள்ள நேரம் %4$s</string>
+    <string name="status_line_no_timer">கேள்வி %1$d/%2$d   மதிப்பெண் %3$d   எடுத்த நேரம் %4$s</string>
+
+    <!-- Result -->
+    <string name="result_title">முடிவு</string>
+    <string name="result_heading">முடிவு, நிலை %1$d</string>
+    <string name="result_attempted">முயற்சித்தது: %2$d இல் %1$d</string>
+    <string name="result_correct">சரி: %1$d</string>
+    <string name="result_wrong">தவறு: %1$d</string>
+    <string name="result_unanswered">விடை அளிக்காதது: %1$d</string>
+    <string name="result_score">மதிப்பெண்: %2$d இல் %1$d, %3$d சதவீதம்</string>
+    <string name="result_time">எடுத்த நேரம்: %1$s</string>
+    <string name="result_none_wrong">தவறான கேள்விகள் இல்லை. நன்று.</string>
+    <string name="practice_wrong_questions">தவறான கேள்விகளைப் பயிற்சி செய் (%1$d)</string>
+    <string name="next_level">அடுத்த நிலை</string>
+    <string name="repeat_level">இதே நிலையை மீண்டும்</string>
+
+    <!-- Settings -->
+    <string name="sec_language">மொழி அமைப்புகள்</string>
+    <string name="sec_test">தேர்வு அமைப்புகள்</string>
+    <string name="sec_practice">பயிற்சி அமைப்புகள்</string>
+    <string name="sec_accessibility">அணுகல் வசதி அமைப்புகள்</string>
+    <string name="sec_feedback">கருத்து</string>
+    <string name="sec_about">செயலி பற்றி</string>
+    <string name="language_note">இந்த முதல் பதிப்பில் கேள்விகள் ஆங்கிலத்தில் உள்ளன. செயலியின் லேபிள்களின் மலையாளம், இந்தி, தமிழ் மொழிபெயர்ப்புகள் அடுத்த புதுப்பிப்பில் வரும்.</string>
+    <string name="lang_english">ஆங்கிலம்</string>
+    <string name="lang_malayalam">மலையாளம்</string>
+    <string name="lang_hindi">இந்தி</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_not_ready">இந்தப் பதிப்பில் மொழிபெயர்ப்புகள் இல்லை. இப்போது ஆங்கிலம் காட்டப்படும்.</string>
+    <string name="practice_sounds">ஒலிகள்</string>
+    <string name="practice_shuffle">பயிற்சிக் கேள்விகளைக் கலக்கு</string>
+    <string name="text_size">எழுத்து அளவு</string>
+    <string name="text_normal">சாதாரணம்</string>
+    <string name="text_large">பெரியது</string>
+    <string name="text_xlarge">மிகப் பெரியது</string>
+    <string name="vibration">தவறான விடைக்கு அதிர்வு</string>
+    <string name="feedback_email">மின்னஞ்சல் கருத்து</string>
+    <string name="feedback_whatsapp">WhatsApp அரட்டை</string>
+    <string name="feedback_note">முகவரியும் தலைப்பும் நிரப்பப்பட்டு உங்கள் மின்னஞ்சல் செயலி திறக்கும். செய்தியை எழுதி அனுப்புங்கள்.</string>
+    <string name="no_email_app">இந்தச் சாதனத்தில் மின்னஞ்சல் செயலி இல்லை.</string>
+    <string name="no_whatsapp">இந்தச் சாதனத்தில் உலாவியும் இல்லை, WhatsApp செயலியும் இல்லை.</string>
+    <string name="about_body">எண் தொடர் - அப்சல்\nபதிப்பு %1$s\n\nSSC, RRB மற்றும் வங்கித் தேர்வுத் தாள்களில் இருந்து %2$d பயிற்சிக் கேள்விகள், முழு விளக்கத்துடன்.\n\nஎல்லாத் திரைகளும் TalkBack உடன் வேலை செய்யும். ஃபோகஸ் கேள்வியில் இருந்து நான்கு விருப்பங்களுக்கும், பிறகு பொத்தான்களுக்கும் நகர்கிறது. எல்லாப் பொத்தான்களும் குறைந்தது 48 dp உயரம், எழுத்துகள் பெரியதாகவும் தெளிவாகவும் உள்ளன, அமைப்புகளில் எழுத்து அளவைக் கூட்டலாம்.\n\nபயிற்சி பயன்முறையில் ஒரு கேள்வி சரியாகும் வரை மீண்டும் முயற்சி செய்யலாம். தேர்வு பயன்முறையில் ஒரு கேள்விக்கு ஒரே ஒரு வாய்ப்பு, சமர்ப்பிக்கும் படியும் முழுத் தேர்வுக்கான நேர வரம்பும் உண்டு.</string>
+    <string name="about_bank">கேள்வி வங்கி: %1$d கேள்விகள்</string>
+    <string name="resume_practice">பயிற்சியைத் தொடரவும், கேள்வி %1$d / %2$d</string>
+
+    <!-- Durations -->
+    <string name="dur_h_m">%1$d நிமிடம் %2$d வினாடி</string>
+    <string name="dur_m">%1$d நிமிடம்</string>
+    <string name="dur_s">%1$d வினாடி</string>
+    <string name="dur_hour_m">%1$d மணி %2$d நிமிடம்</string>
+
+    <string name="feedback_subject">எண் தொடர் செயலிக்கான கருத்து</string>
+    <string name="fb_press_explain_hint">தர்க்கத்தைக் கேட்க விளக்கம் காட்டு அழுத்துங்கள், இல்லையெனில் அடுத்து அழுத்துங்கள்.</string>
+    <string name="fb_wrong_test">தவறான விடை.</string>
+    <string name="cd_question">கேள்வி %1$d / %2$d. %3$s</string>
+    <string name="cd_question_test">கேள்வி %1$d / %2$d. மதிப்பெண் %3$d. மீதமுள்ள நேரம் %4$s.</string>
+    <string name="cd_question_test_notimer">கேள்வி %1$d / %2$d. மதிப்பெண் %3$d.</string>
+    <string name="level_bank_info">நிலை %1$d. வங்கியில் %2$d கேள்விகள்.</string>
+    <string name="time_left">மீதமுள்ள நேரம் %1$s.</string>
+    <string name="test_settings_note">நேரக்கணக்கு முழுத் தேர்வுக்கும் ஓடும். ஒரு கேள்விக்கான நேரத்தைக் கேள்விகளின் எண்ணிக்கையால் பெருக்கினால் மொத்த நேரம்.</string>
+
+    <string name="close_test">தேர்வை மூடு</string>
+    <string name="clear_response">விடையை அழி</string>
+    <string name="mark_for_review">மீள்பார்வைக்குக் குறி</string>
+    <string name="unmark_for_review">குறியை நீக்கு</string>
+    <string name="save_and_next">சேமித்து அடுத்து</string>
+    <string name="question_palette">கேள்விப் பலகை</string>
+    <string name="submit_test">தேர்வைச் சமர்ப்பி</string>
+    <string name="palette_title">கேள்விப் பலகை</string>
+    <string name="status_answered">விடை அளித்தது</string>
+    <string name="status_not_answered">விடை அளிக்கவில்லை</string>
+    <string name="status_marked">மீள்பார்வைக்குக் குறித்தது</string>
+    <string name="status_answered_marked">விடை அளித்தது, மீள்பார்வைக்குக் குறித்தது</string>
+    <string name="palette_entry">கேள்வி %1$d. %2$s</string>
+    <string name="cd_palette_entry">கேள்வி %1$d. %2$s. திறக்க இரண்டு முறை தட்டுங்கள்.</string>
+    <string name="fb_cleared">விடை அழிக்கப்பட்டது. ஒரு விருப்பத்தைத் தேர்ந்தெடுத்து சேமித்து அடுத்து அழுத்துங்கள்.</string>
+    <string name="fb_marked">மீள்பார்வைக்குக் குறித்தது.</string>
+    <string name="fb_unmarked">குறி நீக்கப்பட்டது.</string>
+    <string name="fb_saved">விடை சேமிக்கப்பட்டது.</string>
+    <string name="fb_cannot_clear">இந்த விடை ஏற்கனவே சேமிக்கப்பட்டது. இதை அழிக்க முடியாது.</string>
+    <string name="fb_closed">தேர்வு மூடப்பட்டது. உங்கள் விடைகள் சேமிக்கப்பட்டுள்ளன, தேர்வுத் திரையில் இருந்து இதைத் தொடரலாம்.</string>
+    <string name="confirm_submit_title">தேர்வைச் சமர்ப்பி</string>
+    <string name="confirm_submit_msg">%2$d கேள்விகளில் %1$d கேள்விகளுக்கு விடை அளித்துள்ளீர்கள். %3$d கேள்விகளுக்கு அளிக்கவில்லை. இப்போது தேர்வைச் சமர்ப்பிக்கவா?</string>
+    <string name="confirm_close_title">தேர்வை மூடு</string>
+    <string name="confirm_close_msg">உங்கள் விடைகள் சேமிக்கப்பட்டுள்ளன. தேர்வுத் திரையில் இருந்து இதைத் தொடரலாம்.</string>
+    <string name="yes_submit">தேர்வைச் சமர்ப்பி</string>
+    <string name="cancel">ரத்து செய்</string>
+    <string name="num_of">%1$d/%2$d</string>
+    <string name="rate_25">ஒரு கேள்விக்கு 2 நிமிடம் 30 வினாடி</string>
+    <string name="rate_3">ஒரு கேள்விக்கு 3 நிமிடம்</string>
+    <string name="fb_all_answered">எல்லாக் கேள்விகளுக்கும் விடை அளித்துவிட்டீர்கள். தேர்வு சமர்ப்பிக்கப்படுகிறது.</string>
+    <string name="time_used">எடுத்த நேரம் %1$s.</string>
+    <string name="back_to_settings">அமைப்புகளுக்குத் திரும்பு</string>
+    <string name="question_mark_words">கேள்விக்குறி</string>
+    <bool name="ui_translated">true</bool>
+    <string name="sec_sound">ஒலி அமைப்புகள்</string>
+    <string name="sound_master">ஒலியும் அதிர்வும்</string>
+    <string name="sound_master_hint">ஒரு டிக் ஒலியையும் அதிர்வையும் சேர்த்தே இயக்கும் அல்லது நிறுத்தும்.</string>
+    <string name="correct_sound">சரியான விடையின் ஒலி</string>
+    <string name="wrong_sound">தவறான விடையின் ஒலி</string>
+    <string name="timer_sound">நேரக்கணக்கு ஒலி</string>
+    <string name="sound_off">நிறுத்து</string>
+    <string name="sound_chime">மணியோசை</string>
+    <string name="sound_applause">கைதட்டல்</string>
+    <string name="sound_sparkle">மினுமினுப்பு</string>
+    <string name="sound_bell">மணி</string>
+    <string name="sound_fanfare">பேன்ஃபேர்</string>
+    <string name="sound_buzz">முனுமுனுப்பு</string>
+    <string name="sound_thud">தொண்</string>
+    <string name="sound_descend">இறக்கம்</string>
+    <string name="sound_click">கிளிக்</string>
+    <string name="sound_womp">வூம்ப்</string>
+    <string name="sound_beep">பீப்</string>
+    <string name="sound_tick">டிக்</string>
+    <string name="question_order">கேள்விகளின் வரிசை</string>
+    <string name="order_mixed">கலவை</string>
+    <string name="order_shuffle">கலைத்து, ஒவ்வொரு முறையும் வேறு வரிசை</string>
+    <string name="order_easy_medium_hard">எளிது, பிறகு நடுத்தரம், பிறகு கடினம்</string>
+    <string name="order_hard_medium_easy">கடினம், பிறகு நடுத்தரம், பிறகு எளிது</string>
+    <string name="order_medium_hard_easy">நடுத்தரம், பிறகு கடினம், பிறகு எளிது</string>
+    <string name="order_hard_easy_medium">கடினம், பிறகு எளிது, பிறகு நடுத்தரம்</string>
+    <string name="order_hint">கலவை எளிது, நடுத்தரம், கடினம் ஆகியவற்றை முழுத் தொகுப்பிலும் கலந்து தருகிறது, அதனால் தேர்வு போலத் தோன்றும். கலைத்து ஒவ்வொரு முறையும் வேறு வரிசையைத் தருகிறது.</string>
+    <string name="sec_permissions">அனுமதிகள்</string>
+    <string name="perm_vibrate_title">அதிர்வு</string>
+    <string name="perm_vibrate_body">இந்த ஆப் ஒரே ஒரு அனுமதியை மட்டும் கேட்கிறது, வைப்ரேட். சரியான பதிலுக்குப் பிறகு மூன்று சிறிய அதிர்வுகளுக்கும், தவறான பதிலுக்குப் பிறகு ஒரு நீண்ட அதிர்வுக்கும் இதைப் பயன்படுத்துகிறது. ஆப் நிறுவப்படும்போது Android இந்த அனுமதியைத் தானாகவே வழங்கிவிடும், அதனால் ஏற்க எந்தப் பாப் அப் வராது, கையால் அனுமதிக்க வேண்டியதும் இல்லை.</string>
+    <string name="perm_none_title">வேறு அனுமதிகள் இல்லை</string>
+    <string name="perm_none_body">சேமிப்பு, தொடர்புகள், இருப்பிடம், கேமரா, ஒலிவாங்கி, அறிவிப்புகள் எதையும் ஆப் கேட்காது. எதுவும் ஃபோனை விட்டு வெளியே போகாது: கேள்விகள் ஆப் உள்ளேயே உள்ளன, முன்னேற்றம் ஃபோனில் மட்டுமே சேமிக்கப்படுகிறது.</string>
+    <string name="perm_blocked_title">ஏதாவது வேலை செய்யவில்லை என்றால்</string>
+    <string name="perm_blocked_body">அதிர்வு: அதிர்வு இல்லை என்றால், ஃபோன் அமைப்புகளில் அதிர்வு இயக்கப்பட்டுள்ளதா, ஃபோன் தொந்தரவு செய்ய வேண்டாம் பயன்முறையில் இல்லையா, பேட்டரி சேமிப்பான் அணைக்கப்பட்டுள்ளதா எனப் பார்க்கவும். சில ஃபோன்களில் தொடு அதிர்வுக்கும் கணினி அதிர்வுக்கும் தனித் தெரிவு இருக்கும்.\n\nஒலி: ஒலி இல்லை என்றால், மீடியா ஒலியளவைப் பார்க்கவும், ஒலி அமைப்புகளில் ஒலியும் அதிர்வும் டிக் இயக்கப்பட்டுள்ளதா என்பதையும் பார்க்கவும்.\n\nஒலியும் அதிர்வும் டிக் அணைக்கப்பட்டிருந்தால், தனித்தனி ஒலிகள் எதைத் தேர்ந்தெடுத்திருந்தாலும் ஒலியும் அதிர்வும் நிற்கும்.\n\nசில ஃபோன்கள் பின்னணியில் உள்ள ஆப்களை இடைநிறுத்தும், அது தேர்வுக் கடிகாரத்தை நிறுத்தலாம். தேர்வுத் திரை முன்னால் இல்லாதபோது நேரக்கணக்கு தானாக நிற்கும், தேர்வை மீண்டும் திறக்கும்போது நின்ற இடத்திலிருந்து தொடரும்.</string>
+    <string name="sec_how_to_use">எப்படிப் பயன்படுத்துவது</string>
+    <string name="howto_intro">இங்கே எல்லாம் TalkBack உடன் வேலை செய்யும். முன்னே செல்ல வலப்புறம் ஸ்வைப் செய்யவும், பின்னே செல்ல இடப்புறம் ஸ்வைப் செய்யவும். தேர்ந்தெடுக்க இருமுறை தட்டவும்.</string>
+    <string name="howto_question_title">கேள்வித் திரை</string>
+    <string name="howto_question_body">கேள்வி மேலே உள்ளது, பிறகு நான்கு விருப்பங்கள், பிறகு பொத்தான்கள். ஒவ்வொரு விருப்பமும் அதன் எண்ணுடன் படிக்கப்படும், எடுத்துக்காட்டாக விருப்பம் 2: 322. தொடர் பதங்களுக்கு இடையே இடைவெளியுடன் படிக்கப்படும், விடுபட்ட பதம் கேள்விக்குறி என்று படிக்கப்படும். விளக்கம் காட்டு சரியான விடையையும் அதற்கான காரணத்தையும் படிக்கும்.</string>
+    <string name="howto_practice_title">பயிற்சி பயன்முறை</string>
+    <string name="howto_practice_body">பயிற்சி பயன்முறையில் நேரக்கணக்கு இல்லை. வடிவங்களைக் கற்பது இங்கேதான்.\n\nமுகப்புத் திரையில் பயிற்சி பயன்முறையைத் திறக்கவும். தொகுப்பில் எத்தனை கேள்விகள், அவை எந்த வரிசையில் வரும் என்பதைத் தொடக்கத் திரை சொல்லும். இரண்டையும் அமைப்புகளில் மாற்றலாம். பயிற்சியைத் தொடங்கு அழுத்தவும்.\n\nகேள்வி மேலே உள்ளது. அதற்குக் கீழே நான்கு விருப்பங்கள், விருப்பம் 1, விருப்பம் 2, விருப்பம் 3, விருப்பம் 4 என்று படிக்கப்படும். அவற்றில் நகர வலப்புறம் ஸ்வைப் செய்யவும், தேர்ந்தெடுக்க இருமுறை தட்டவும்.\n\nதவறான விருப்பத்தைத் தேர்ந்தெடுத்தால் ஆப் தவறான ஒலியைக் கேட்கும், அந்த விருப்பத்தைத் தவறு எனக் குறிக்கும். சரியாகும் வரை அதே கேள்வியில் மீண்டும் முயலலாம்.\n\nசரியான விருப்பத்தைத் தேர்ந்தெடுத்தால் ஆப் சரியான ஒலியைக் கேட்கும்.\n\nவிளக்கம் காட்டு சரியான விடையையும் வழிமுறையையும் படிக்கும்.\n\nஅடுத்து, முந்தையது கேள்விகளுக்கு இடையே நகர்த்தும். உங்கள் இடம் சேமிக்கப்படுவதால் ஆப்-ஐ விட்டு பிறகு தொடரலாம்.\n\nமீட்டமை திரையின் மேல் இடதுபுறத்தில் உள்ளது. அது உங்கள் இடத்தை அழித்து பயிற்சியை முதல் கேள்வியிலிருந்து மீண்டும் தொடங்கும்.</string>
+    <string name="howto_test_title">தேர்வு பயன்முறை</string>
+    <string name="howto_test_body">ஒரு தேர்வில் ஒவ்வொரு கேள்விக்கும் ஒரே ஒரு முயற்சி, முழுத் தேர்வுக்கும் ஒரு நேரக்கணக்கு.
+
+முகப்புத் திரையில் தேர்வு தொடர் திறக்கவும். எத்தனை கேள்விகள், தேர்வு எவ்வளவு நேரம் எடுக்கும் என்பதைத் தொடக்கத் திரை சொல்லும். இரண்டையும் அமைப்புகளில் மாற்றலாம். தேர்வைத் தொடங்கு அழுத்தவும்.
+
+திரையின் மேலே தேர்வை மூடு, கேள்வி எண், மீதமுள்ள நேரம் ஆகியவை உள்ளன.
+
+ஒரு விருப்பத்தைத் தேர்ந்தெடுத்து அதைக் குறிக்கவும். சேமிக்கும் வரை மனதை மாற்றலாம். சேமித்து அடுத்து விடையை உறுதி செய்து அடுத்த கேள்விக்கு நகரும். சேமிக்கும் முன் விடையை அழி குறியை நீக்கும். மீள்பார்வைக்குக் குறி ஒரு கேள்விக்குக் கொடி வைக்கும், பிறகு அதற்குத் திரும்பலாம்.
+
+கேள்விப் பலகை ஒவ்வொரு கேள்வியையும் அதன் நிலையுடன் காட்டும்: விடை அளித்தது, விடை அளிக்கவில்லை, மீள்பார்வைக்குக் குறித்தது. ஒன்றை இருமுறை தட்டினால் அதற்குச் செல்லலாம்.
+
+முந்தையது ஒரு கேள்வி பின்னே நகரும். தேர்வைச் சமர்ப்பி தேர்வை முன்னதாக முடிக்கும் முன் கேட்கும்.
+
+பாதி நேரத்தில் நேரக்கணக்கு இரண்டு முறை பீப் செய்யும், தொண்ணூறு சதவீதத்தில் மூன்று முறை, நேரம் முடிந்ததும் நான்கு முறை. நேரம் முடிந்ததும் தேர்வு தானாக மூடி முடிவைக் காட்டும்.
+
+மீட்டமை திரையின் மேல் இடதுபுறத்தில் உள்ளது. அது நடந்துகொண்டிருக்கும் தேர்வையும் அதன் சேமித்த விடைகளையும் அழிக்கும்.
+
+கடைசிக் கேள்விக்குப் பிறகு ஒரு அறிக்கை வரும்: எத்தனை சரி, எத்தனை தவறு, எத்தனை முயற்சிக்காமல் விட்டீர்கள், மதிப்பெண், எடுத்த நேரம், உங்கள் வடிவங்களைப் பற்றி இந்தத் தேர்வு என்ன காட்டுகிறது. அறிக்கையிலிருந்து தவறான கேள்விகளை உடனே பயிற்சி செய்யலாம்.</string>
+    <string name="howto_settings_title">அமைப்புகள்</string>
+    <string name="howto_settings_body">ஆப்-இல் உள்ள ஒவ்வொரு தேர்வும் அமைப்புகளில் உள்ளது. முகப்புத் திரையின் மேல் இடதுபுறத்தில் இருந்து இதைத் திறக்கவும். ஒவ்வொரு உருப்படியும் அதற்கான திரையில் திறக்கும், பின்செல் பொத்தான் பட்டியலுக்குத் திரும்பக் கொண்டுவரும்.\n\nமொழி ஆப்-இன் சொற்களையும் கேள்விகளின் மொழியையும் மாற்றும். ஆங்கிலம், மலையாளம், இந்தி அல்லது தமிழ் தேர்ந்தெடுக்கவும். ஆப்-ஐ மீண்டும் திறக்க வேண்டியதில்லை, மாற்றம் உடனே நடக்கும்.\n\nதேர்வு அமைப்புகளில் ஒரு தேர்வின் கேள்விகளின் எண்ணிக்கை, ஒரு கேள்விக்கான நிமிடங்கள், நேரக்கணக்கு இயக்கத்தில் உள்ளதா, கேள்விகள் வரும் வரிசை ஆகியவை உள்ளன. ஒரு தேர்வின் மொத்த நேரம் ஒரு கேள்விக்கான நிமிடங்களைக் கேள்விகளின் எண்ணிக்கையால் பெருக்கியது.\n\nபயிற்சி அமைப்புகளில் பயிற்சிக்கான கேள்விகளின் வரிசை உள்ளது.\n\nஒலி அமைப்புகளில் ஒலியையும் அதிர்வையும் சேர்த்தே இயக்கும் அல்லது நிறுத்தும் ஒரு டிக் உள்ளது. அதற்குக் கீழே மூன்று தேர்வுகள் உள்ளன: சரியான விடையின் ஒலி, தவறான விடையின் ஒலி, நேரக்கணக்கு ஒலி. கேட்க ஒரு தேர்வைத் தட்டவும். தட்டியதும் அது சேமிக்கப்படும், பின்செல் பொத்தான் அதை வைத்திருக்கும்.\n\nஅணுகல் வசதி எழுத்து அளவை சாதாரணம், பெரியது அல்லது மிகப் பெரியது என அமைக்கும்.\n\nஎப்படிப் பயன்படுத்துவது என்பது மூன்று பகுதிகளைக் கொண்ட இந்த வழிகாட்டிதான்.\n\nசெயலி பற்றி என்பது ஆப் என்ன, கேள்விகள் எங்கிருந்து வருகின்றன என்பதைச் சொல்கிறது.\n\nகருத்து ஆப்-ஐ உருவாக்கியவருடன் ஒரு மின்னஞ்சலையோ WhatsApp அரட்டையையோ திறக்கும்.</string>
+    <string name="howto_new_title">பதிப்பு 1.7 இல் புதியது என்ன</string>
+    <string name="howto_new_body">புதிய பரிசு ஒலிகள்: பழைய பீப்புக்குப் பதிலாக மணியோசை, கைதட்டல், மினுமினுப்பு, மணி அல்லது பேன்ஃபேர், அதற்கேற்ற தவறான விடையின் ஒலி, அவற்றைத் தேர்ந்தெடுக்க ஒரு ஒலி அமைப்புகள் திரை. இப்போது ஒரு டிக் ஒலியையும் அதிர்வையும் சேர்த்தே இயக்கும் அல்லது நிறுத்தும். பயிற்சியிலும் தேர்விலும் கேள்விகளின் வரிசையைக் கலக்கலாம், கலைக்கலாம், எளிதிலிருந்து கடினத்திற்கோ கடினத்திலிருந்து எளிதிற்கோ மாற்றலாம். முகப்புத் திரையின் மீட்டமை பொத்தான் நடந்துகொண்டிருக்கும் தேர்வை அழிக்கும். ஆப் இப்போது Android 10 மற்றும் அதற்கு மேல் இயங்குகிறது.</string>
+    <string name="reset">மீட்டமை</string>
+    <string name="reset_title">நடந்துகொண்டிருக்கும் தேர்வை மீட்டமைக்கவும்</string>
+    <string name="reset_msg">இது நடந்துகொண்டிருக்கும் தேர்வையும் சேமித்த விடைகளையும் அழிக்கும், அதனால் அடுத்த தேர்வு முதல் கேள்வியிலிருந்து மீண்டும் தொடங்கும். உங்கள் அமைப்புகளும் நிலையும் அப்படியே இருக்கும்.</string>
+    <string name="reset_confirm">மீட்டமை</string>
+    <string name="reset_done">நடந்துகொண்டிருக்கும் தேர்வு அழிக்கப்பட்டது.</string>
+    <string name="reset_nothing">நடந்துகொண்டிருக்கும் தேர்வு எதுவும் இல்லை.</string>
+    <string name="about_source_body">இந்த ஆப்-இல் 1500 எண் தொடர் கேள்விகள் உள்ளன.\n\nஅவற்றில் 1005 கேள்விகள் கடந்த ஆண்டுகளின் தாள்களில் இருந்து வந்த உண்மையான கேள்விகள்: SSC CGL, SSC CHSL, SSC MTS, SSC CPO, SSC Stenographer, SSC GD Constable, SSC Selection Post, RRB NTPC, RRB Group D, RRB ALP, IBPS PO, IBPS Clerk, SBI PO, SBI Clerk, LIC Assistant, UPSC Civil Services Prelims CSAT. தாள்கள் 2015 முதல் 2026 வரையிலானவை.\n\nமீதமுள்ள 495 கேள்விகளை அதே கடினத்தன்மையில் நாங்களே எழுதினோம், ஏனெனில் இந்தத் தேர்வுகளில் இந்த வடிவத்தில் 1500 எண் தொடர் கேள்விகள் போதுமான அளவு இல்லை. இவை எந்தத் தாளிலிருந்தும் எடுக்கப்படவில்லை.\n\nஒவ்வொரு விடையும் வடிவத்தைத் தீர்த்தே கண்டுபிடிக்கப்பட்டது. ஒரு தாளில் அச்சிட்ட விடை வடிவத்துடன் பொருந்தாத இடத்தில், கேள்வியைத் திருத்துவதற்குப் பதிலாக விட்டுவிட்டோம்.\n\nகடினத்தன்மை: 128 எளிது, 791 நடுத்தரம், 581 கடினம்.</string>
+    <string name="loading_questions">கேள்விகள் ஏற்றப்படுகின்றன</string>
+    <string name="load_failed">கேள்விகள் ஏற்ற முடியவில்லை. ஆப்-ஐ மீண்டும் நிறுவவும்.</string>
+    <string name="test_state_stale">சேமித்த தேர்வு இப்போது இல்லை. புதிய தேர்வைத் தொடங்குங்கள்.</string>
+    <string name="about_version">பதிப்பு %1$s, பில்ட் %2$d</string>
+    <string name="about_source_title">கேள்விகள் எங்கிருந்து வருகின்றன</string>
+    <string name="about_app_body">எண் தொடர் - அப்சல், SSC, RRB, IBPS, SBI, LIC மற்றும் UPSC தேர்வுகளின் எண் தொடர் கேள்விகளுக்கான பயிற்சி.\n\nஇதில் %5$d கேள்விகள் உள்ளன, ஒவ்வொன்றுக்கும் நான்கு விருப்பங்கள், ஒரு சரியான விடை, வழிமுறையைக் காட்டும் ஒரு சிறு விளக்கம்.\n\nகேள்விகள் அந்தத் தேர்வுகளின் கடந்த ஆண்டுத் தாள்களில் இருந்து வருகின்றன, %1$d முதல் %2$d வரை: அவற்றில் %3$d கேள்விகள் அந்தத் தாள்களின் உண்மையான கேள்விகள், %4$d இதே அளவில் இந்த ஆப்-க்காக எழுதப்பட்டவை.\n\nஆப் ஆங்கிலம், மலையாளம், இந்தி, தமிழ் ஆகியவற்றில் இயங்கும். அமைப்புகளில் மொழியை மாற்றலாம்.\n\nஎல்லாம் TalkBack உடன் வேலை செய்யும். முதலில் கேள்வி படிக்கப்படும், பிறகு நான்கு விருப்பங்கள், பிறகு பொத்தான்கள். எழுத்து பெரியது, பொத்தான்கள் பெரியவை, மாறுபாடு அதிகம். அமைப்புகளில் எழுத்து அளவை அதிகரிக்கலாம்.\n\nஇணையம் இல்லாமலும் ஆப் இயங்கும். உங்கள் அமைப்புகள், பயிற்சியில் உங்கள் இடம், நடந்துகொண்டிருக்கும் தேர்வு ஆகியவை இந்த ஃபோனிலேயே இருக்கும், எதுவும் எங்கும் அனுப்பப்படாது.</string>
+    <string name="menu_test_series">தேர்வு தொடர்</string>
+    <string name="menu_practice_mode">பயிற்சி பயன்முறை</string>
+    <string name="start_questions">இந்தத் தேர்வின் கேள்விகள்</string>
+    <string name="start_total_time">மொத்த நேரம்</string>
+    <string name="start_change_in_settings">இரண்டையும் அமைப்புகளில் மாற்றலாம்.</string>
+    <string name="start_practice_questions">இந்தத் தொகுப்பின் கேள்விகள்</string>
+    <string name="start_order">வரிசை</string>
+    <string name="start_practice">பயிற்சியைத் தொடங்கு</string>
+    <string name="report_title">இந்தத் தேர்வு என்ன காட்டுகிறது.</string>
+    <string name="rep_fastest">நீங்கள் வேகமாகச் செய்தவை %1$s, ஒவ்வொன்றும் சுமார் %2$d வினாடிகள்.</string>
+    <string name="rep_slowest">அதிக நேரம் எடுத்தவை %1$s, ஒவ்வொன்றும் சுமார் %2$d வினாடிகள்.</string>
+    <string name="rep_wrong_type">நீங்கள் அதிகம் தவறியது %1$s இல்.</string>
+    <string name="rep_steady">%1$s இல் நீங்கள் சீராக உள்ளீர்கள்.</string>
+    <string name="rep_rushing">தவறானவற்றுக்கு நீங்கள் சரியானவற்றை விட வேகமாக விடை அளித்தீர்கள், சுமார் %1$d வினாடிகள் மற்றும் %2$d. இது தெரியாததால் அல்ல, அவசரமாகத் தோன்றுகிறது.</string>
+    <string name="rep_hard">%2$d கடினமான கேள்விகளில் %1$d தவறு.</string>
+    <string name="rep_none">ஒரு வடிவத்தைக் காட்ட இந்தத் தேர்வில் போதுமானதில்லை.</string>
+    <string name="pt_increasing_difference">அதிகரிக்கும் வித்தியாசம்</string>
+    <string name="pt_constant_difference">நிலையான வித்தியாசம்</string>
+    <string name="pt_multiplication">பெருக்கல்</string>
+    <string name="pt_square_cube">வர்க்கம் அல்லது கனம் அடிப்படையிலானது</string>
+    <string name="pt_alternating">மாறி மாறி வருவது</string>
+    <string name="pt_mixed">கலவை</string>
+    <string name="settings_intro">ஆப்-இல் உள்ள ஒவ்வொரு தேர்வும் அமைப்புகளில் உள்ளது. ஒவ்வொரு உருப்படியும் அதற்கான திரையில் திறக்கும், பின்செல் பொத்தான் பட்டியலுக்குத் திரும்பக் கொண்டுவரும்.</string>
+    <string name="sec_about_app">செயலி பற்றி</string>
+    <string name="reset_practice_title">பயிற்சியை மீட்டமை</string>
+    <string name="reset_practice_msg">இது பயிற்சியில் உங்கள் இடத்தை அழித்து முதல் கேள்வியிலிருந்து மீண்டும் தொடங்கும்.</string>
+    <string name="reset_test_title">தேர்வை மீட்டமை</string>
+    <string name="reset_test_msg">இது நடந்துகொண்டிருக்கும் தேர்வையும் சேமித்த விடைகளையும் அழிக்கும், அதனால் அடுத்த தேர்வு முதல் கேள்வியிலிருந்து மீண்டும் தொடங்கும்.</string>
+    <string name="palette_current">தற்போதைய கேள்வி</string>
+</resources>

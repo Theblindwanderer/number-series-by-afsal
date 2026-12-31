@@ -1,0 +1,521 @@
+NUMBER SERIES BY AFSAL - BLUEPRINT
+==================================
+A reusable specification of the app as built in version 1.10 (versionCode 12), written
+for whoever builds the next app on the same pattern. It describes the design, not the
+history: read it as the rules a sibling app should follow, with a section at the end
+saying what carries over unchanged and what is specific to number series.
+
+Package: com.afsal.numberseries
+
+
+1. WHAT THE APP IS
+------------------
+A phone app for practising number series questions for Indian competitive exams, made
+for a user who is blind and works entirely through TalkBack. Every screen, control and
+result is designed to be heard rather than seen, and to be operated with one finger
+swiping and double tapping.
+
+Who it is for: one person preparing for SSC, RRB, IBPS, SBI, LIC and UPSC exams, in
+English, Malayalam, Hindi or Tamil. The design assumes the screen is not looked at.
+
+The promise on the home screen, in one line, is the subtitle under the app name:
+"Number series practice and tests for SSC, RRB and bank exams".
+
+Two ways to use it: Practice mode, where there is no clock and you keep trying until you
+get a question right, with the working available on demand; and Test series, which runs
+like a computer based exam with a clock, one attempt per question, a question palette and
+a result with a short report at the end.
+
+
+2. SCREENS, IN ORDER
+--------------------
+Every screen is a single vertical column that scrolls, built from the same handful of
+pieces: a bold heading, bold small labels, plain body text, and full width buttons at
+least 56 dp tall. Text size is applied after the layout is built, so the user's Text size
+setting scales everything on every screen.
+
+2.1 Home
+  What is on it, top to bottom: a small Settings button at the top left; the app name as
+  a heading; the one-line promise as a subtitle; a "Loading questions" line that
+  disappears once the bank is ready; then two large buttons, Test series and Practice
+  mode. Nothing else. There is deliberately no count of questions, no level line and no
+  reset on this screen.
+  What each control does: Settings opens the settings list. Test series opens the test
+  start screen. Practice mode opens the practice start screen.
+  What the screen reader says: the buttons read as their names. While the bank loads both
+  buttons are disabled, so TalkBack says them as disabled and they do nothing. If the
+  bank fails to load the loading line changes to "The questions could not be loaded.
+  Please reinstall the app." and the buttons stay disabled, so the app never opens onto a
+  menu that cannot work.
+  Why: the home screen is a fork between two activities, nothing more. Anything else on
+  it is one more thing to swipe past before starting.
+
+2.2 Settings
+  What is on it: the heading Settings; one short paragraph saying that every choice in
+  the app is in Settings and that each item opens its own screen; then, in order,
+  Language settings, Test settings, Practice settings, Sound settings, Accessibility
+  settings; then How to use, About the app, Feedback; then Back to menu.
+  What each row does: the first five open one settings screen each. How to use opens the
+  guide's index. About the app opens the About screen. Feedback opens the feedback
+  screen. Back to menu returns to the home screen.
+  What the screen reader says: the five settings rows are announced as their labels with
+  no role word, so it hears "Language settings" and then "double tap to activate". The
+  other rows are ordinary buttons and say "button". The reason for the difference is the
+  user's own request: five rows in a list that all say "button" is noise when every row
+  on the screen is a button.
+  Why: one list of everything, one level deep, each category on its own screen. A long
+  settings screen with everything on it is hard to navigate by ear.
+
+2.3 Language settings
+  What is on it: heading, then four radio choices: English, Malayalam, Hindi, Tamil.
+  What it does: choosing one switches the interface and the question language at once.
+  No restart: the screen rebuilds itself in the new language, and every other screen in
+  the back stack does the same when it comes back to the front.
+  What the screen reader says: the radio choices read as their language names and say
+  "selected" for the current one.
+  Why: a language change that needs a restart is a trap for a blind user, who cannot see
+  that the app is now in another language.
+
+2.4 Test settings
+  What is on it: heading; a note that the timer runs for the whole test and that total
+  time is the time per question multiplied by the number of questions; then three
+  labelled radio groups and one more below, in this order:
+    Questions in this test: 10, 20, 25, 30, 35, 40. Default 20.
+    Time per question: 1 minute, 1 minute 30 seconds, 2 minutes, 2 minutes 30 seconds,
+      3 minutes. Default 1 minute.
+    Timer: On, Off. Default On.
+    Question order: the six orders described in section 4.6. Default Mixed.
+  What it changes: the size and length of the next test, whether it is timed at all, and
+  the order its questions come in. A test already in progress keeps its own numbers.
+  Why: labels are spoken before the choices, so TalkBack announces "Questions in this
+  test" and then the six options, instead of six bare numbers.
+
+2.5 Practice settings
+  What is on it: heading, then Question order, with the same six orders and the same
+  default, Mixed. Nothing else, because practice has no clock and no count.
+  What it changes: the order questions come in for practice.
+
+2.6 Sound settings
+  What is on it: heading; a hint line; one check box, "Sound and vibration", default on;
+  then three labelled groups:
+    Correct answer sound: Off, Chime, Applause, Sparkle, Bell, Fanfare. Default Chime.
+    Wrong answer sound: Off, Buzz, Thud, Descend, Click, Womp. Default Buzz.
+    Timer sound: Off, Beep, Tick, Chime. Default Beep.
+  What it does: tapping a choice plays that sound straight away and saves it at once, so
+  the user hears what he is choosing. The check box turns the sounds and the vibration on
+  or off together, because they are one idea for this user: a sign that an answer landed.
+  What the screen reader says: each choice reads its name; choosing one plays the sound
+  and the choice reads as selected.
+  Why: one switch, not two. A separate vibration switch is a second thing to remember for
+  no gain.
+
+2.7 Accessibility settings
+  What is on it: heading, then Text size: Normal, Large, Extra large. Default Normal
+  (1.0, 1.25 and 1.5 times the layout's own sizes).
+  What it does: every label on every screen grows; the screen rebuilds at once.
+
+2.8 How to use
+  The index: heading How to use, then three buttons, Settings, Practice mode, Test mode,
+  then Back to settings.
+  Each part: its own screen with a heading, a body of a few paragraphs, and Back to
+  settings. The Test mode part is the longest, because test mode has the most controls.
+  Why: three parts, not one wall of text. A blind user can open the part he needs and
+  leave the rest.
+
+2.9 About the app
+  What is on it: the app name as heading; one long body paragraph; a version line; Back to
+  settings.
+  The body says what the app is, how many questions it holds, where they come from, the
+  year range of the papers, how many are real paper questions and how many were written
+  for the app, that it works in four languages, and how it behaves with TalkBack. Every
+  number in it is computed from the loaded bank at the moment the screen opens; none of
+  it is typed by hand. In this release: 2000 questions, 1096 from papers, 904 written for
+  the app, papers from 2015 to 2026.
+  The version line reads "Version 1.10, build 12", taken from the installed package.
+  Why: a figure typed into a string drifts from the file the moment the bank changes.
+
+2.10 Feedback
+  What is on it: heading Feedback, a note saying the email app will open with the address
+  and subject filled in, then Email feedback and WhatsApp chat, then Back to menu.
+  What it does: Email feedback opens the user's mail app addressed to the app's author
+  with the subject "Feedback for Number Series by Afsal"; WhatsApp chat opens the chat
+  with him. If there is no mail app or no WhatsApp, a message says so instead of failing
+  silently.
+  Why: two routes, because a blind user may have one and not the other.
+
+2.11 Test start screen
+  What is on it, in order: heading Test series; a line "Level N"; if a test is in progress,
+  a Resume test button reading "Resume test, question 7 of 20"; the label "Questions in
+  this test" with the number underneath; the label "Total time" with the total spoken as
+  words ("12 minutes") underneath, or "No time limit for this test"; the line "Both can be
+  changed in Settings."; then Start test; then Back to menu.
+  What each control does: Resume test reopens the saved test exactly where it was. Start
+  test builds a new test from the current settings and opens it. Back to menu returns.
+  What the screen reader says: labels and values as separate items, so it hears
+  "Questions in this test", "20", "Total time", "20 minutes", not a run-on sentence.
+  Why: the values are labels with the number underneath rather than pickers. A picker on
+  a start screen is a control that changes a setting in a place that is not Settings.
+
+2.12 Test screen
+  What is on it, top to bottom: Reset, a small button at the top left; the top bar, which
+  holds Close Test, the question number (for example 7/20) and the time left; the question
+  text; four options; Previous and Clear Response side by side; Mark for Review and Save
+  and Next side by side; Question Palette; Submit Test; and a feedback line at the bottom
+  that carries the last short message.
+  Reading order: question first, then the four options, then the buttons, and the top bar
+  last. The bar is moved to the end of the traversal on purpose: a blind user needs the
+  question, not the clock, when a new question appears.
+  What each control does:
+    Close Test asks first, then saves the test and leaves it resumable.
+    Reset asks first, then throws the test away and returns to the menu.
+    The four options choose an answer. Nothing is final until Save and Next.
+    Previous moves back one question. It is disabled on the first question.
+    Clear Response removes a chosen but unsaved answer. It is disabled once the answer is
+    saved, and says so if pressed.
+    Mark for Review marks the question and moves to the next one by itself. On the last
+    question it marks and stays. Pressing it on a marked question removes the mark and
+    stays, so the user can answer it.
+    Save and Next locks the answer, records the time spent on the question, counts it, and
+    moves on. On the last question it either submits, when every question is answered, or
+    asks before submitting.
+    Question Palette opens the palette described in 2.13.
+    Submit Test asks first, with the count answered and the count not answered.
+  What the screen reader says after an action: "Answer saved.", "Marked for review.
+  Question 8 of 20.", "Review mark removed.", "Response cleared. Choose an option, then
+  Save and Next.", "Choose an option first, then press Save and Next.", "Half of the test
+  time is over. Time left 6 minutes.", and so on. Every message names the button it is
+  asking the user to press.
+  What it never says: whether an answer was right. See section 5.
+  The clock: the time left is shown as 12:05 and read as "Time left 12 minutes 5 seconds."
+  The timer beeps twice at half time, three times at ninety percent, and four times when
+  the time runs out; the screen then closes itself and opens the result.
+
+2.13 Question palette
+  A dialog listing every question as one button, in order, each reading "Question 7.
+  Answered, marked for review." and, for the question on screen, "... Current question."
+  The buttons are coloured by state: answered is a plain slate, marked for review is
+  amber, not answered is the ordinary button colour. Neither colour says anything about
+  being right. A Cancel button at the bottom closes the palette.
+  Tapping a question closes the palette, opens that question, and puts the cursor on the
+  question text so TalkBack reads it out at once.
+  Why: the palette is how a blind user jumps around a test; the state words are the real
+  content, the colours are for anyone looking.
+
+2.14 Result and report
+  What is on it, in order: the heading "Result, level N"; six lines, Attempted: 18 of 20,
+  Correct: 15, Wrong: 3, Left unattempted: 2, Score: 15 out of 20, 75 percent, Time taken:
+  11 minutes 40 seconds; the heading "What this test shows"; the report lines; then
+  Practice wrong questions (3), or a disabled "No wrong questions. Well done."; Next
+  level; Repeat this level; Back to menu.
+  What the screen reader says: the heading carries the whole summary as its description,
+  so one swipe reads the result rather than seven separate items, and the six lines are
+  still there underneath for anyone who wants them one at a time.
+  Practice wrong questions opens practice limited to the questions answered wrongly in
+  this test. Next level raises the level and starts a fresh test; Repeat this level starts
+  another test at the same level with a different question set.
+
+2.15 Practice start screen
+  What is on it: heading Practice mode; the label "Questions in this set" with the bank
+  size under it; the label "Order" with the current practice order under it; "Both can be
+  changed in Settings."; Start practice; Back to menu.
+
+2.16 Practice screen
+  What is on it, top to bottom: Reset at the top left; the question counter "Question 3 of
+  2000"; the question text; four options; Show explanation; the explanation area; Previous
+  and Next; Back to menu; a feedback line.
+  What each control does: choosing an option marks it. A wrong option turns red, is
+  disabled, and the app plays the wrong sound and says "Wrong answer. Try again."; the
+  question stays open, so practice is try-until-right. The right option turns green and
+  the app plays the correct sound and says "Correct. Press Show explanation to hear the
+  logic, or press Next." Once a question is answered or revealed, the other options are
+  disabled and choosing again says "You already got this one right...".
+  Show explanation reveals the answer and the working, and moves focus to the explanation
+  so TalkBack reads it whole however long it is. Pressing it again hides it and says
+  "Explanation hidden."
+  Previous and Next move between questions, and the place is saved, so leaving the app and
+  coming back returns to the same question. At the ends it says "This is the first
+  question." or "This is the last question."
+  Reset asks first, clears the place, clears every answer state on screen, reshuffles the
+  practice order, and says "The test in progress has been cleared."
+
+2.17 Dialogs
+  Every destructive action asks first, with a title, a sentence saying exactly what will
+  be lost, and Cancel.
+    Reset practice: "Reset practice" / "This clears your place in practice and starts
+      again from the first question."
+    Reset the test: "Reset the test" / "This clears the test in progress and any saved
+      answers, so the next test starts again from the first question."
+    Submit test: "Submit test" / "You have answered 18 of 20 questions. 2 not answered.
+      Submit the test now?" with Submit test and Cancel.
+    Close test: "Close test" / "Your answers are saved. You can resume this test from the
+      Test screen." with Close Test and Cancel.
+    Language not ready: shown only if a language has no translation in this build; the app
+      falls back to English and says so.
+  Why: a dialog a blind user can cancel is the only safe shape for anything that throws
+  work away.
+
+
+3. EVERY SETTING
+----------------
+Name (as it appears) | Where | Options | Default | What it changes
+  Language settings | Settings | English, Malayalam, Hindi, Tamil | English | interface and
+    question language, applied at once
+  Questions in this test | Test settings | 10, 20, 25, 30, 35, 40 | 20 | how many questions a
+    new test has
+  Time per question | Test settings | 1, 1:30, 2, 2:30, 3 minutes | 1 minute | total test
+    time = questions x time per question
+  Timer | Test settings | On, Off | On | whether a new test is timed at all
+  Question order (test) | Test settings | six orders | Mixed | order of questions in a new
+    test
+  Question order (practice) | Practice settings | six orders | Mixed | order in practice
+  Sound and vibration | Sound settings | on, off | on | both the sounds and the vibration
+  Correct answer sound | Sound settings | Off, Chime, Applause, Sparkle, Bell, Fanfare |
+    Chime | the sound for a right answer in practice
+  Wrong answer sound | Sound settings | Off, Buzz, Thud, Descend, Click, Womp | Buzz | the
+    sound for a wrong answer in practice
+  Timer sound | Sound settings | Off, Beep, Tick, Chime | Beep | the beep used for half
+    time, ninety percent and time up
+  Text size | Accessibility settings | Normal, Large, Extra large | Normal | every label on
+    every screen
+Every setting is saved the moment it is chosen; there is no Save button anywhere.
+
+
+4. TEST AND PRACTICE RULES
+--------------------------
+4.1 What a test is made of
+  A new test takes the current count, time per question, timer switch and order, then
+  picks questions from the whole bank so that easy, medium and hard appear in proportion
+  to their share of the bank (roughly 3 easy, 13 medium and 4 hard in a set of 20 for the
+  current bank). The pick is seeded from the level, count and rate, so the same level
+  gives the same set of questions and Next level gives a different one.
+
+4.2 The clock
+  Total time is questions x time per question, computed in seconds. The clock is anchored
+  to the wall clock: when the test starts, and again whenever it comes back to the front,
+  the app stores the instant the test ends and recomputes the time left from that instant
+  on every tick, so a slow phone cannot stretch a test. It is clamped so it can never
+  exceed the total. The clock pauses while the test screen is not in front and resumes on
+  return. With the timer off the app counts time used instead, for the result only.
+
+4.3 One attempt, and what Save means
+  Choosing an option is provisional; it can be changed or cleared until it is saved. Save
+  and Next locks the answer for that question for good, records how long the question
+  took, and adds to the score if it is right. A locked answer cannot be cleared. Nothing
+  about correctness is shown or sounded at any point during the test.
+
+4.4 Marking for review
+  Mark for Review is a flag on a question, independent of whether it is answered. Marking
+  moves to the next question at once; on the last question it marks and stays; pressing it
+  on a marked question unmarks and stays.
+
+4.5 The palette states
+  Every question is in exactly one of four states, and the palette says which: answered,
+  not answered, marked for review, or answered and marked for review. The question on
+  screen is announced as the current question.
+
+4.6 Question order
+  Six orders, the same list in test and practice settings:
+    Mixed: easy, medium and hard interleaved by a deficit rule, so the set feels like an
+      exam instead of a ramp; reproducible for a given seed.
+    Shuffle, a different order every time: a new random order on each start.
+    Easy, then medium, then hard.
+    Hard, then medium, then easy.
+    Medium, then hard, then easy.
+    Hard, then easy, then medium.
+  The four block orders are strict blocks; within a block the questions are shuffled for
+  the seed.
+
+4.7 Scoring
+  Correct = saved answers that match. Wrong = saved answers that do not. Unattempted =
+  never saved. Score is the number correct out of the number of questions, with a
+  percentage. Time taken is total time minus time left, or the elapsed count when the
+  timer is off.
+
+4.8 The report, and when each line appears
+  The report is computed on the phone from what the test recorded: the pattern type of
+  each question, the time spent on it, and whether the answer was right. No network, no
+  model, no key. Lines appear only when the numbers support them:
+    Fewer than 4 answered questions: one line, "There is not enough in this test to show a
+      pattern." and nothing else.
+    Fastest type: needs at least two pattern types with at least two questions each; the
+      line gives the type with the lowest average seconds.
+    Slowest type: same condition, and only if it is a different type from the fastest.
+    Wrong most often: needs at least 2 wrong answers in total and at least 2 of them on
+      one type.
+    Steady on: any type with at least 3 questions and no wrong answers; up to about 60
+      characters of type names, comma separated.
+    Rushing: needs at least 2 wrong and at least 2 right, and the average time on the
+      wrong ones must be under 70 percent of the average on the right ones; the line gives
+      both averages in seconds.
+    Hard questions: needs at least 3 hard questions in the test, at least 2 wrong, and at
+      least 60 percent of them wrong.
+  If no line qualifies the report says there is not enough to show a pattern. It never
+  guesses a pattern.
+
+4.9 Practice rules
+  Practice has no clock and no count: the whole bank, in the chosen order. A question is
+  open until it is answered correctly or its explanation is shown. Wrong options are
+  marked and disabled one by one, so the user sees how many tries a question took. The
+  working is available on demand. The place in the set is saved across app restarts, and
+  Reset clears it. Practice opened from the result screen is limited to the questions
+  answered wrongly in that test, and does not touch the saved place.
+
+
+5. ACCESSIBILITY, AS RULES
+--------------------------
+These are rules for any sibling app, not preferences:
+  - Every control is at least 56 dp tall. Nothing on any screen is smaller.
+  - No text is ever truncated: no maxLines, no ellipsize anywhere. Long question text
+    wraps and the screen scrolls.
+  - Reading order follows the task: on a question screen the question comes first, then
+    the options, then the buttons. Status bars (clock, counter) come last, so a new
+    question is heard before the clock.
+  - After an action, say what happened and what to do next, in the same words as the
+    button the user must press. "Press Save and Next", never "press submit" when the
+    button says Save and Next.
+  - A revealed explanation takes focus, so it is read whole rather than announced in part.
+  - Anything that throws work away asks first, and the question says exactly what is lost.
+  - A test must never reveal correctness before it ends: no colour, no sound, no words.
+    Not on an option, not in the feedback line, not in the palette.
+  - A language change applies at once, on every screen, with no restart.
+  - Settings rows that are all buttons do not each announce the word "button"; they are
+    still focusable, clickable and announced with the action hint.
+  - The same information is never carried by colour alone: every colour-coded state also
+    has words, in the visible text and in the spoken label.
+  Language rules for question prose:
+  - The question text is stored as one sentence with the series inside it, and is
+    formatted for display and speech at the moment it is shown. The stored text is never
+    edited by the app.
+  - A screen reader reads the terms of a series as separate items: commas are placed
+    between terms for display and speech only.
+  - The missing term is spoken as the words for "question mark" in the chosen language,
+    never as a bare "?" and never as a full stop.
+  - A question mark attached to a word is spoken as a full stop; a question mark that
+    stands for the missing term is spoken as words. If a stored question has the question
+    mark stuck to its last number, the app shows and speaks the missing term separately.
+
+
+6. THE DATA MODEL
+-----------------
+6.1 A question record
+  Fields in the bank file:
+    id            stable identifier, for example ssc-cgl-2025-q231
+    exam          the exam the question came from, or "Original (not from a paper)"
+    year          the paper year, 0 for questions written for the app
+    question      the sentence with the series in it, ending in the missing term
+    options       four strings, in the order shown
+    answer_index  0 to 3, the index of the right option
+    logic         the working, one or two sentences, shown only in practice
+    pattern_type  one of: increasing difference, constant difference, multiplication,
+                  square or cube based, alternating, mixed
+    difficulty    easy, medium or hard
+  What the app keeps: id, question, options, answer_index, logic, difficulty and
+  pattern_type. exam and year are read at load and deliberately thrown away, so they can
+  never reach a question screen. pattern_type is internal: it is used only by the end of
+  test report and never printed on a question screen.
+
+6.2 The banks
+  One file per language in assets: questions_en.json, questions_ml.json,
+  questions_hi.json, questions_ta.json. English is the object form
+  {"questions": [...]}; the three translations are bare arrays. The loader accepts both
+  shapes. The file name is derived from the chosen language, and if a translation is
+  missing, empty or broken the app falls back to English rather than showing nothing.
+  A bank loads off the UI thread, behind the "Loading questions" line, and the counts used
+  by the About screen (total, from papers, written for the app, first and last paper year)
+  are computed while it loads.
+
+6.3 Where the content came from, and how it was checked
+  2000 questions per language: 1096 real questions from previous year papers of SSC, RRB,
+  IBPS, SBI, LIC and UPSC between 2015 and 2026, and 904 written for the app at the same
+  level. The four files are translations of the same 2000 questions, in the same order,
+  with the same ids, options and answer indexes.
+  Checks run before shipping, and worth repeating for any new bank:
+    check-bank.py on each file: 2000 questions, four options each, answer_index in range,
+      no empty fields, no duplicate ids.
+    Across languages: same ids in the same order, same options, same answer_index, no
+      Latin letters in a translated question, the digit sequence of every question
+      identical to English, exactly one question mark per question.
+    The series formatter and the spoken label run over every question in every language:
+      no exception, no empty output, digits preserved, every question mark spoken as the
+      word.
+  A record with a broken field is a shipping blocker, not something to fix at runtime.
+
+
+7. BUILD AND SIGNING
+--------------------
+7.1 What the build is
+  No Gradle and no AndroidX. Six steps in build.sh: aapt2 compile, aapt2 link, javac, d8,
+  zip the dex and zipalign, apksigner sign. The toolchain is JDK 17, Android platform
+  android-34, build-tools 34.0.0, minSdk 29, targetSdk 34.
+  build.sh stops if javac reports an error and stops if the dex comes out without
+  MainActivity. That guard exists because a swallowed javac error once produced an APK
+  with no activities in it, which installs and does nothing.
+
+7.2 Version numbers
+  Package name: com.afsal.numberseries. Key alias: numberseries.
+  versionCode increases by one on every release and is never reused: 1.8 was 10, 1.9 was
+  11, 1.10 is 12. versionName is the number the user sees and follows major.minor.
+  Both live in AndroidManifest.xml, and build.sh passes the same values to aapt2 link. The
+  link flags do not override attributes already set in the manifest, so the two must be
+  changed together, and the APK file name should carry the version name.
+
+7.3 Signing
+  keystore.jks (JKS, RSA 2048, validity 10950 days), alias numberseries, password in the
+  first line of ks.pass, certificate CN=Number Series by Afsal, O=Afsal, L=Kerala, C=IN,
+  SHA-256 bde35bfccb30302764f3bac2337437238ed479c8597a44536d56d2634848114e.
+  apksigner signs v1, v2 and v3, so it installs from Android 10 up. If the keystore or the
+  password is lost, no further version can be installed over an existing one: Android
+  only accepts an update signed with the same key. The keystore and the password file
+  travel together, in their own folder, and never in the public source.
+
+7.4 What every release leaves behind
+  An APK; the full source tree as a zip, buildable as delivered; the signing folder as a
+  separate zip; the bank files as shipped; a handover note for that version; and this
+  blueprint, updated if the design changed. The source zip must build from an empty
+  folder with only the two signing files added, and that is worth testing before sending.
+
+7.5 What a future build must not forget
+  - Bump versionCode and versionName in the manifest and in build.sh together.
+  - Keep the four string files in step: same names, same placeholders. A missing name
+    falls back to English, which is how an untranslated label would appear.
+  - Never edit a bank file at runtime; format at display time.
+  - Never show correctness during a test.
+  - Compute the About numbers from the bank, never type them.
+  - Keep the accessibility rules in section 5, including the 56 dp minimum and no
+    truncated text.
+  - Keep the signing key out of the source and out of any public repository.
+
+
+8. WHAT A SIBLING APP SHOULD COPY, AND WHAT IS SPECIFIC
+-------------------------------------------------------
+Copy as is, because none of it is about number series:
+  - The two-mode shape: Practice (no clock, try until right, working on demand) and Test
+    (clock, one attempt, palette, result and report).
+  - The test engine: wall-clock anchored timer with pause and resume, provisional choice
+    then Save, marking for review with auto advance, four palette states, submit
+    confirmation, and no correctness until the end.
+  - The report model: computed on the phone from recorded per-question time and outcome,
+    one line per condition, and a "not enough in this test" line instead of a guess.
+  - The settings shape: a list of categories, each on its own screen, saved on tap, with
+    labels spoken before their choices.
+  - The four-language resource layout, the loader with English fallback, and applying a
+    language change without a restart.
+  - The build: aapt2, javac, d8, zipalign, apksigner, the javac and MainActivity guards,
+    and the version and signing policy.
+  - The whole of section 5, the accessibility rules.
+  - The release pack: APK, source zip, signing zip kept apart, banks, handover note,
+    blueprint.
+
+Specific to number series, and would change:
+  - Series formatting and the spoken "question mark" (Series.java). A sibling on, say,
+    coding-decoding or blood relations has no series to format; it needs its own rule for
+    how a question and its options are spoken.
+  - pattern_type and its six values, and the report's wording about types. Another topic
+    needs its own taxonomy, or the report falls back to time and accuracy alone.
+  - The difficulty split when a test is built, which assumes every question carries
+    easy, medium or hard.
+  - The bank fields exam and year, and the About text that counts papers and years.
+  - The four banks themselves, and check-bank.py's rules, which encode the shape of a
+    number series question.
+  - The app name, package name, feedback address and WhatsApp number.
+

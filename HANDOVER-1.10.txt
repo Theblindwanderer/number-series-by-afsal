@@ -1,0 +1,142 @@
+NUMBER SERIES BY AFSAL - HANDOVER NOTE
+======================================
+Release:     1.10
+VersionCode: 12
+Package:     com.afsal.numberseries
+Built:       2026-12-31
+Signed with: keystore.jks, alias numberseries
+APK:         NumberSeries-by-Afsal-1.10.apk (789,400 bytes)
+Runs on:     Android 10 (API 29) and up, targets Android 14 (API 34)
+Languages:   English, Malayalam, Hindi, Tamil, for the interface and the questions
+Questions:   2000 per language, four banks inside the APK
+
+WHAT IS IN THIS PACK
+  NumberSeries-by-Afsal-1.10.apk          the signed app, ready to install
+  numberseries-1.10-source.zip            the full source tree, buildable
+  numberseries-1.10-signing.zip           the keystore and its password (PRIVATE)
+  questions_en.json, questions_ml.json,
+  questions_hi.json, questions_ta.json    the four banks exactly as shipped
+  NumberSeries-handover-1.10.txt          this note
+  NumberSeries-blueprint-1.10.txt         the reusable specification, for building a
+                                          sibling app on another reasoning topic
+
+WHAT CHANGED IN 1.10
+  Test mode
+  - Mark for Review now marks the question and moves to the next one by itself.
+    On the last question it marks and stays, and says so. Pressing it again on a
+    question that is already marked removes the mark and stays put.
+  - Save and Next no longer shows or sounds whether the answer was right. Nothing
+    about correctness appears anywhere in a test until the test ends and the result
+    screen opens. The score is still counted as you save, it is just not shown.
+  - A saved answer is shown in a plain grey, not green or red, and is described as
+    "Option 2: 322. Answer locked."
+  - The Question Palette shows each question with its state: answered, not answered,
+    marked for review, or answered and marked. Answered and marked have different
+    colours, neither of which says anything about being right, and the question you
+    are on is announced as the current question. Tapping a question opens it and puts
+    the cursor on the question so TalkBack reads it. A Cancel button closes the
+    palette, so the back key is not the only way out.
+  Home screen
+  - The line under the two buttons, which said the level and how many questions are in
+    the bank, is gone.
+  Settings
+  - The Permissions row is gone, and the screen behind it with it. The vibration note
+    it held is no longer reachable in the app.
+  - Five rows now carry the word settings: Language settings, Test settings, Practice
+    settings, Sound settings, Accessibility settings. Feedback, About the app and How
+    to use are unchanged.
+  - Those five rows are announced without the word "button". They are still focusable
+    and clickable and TalkBack still says "double tap to activate", so they work as
+    before; only the role word is gone.
+  - The How to use guide no longer has the paragraph about the Permissions screen, in
+    all four languages.
+  Text corrections
+  - The two prompts that told the user to "press Submit" after choosing an option now
+    name the button that is actually on screen, Save and Next. Pressing Submit there
+    would have ended the test. Fixed in all four languages.
+  - The Language settings screen no longer carries the old line saying the questions are
+    in English in this first build and translations are coming later. It was no longer
+    true. The string is still in the files, unused.
+
+WHAT IS STILL OPEN
+  - No Android device or emulator is available in the build workspace, so the APK was
+    not installed or opened. Every check below was made by reading the signed package
+    and by running the app's own code outside it. The screen reader behaviour of the
+    five Settings rows, of Mark for Review advancing, and of the palette is reasoned
+    from the code, not heard on a phone.
+  - Two translated labels are composed, not supplied by the translator: "Language
+    settings" and "Accessibility settings" (Malayalam, Hindi, Tamil), plus the new
+    "Current question" used by the palette. They are built from words already used in
+    the translated screens, but a translator should confirm them.
+  - The Permissions strings (sec_permissions, perm_*) are still in the four language
+    files, unused, in case that screen is ever wanted again.
+  - The old "What is new in 1.7" how-to strings (howto_new_title, howto_new_body) are
+    also still in the files and are not shown anywhere.
+
+WHERE EACH FILE LIVES
+  Source (public):      numberseries-1.10-source.zip
+      AndroidManifest.xml                 package, versionCode 12, versionName 1.10
+      build.sh                            the whole build, six steps
+      check-bank.py                       structural check for a bank
+      README.txt                          what the tree is
+      res/values/strings.xml              English interface, 226 string resources
+      res/values-ml|hi|ta/strings.xml     Malayalam, Hindi, Tamil
+      res/layout/                         activity_main, activity_practice,
+                                          activity_test, activity_result, activity_panel
+      res/drawable/                       button and option shapes
+      res/raw/                            thirteen sounds, 4 to 11 KB each
+      assets/questions_*.json             the four banks, 2000 each
+      java/com/afsal/numberseries/        the app code, 26 files
+  Signing (PRIVATE):    numberseries-1.10-signing.zip
+      keystore.jks, ks.pass, README.txt
+
+HOW TO BUILD
+  Needs a JDK 17 and the Android SDK with platform android-34 and build-tools 34.0.0.
+      unzip numberseries-1.10-source.zip
+      cp keystore.jks ks.pass numberseries-1.10/       (only for a signed build)
+      cd numberseries-1.10
+      SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
+  build.sh runs:
+      1. aapt2 compile --dir res -o build/res.zip
+      2. aapt2 link ... --min-sdk-version 29 --target-sdk-version 34
+           --version-code 12 --version-name 1.10 -A assets
+      3. javac -source 8 -target 8 -bootclasspath android.jar -d build/classes
+      4. d8 --release --min-api 29 --output build/dex
+      5. zip the dex into the APK, then zipalign -f 4
+      6. apksigner sign --ks keystore.jks --ks-key-alias numberseries --ks-pass file:ks.pass
+  The script stops if javac reports an error and stops if the dex comes out without
+  MainActivity, so a half-built APK cannot be signed by accident.
+
+HOW TO SIGN
+  Keystore:   keystore.jks (JKS, RSA 2048, validity 10950 days)
+  Alias:      numberseries
+  Password:   the first line of ks.pass
+  Certificate: CN=Number Series by Afsal, O=Afsal, L=Kerala, C=IN
+  SHA-256: bde35bfccb30302764f3bac2337437238ed479c8597a44536d56d2634848114e
+  SHA-1:   152f70a4e4fe933ddb92136852158bd4fb1d8a01
+  apksigner signs v1, v2 and v3. If the keystore or the password is lost, no further
+  version can be installed over an installed one: Android only accepts an update signed
+  with the same key. Keep a copy that is not the public repository and not only one laptop.
+
+WHAT A FUTURE BUILD MUST NOT FORGET
+  - Bump versionCode and versionName in AndroidManifest.xml AND in build.sh. The aapt2
+    link flags do not override the manifest attributes, so both must change together.
+  - Keep the four string files in step: same names, same placeholders. A missing name
+    falls back to English, which is how untranslated text would show up.
+  - The banks are assets/questions_<lang>.json and are never edited at runtime. Series
+    commas and the spoken "question mark" are applied when the text is shown, not stored.
+  - A test must never reveal whether an answer was right before the test ends.
+  - About the app builds its numbers from the loaded bank (2000 questions, 1096 from
+    papers, 904 written for the app, papers from 2015 to 2026 in this release). Nothing
+    in that text is typed by hand.
+  - Accessibility rules used throughout: buttons at least 56 dp, no maxLines or
+    ellipsize anywhere, focus moves to the explanation and to a question opened from the
+    palette, and on the test screen the top bar is last in the reading order.
+  - The sounds are generated files in res/raw, so no licensing attaches to them.
+
+WHAT MUST NEVER GO INTO A PUBLIC REPOSITORY
+  keystore.jks and ks.pass. Together they let anyone sign a fake update that Android
+  will accept over the real app. They belong in the signing zip only, never in the
+  source zip, never in a git repository that is public or shared.
+  Nothing else in this pack is secret. The question banks are the app's own content;
+  whether they are published is a choice about the content, not about security.

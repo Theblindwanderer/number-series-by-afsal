@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">സംഖ്യാ ശ്രേണി - അഫ്സൽ</string>
+    <string name="app_subtitle">SSC, RRB, ബാങ്ക് പരീക്ഷകൾക്കുള്ള സംഖ്യാ ശ്രേണി പ്രാക്ടീസും ടെസ്റ്റുകളും</string>
+
+    <string name="menu_practice">പ്രാക്ടീസ്</string>
+    <string name="menu_test">ടെസ്റ്റ്</string>
+    <string name="menu_settings">സെറ്റിംഗ്സ്</string>
+    <string name="menu_feedback">ഫീഡ്ബാക്ക്</string>
+    <string name="menu_about">ആപ്പിനെക്കുറിച്ച്</string>
+
+    <!-- Practice -->
+    <string name="question_of">ചോദ്യം %1$d / %2$d</string>
+    <string name="option_n">ഓപ്ഷൻ %1$d: %2$s</string>
+    <string name="option_n_correct">ഓപ്ഷൻ %1$d: %2$s, ശരിയായ ഉത്തരം</string>
+    <string name="option_n_wrong">ഓപ്ഷൻ %1$d: %2$s, തെറ്റായ ഉത്തരം</string>
+    <string name="option_n_pending">ഓപ്ഷൻ %1$d: %2$s, തിരഞ്ഞെടുത്തു</string>
+    <string name="show_explanation">വിശദീകരണം കാണിക്കുക</string>
+    <string name="hide_explanation">വിശദീകരണം ഒളിപ്പിക്കുക</string>
+    <string name="explanation_text">ശരിയായ ഉത്തരം: %1$s.\n%2$s</string>
+    <string name="next">അടുത്തത്</string>
+    <string name="previous">മുൻപത്തേത്</string>
+    <string name="back_to_menu">മെനുവിലേക്ക് മടങ്ങുക</string>
+    <string name="fb_correct">ശരി.</string>
+    <string name="fb_wrong">തെറ്റായ ഉത്തരം. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="fb_already_right">ഇത് നിങ്ങൾ ഇതിനകം ശരിയായി ചെയ്തു. ന്യായം കേൾക്കാൻ വിശദീകരണം കാണിക്കുക അമർത്തുക, അല്ലെങ്കിൽ അടുത്തത് അമർത്തുക.</string>
+    <string name="fb_last">ഇത് അവസാന ചോദ്യമാണ്.</string>
+    <string name="fb_first">ഇത് ആദ്യ ചോദ്യമാണ്.</string>
+    <string name="fb_explain_hidden">വിശദീകരണം ഒളിപ്പിച്ചു.</string>
+    <string name="wrong_set_title">തെറ്റായ ചോദ്യങ്ങൾ</string>
+
+    <!-- Test -->
+    <string name="level_n">ലെവൽ %1$d</string>
+    <string name="questions_in_level">ഈ ലെവലിലെ ചോദ്യങ്ങൾ</string>
+    <string name="time_per_question">ഓരോ ചോദ്യത്തിനും സമയം</string>
+    <string name="timer_label">ടൈമർ</string>
+    <string name="count_10">10 ചോദ്യങ്ങൾ</string>
+    <string name="count_20">20 ചോദ്യങ്ങൾ</string>
+    <string name="count_25">25 ചോദ്യങ്ങൾ</string>
+    <string name="count_30">30 ചോദ്യങ്ങൾ</string>
+    <string name="count_35">35 ചോദ്യങ്ങൾ</string>
+    <string name="count_40">40 ചോദ്യങ്ങൾ</string>
+    <string name="rate_1">ഓരോ ചോദ്യത്തിനും 1 മിനിറ്റ്</string>
+    <string name="rate_15">ഓരോ ചോദ്യത്തിനും 1 മിനിറ്റ് 30 സെക്കൻഡ്</string>
+    <string name="rate_2">ഓരോ ചോദ്യത്തിനും 2 മിനിറ്റ്</string>
+    <string name="on">ഓൺ</string>
+    <string name="off">ഓഫ്</string>
+    <string name="start_test">ടെസ്റ്റ് തുടങ്ങുക</string>
+    <string name="resume_test">ടെസ്റ്റ് തുടരുക, ചോദ്യം %1$d / %2$d</string>
+    <string name="test_total_time">ഈ ടെസ്റ്റിന് ആകെ സമയം: %1$s</string>
+    <string name="test_no_timer">ഈ ടെസ്റ്റിന് സമയപരിധിയില്ല</string>
+    <string name="submit">ഉത്തരം സമർപ്പിക്കുക</string>
+    <string name="fb_choose_first">ആദ്യം ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക, എന്നിട്ട് സേവ് ചെയ്ത് അടുത്തത് അമർത്തുക.</string>
+    <string name="fb_pending">%1$s തിരഞ്ഞെടുത്തു. ഉത്തരം ഉറപ്പിക്കാൻ സേവ് ചെയ്ത് അടുത്തത് അമർത്തുക. ഇപ്പോഴും മാറ്റാം.</string>
+    <string name="fb_locked">ഉത്തരം ഉറപ്പിച്ചു.</string>
+    <string name="fb_time_up">സമയം കഴിഞ്ഞു. ടെസ്റ്റ് അടയ്ക്കുന്നു, ഫലം തയ്യാറാണ്.</string>
+    <string name="fb_half_time">ടെസ്റ്റ് സമയത്തിന്റെ പകുതി കഴിഞ്ഞു.</string>
+    <string name="fb_ninety">ടെസ്റ്റ് സമയത്തിന്റെ തൊണ്ണൂറു ശതമാനം കഴിഞ്ഞു.</string>
+    <string name="status_line">ചോദ്യം %1$d/%2$d   സ്കോർ %3$d   ബാക്കി സമയം %4$s</string>
+    <string name="status_line_no_timer">ചോദ്യം %1$d/%2$d   സ്കോർ %3$d   എടുത്ത സമയം %4$s</string>
+
+    <!-- Result -->
+    <string name="result_title">ഫലം</string>
+    <string name="result_heading">ഫലം, ലെവൽ %1$d</string>
+    <string name="result_attempted">ശ്രമിച്ചത്: %2$d ൽ %1$d</string>
+    <string name="result_correct">ശരി: %1$d</string>
+    <string name="result_wrong">തെറ്റ്: %1$d</string>
+    <string name="result_unanswered">ശ്രമിക്കാത്തത്: %1$d</string>
+    <string name="result_score">സ്കോർ: %2$d ൽ %1$d, %3$d ശതമാനം</string>
+    <string name="result_time">എടുത്ത സമയം: %1$s</string>
+    <string name="result_none_wrong">തെറ്റായ ചോദ്യങ്ങളില്ല. നന്നായി.</string>
+    <string name="practice_wrong_questions">തെറ്റായ ചോദ്യങ്ങൾ പ്രാക്ടീസ് ചെയ്യുക (%1$d)</string>
+    <string name="next_level">അടുത്ത ലെവൽ</string>
+    <string name="repeat_level">ഈ ലെവൽ വീണ്ടും</string>
+
+    <!-- Settings -->
+    <string name="sec_language">ഭാഷ സെറ്റിംഗ്സ്</string>
+    <string name="sec_test">ടെസ്റ്റ് സെറ്റിംഗ്സ്</string>
+    <string name="sec_practice">പ്രാക്ടീസ് സെറ്റിംഗ്സ്</string>
+    <string name="sec_accessibility">ആക്സസിബിലിറ്റി സെറ്റിംഗ്സ്</string>
+    <string name="sec_feedback">ഫീഡ്ബാക്ക്</string>
+    <string name="sec_about">ആപ്പിനെക്കുറിച്ച്</string>
+    <string name="language_note">ഈ ആദ്യ ബിൽഡിൽ ചോദ്യങ്ങൾ ഇംഗ്ലീഷിലാണ്. ആപ്പിലെ ലേബലുകളുടെ മലയാളം, ഹിന്ദി, തമിഴ് വിവർത്തനങ്ങൾ അടുത്ത അപ്ഡേറ്റിൽ വരും.</string>
+    <string name="lang_english">ഇംഗ്ലീഷ്</string>
+    <string name="lang_malayalam">മലയാളം</string>
+    <string name="lang_hindi">ഹിന്ദി</string>
+    <string name="lang_tamil">തമിഴ്</string>
+    <string name="lang_not_ready">ഈ ബിൽഡിൽ വിവർത്തനങ്ങൾ ഇല്ല. ഇപ്പോൾ ഇംഗ്ലീഷ് കാണിക്കും.</string>
+    <string name="practice_sounds">ശബ്ദങ്ങൾ</string>
+    <string name="practice_shuffle">പ്രാക്ടീസ് ചോദ്യങ്ങൾ കലർത്തുക</string>
+    <string name="text_size">അക്ഷരവലിപ്പം</string>
+    <string name="text_normal">സാധാരണ</string>
+    <string name="text_large">വലുത്</string>
+    <string name="text_xlarge">വളരെ വലുത്</string>
+    <string name="vibration">തെറ്റായ ഉത്തരത്തിന് വൈബ്രേറ്റ് ചെയ്യുക</string>
+    <string name="feedback_email">ഇമെയിൽ ഫീഡ്ബാക്ക്</string>
+    <string name="feedback_whatsapp">WhatsApp ചാറ്റ്</string>
+    <string name="feedback_note">വിലാസവും വിഷയവും നിറച്ച് നിങ്ങളുടെ ഇമെയിൽ ആപ്പ് തുറക്കും. സന്ദേശം എഴുതി അയയ്ക്കുക.</string>
+    <string name="no_email_app">ഈ ഉപകരണത്തിൽ ഇമെയിൽ ആപ്പ് ഇല്ല.</string>
+    <string name="no_whatsapp">ഈ ഉപകരണത്തിൽ ബ്രൗസറോ WhatsApp ആപ്പോ ഇല്ല.</string>
+    <string name="about_body">സംഖ്യാ ശ്രേണി - അഫ്സൽ\nപതിപ്പ് %1$s\n\nSSC, RRB, ബാങ്ക് പരീക്ഷാ ചോദ്യപേപ്പറുകളിൽ നിന്നുള്ള %2$d പ്രാക്ടീസ് ചോദ്യങ്ങൾ, പൂർണ വിശദീകരണത്തോടെ.\n\nഎല്ലാ സ്ക്രീനുകളും TalkBack ഉപയോഗിച്ച് പ്രവർത്തിക്കും. ഫോക്കസ് ചോദ്യത്തിൽ നിന്ന് നാല് ഓപ്ഷനുകളിലേക്കും, പിന്നെ ബട്ടണുകളിലേക്കും നീങ്ങും. എല്ലാ ബട്ടണുകളും കുറഞ്ഞത് 48 dp ഉയരമുള്ളതാണ്, അക്ഷരങ്ങൾ വലുതും വ്യക്തവുമാണ്, സെറ്റിംഗ്സിൽ അക്ഷരവലിപ്പം കൂട്ടാം.\n\nപ്രാക്ടീസ് മോഡിൽ ഒരു ചോദ്യം ശരിയാകുന്നത് വരെ വീണ്ടും ശ്രമിക്കാം. ടെസ്റ്റ് മോഡിൽ ഓരോ ചോദ്യത്തിനും ഒരു അവസരം മാത്രം, സമർപ്പിക്കൽ ഘട്ടവും ടെസ്റ്റ് മുഴുവനുമുള്ള സമയപരിധിയും ഉണ്ട്.</string>
+    <string name="about_bank">ചോദ്യബാങ്ക്: %1$d ചോദ്യങ്ങൾ</string>
+    <string name="resume_practice">പ്രാക്ടീസ് തുടരുക, ചോദ്യം %1$d / %2$d</string>
+
+    <!-- Durations -->
+    <string name="dur_h_m">%1$d മിനിറ്റ് %2$d സെക്കൻഡ്</string>
+    <string name="dur_m">%1$d മിനിറ്റ്</string>
+    <string name="dur_s">%1$d സെക്കൻഡ്</string>
+    <string name="dur_hour_m">%1$d മണിക്കൂർ %2$d മിനിറ്റ്</string>
+
+    <string name="feedback_subject">സംഖ്യാ ശ്രേണി ആപ്പിനെക്കുറിച്ചുള്ള ഫീഡ്ബാക്ക്</string>
+    <string name="fb_press_explain_hint">ന്യായം കേൾക്കാൻ വിശദീകരണം കാണിക്കുക അമർത്തുക, അല്ലെങ്കിൽ അടുത്തത് അമർത്തുക.</string>
+    <string name="fb_wrong_test">തെറ്റായ ഉത്തരം.</string>
+    <string name="cd_question">ചോദ്യം %1$d / %2$d. %3$s</string>
+    <string name="cd_question_test">ചോദ്യം %1$d / %2$d. സ്കോർ %3$d. ബാക്കി സമയം %4$s.</string>
+    <string name="cd_question_test_notimer">ചോദ്യം %1$d / %2$d. സ്കോർ %3$d.</string>
+    <string name="level_bank_info">ലെവൽ %1$d. ബാങ്കിൽ %2$d ചോദ്യങ്ങൾ.</string>
+    <string name="time_left">ബാക്കി സമയം %1$s.</string>
+    <string name="test_settings_note">ടൈമർ ടെസ്റ്റ് മുഴുവൻ ഓടും. ഓരോ ചോദ്യത്തിനുമുള്ള സമയം ചോദ്യങ്ങളുടെ എണ്ണം കൊണ്ട് ഗുണിച്ചതാണ് ആകെ സമയം.</string>
+
+    <string name="close_test">ടെസ്റ്റ് അടയ്ക്കുക</string>
+    <string name="clear_response">ഉത്തരം മായ്ക്കുക</string>
+    <string name="mark_for_review">അവലോകനത്തിനായി അടയാളപ്പെടുത്തുക</string>
+    <string name="unmark_for_review">അടയാളം മാറ്റുക</string>
+    <string name="save_and_next">സേവ് ചെയ്ത് അടുത്തത്</string>
+    <string name="question_palette">ചോദ്യ പാലറ്റ്</string>
+    <string name="submit_test">ടെസ്റ്റ് സമർപ്പിക്കുക</string>
+    <string name="palette_title">ചോദ്യ പാലറ്റ്</string>
+    <string name="status_answered">ഉത്തരം നൽകി</string>
+    <string name="status_not_answered">ഉത്തരം നൽകിയിട്ടില്ല</string>
+    <string name="status_marked">അവലോകനത്തിനായി അടയാളപ്പെടുത്തി</string>
+    <string name="status_answered_marked">ഉത്തരം നൽകി, അവലോകനത്തിനായി അടയാളപ്പെടുത്തി</string>
+    <string name="palette_entry">ചോദ്യം %1$d. %2$s</string>
+    <string name="cd_palette_entry">ചോദ്യം %1$d. %2$s. തുറക്കാൻ രണ്ട് തവണ തട്ടുക.</string>
+    <string name="fb_cleared">ഉത്തരം മായ്ച്ചു. ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുത്ത് സേവ് ചെയ്ത് അടുത്തത് അമർത്തുക.</string>
+    <string name="fb_marked">അവലോകനത്തിനായി അടയാളപ്പെടുത്തി.</string>
+    <string name="fb_unmarked">അടയാളം മാറ്റി.</string>
+    <string name="fb_saved">ഉത്തരം സേവ് ചെയ്തു.</string>
+    <string name="fb_cannot_clear">ഈ ഉത്തരം ഇതിനകം സേവ് ചെയ്തു. ഇത് മായ്ക്കാൻ പറ്റില്ല.</string>
+    <string name="fb_closed">ടെസ്റ്റ് അടച്ചു. ഉത്തരങ്ങൾ സേവ് ചെയ്തു, ടെസ്റ്റ് സ്ക്രീനിൽ നിന്ന് ഈ ടെസ്റ്റ് തുടരാം.</string>
+    <string name="confirm_submit_title">ടെസ്റ്റ് സമർപ്പിക്കുക</string>
+    <string name="confirm_submit_msg">%2$d ചോദ്യങ്ങളിൽ %1$d എണ്ണത്തിന് ഉത്തരം നൽകി. %3$d എണ്ണത്തിന് നൽകിയിട്ടില്ല. ഇപ്പോൾ ടെസ്റ്റ് സമർപ്പിക്കണോ?</string>
+    <string name="confirm_close_title">ടെസ്റ്റ് അടയ്ക്കുക</string>
+    <string name="confirm_close_msg">ഉത്തരങ്ങൾ സേവ് ചെയ്തു. ടെസ്റ്റ് സ്ക്രീനിൽ നിന്ന് ഈ ടെസ്റ്റ് തുടരാം.</string>
+    <string name="yes_submit">ടെസ്റ്റ് സമർപ്പിക്കുക</string>
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="num_of">%1$d/%2$d</string>
+    <string name="rate_25">ഓരോ ചോദ്യത്തിനും 2 മിനിറ്റ് 30 സെക്കൻഡ്</string>
+    <string name="rate_3">ഓരോ ചോദ്യത്തിനും 3 മിനിറ്റ്</string>
+    <string name="fb_all_answered">എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. ടെസ്റ്റ് സമർപ്പിക്കുന്നു.</string>
+    <string name="time_used">എടുത്ത സമയം %1$s.</string>
+    <string name="back_to_settings">സെറ്റിംഗ്സിലേക്ക് മടങ്ങുക</string>
+    <string name="question_mark_words">ചോദ്യചിഹ്നം</string>
+    <bool name="ui_translated">true</bool>
+    <string name="sec_sound">ശബ്ദ സെറ്റിംഗ്സ്</string>
+    <string name="sound_master">ശബ്ദവും വൈബ്രേറ്റും</string>
+    <string name="sound_master_hint">ഒരു ടിക്ക് ശബ്ദങ്ങളും വൈബ്രേറ്റും ഒരുമിച്ച് ഓണോ ഓഫോ ആക്കും.</string>
+    <string name="correct_sound">ശരിയുത്തരത്തിന്റെ ശബ്ദം</string>
+    <string name="wrong_sound">തെറ്റായ ഉത്തരത്തിന്റെ ശബ്ദം</string>
+    <string name="timer_sound">ടൈമർ ശബ്ദം</string>
+    <string name="sound_off">ഓഫ്</string>
+    <string name="sound_chime">മണിയൊച്ച</string>
+    <string name="sound_applause">കൈയടി</string>
+    <string name="sound_sparkle">തിളക്കം</string>
+    <string name="sound_bell">മണി</string>
+    <string name="sound_fanfare">ഫാൻഫെയർ</string>
+    <string name="sound_buzz">മൂളൽ</string>
+    <string name="sound_thud">തട്ടൽ</string>
+    <string name="sound_descend">ഇറക്കം</string>
+    <string name="sound_click">ക്ലിക്ക്</string>
+    <string name="sound_womp">വൂമ്പ്</string>
+    <string name="sound_beep">ബീപ്പ്</string>
+    <string name="sound_tick">ടിക്ക്</string>
+    <string name="question_order">ചോദ്യങ്ങളുടെ ക്രമം</string>
+    <string name="order_mixed">കലർന്നത്</string>
+    <string name="order_shuffle">ഷഫിൾ, ഓരോ തവണയും വ്യത്യസ്ത ക്രമം</string>
+    <string name="order_easy_medium_hard">എളുപ്പം, പിന്നെ ഇടത്തരം, പിന്നെ ബുദ്ധിമുട്ട്</string>
+    <string name="order_hard_medium_easy">ബുദ്ധിമുട്ട്, പിന്നെ ഇടത്തരം, പിന്നെ എളുപ്പം</string>
+    <string name="order_medium_hard_easy">ഇടത്തരം, പിന്നെ ബുദ്ധിമുട്ട്, പിന്നെ എളുപ്പം</string>
+    <string name="order_hard_easy_medium">ബുദ്ധിമുട്ട്, പിന്നെ എളുപ്പം, പിന്നെ ഇടത്തരം</string>
+    <string name="order_hint">കലർന്നത് എളുപ്പവും ഇടത്തരവും ബുദ്ധിമുട്ടുള്ളതും സെറ്റിലാകെ കലർത്തുന്നു, അതിനാൽ പരീക്ഷയുടെ അനുഭവം തോന്നും. ഷഫിൾ ഓരോ തവണയും വ്യത്യസ്ത ക്രമം നൽകുന്നു.</string>
+    <string name="sec_permissions">അനുമതികൾ</string>
+    <string name="perm_vibrate_title">വൈബ്രേറ്റ്</string>
+    <string name="perm_vibrate_body">ആപ്പ് ആവശ്യപ്പെടുന്നത് ഒരു അനുമതി മാത്രമാണ്, വൈബ്രേറ്റ്. ശരിയുത്തരത്തിനു ശേഷമുള്ള മൂന്ന് ചെറിയ വൈബ്രേറ്റുകൾക്കും തെറ്റായ ഉത്തരത്തിനു ശേഷമുള്ള ഒരു നീണ്ട വൈബ്രേറ്റിനും ഇത് ഉപയോഗിക്കുന്നു. ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ Android ഈ അനുമതി സ്വയം നൽകുന്നു, അതിനാൽ സ്വീകരിക്കാൻ ഒരു പോപ്പ് അപ്പും വരില്ല, കൈകൊണ്ട് അനുവദിക്കാനും ഒന്നുമില്ല.</string>
+    <string name="perm_none_title">മറ്റ് അനുമതികളൊന്നുമില്ല</string>
+    <string name="perm_none_body">സ്റ്റോറേജ്, കോൺടാക്ടുകൾ, ലൊക്കേഷൻ, ക്യാമറ, മൈക്രോഫോൺ, നോട്ടിഫിക്കേഷനുകൾ ഇവയൊന്നും ആപ്പ് ആവശ്യപ്പെടുന്നില്ല. ഒന്നും ഫോണിൽ നിന്ന് പുറത്തുപോകുന്നില്ല: ചോദ്യങ്ങൾ ആപ്പിനുള്ളിലാണ്, പുരോഗതി ഫോണിൽ മാത്രം സേവ് ചെയ്യുന്നു.</string>
+    <string name="perm_blocked_title">എന്തെങ്കിലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ</string>
+    <string name="perm_blocked_body">വൈബ്രേറ്റ്: വൈബ്രേറ്റ് ഇല്ലെങ്കിൽ, ഫോൺ സെറ്റിംഗ്സിൽ വൈബ്രേറ്റ് ഓണാണോ എന്നും, ഫോൺ ഡു നോട്ട് ഡിസ്റ്റർബ് മോഡിലല്ലെന്നും, ബാറ്ററി സേവർ ഓഫാണെന്നും പരിശോധിക്കുക. ചില ഫോണുകളിൽ ടച്ചിനും സിസ്റ്റം വൈബ്രേറ്റിനും പ്രത്യേകം സ്വിച്ച് ഉണ്ടാകും.\n\nശബ്ദം: ശബ്ദം ഇല്ലെങ്കിൽ, മീഡിയ വോളിയം പരിശോധിക്കുക, ശബ്ദ സെറ്റിംഗ്സിലെ ശബ്ദവും വൈബ്രേറ്റും ടിക്ക് ഓണാണോ എന്നും നോക്കുക.\n\nശബ്ദവും വൈബ്രേറ്റും ടിക്ക് ഓഫാണെങ്കിൽ, ഓരോ ശബ്ദവും ഏതാണെന്നത് എന്തുതന്നെയായാലും ശബ്ദവും വൈബ്രേറ്റും നിലയ്ക്കും.\n\nചില ഫോണുകൾ പശ്ചാത്തലത്തിലുള്ള ആപ്പുകൾ താൽക്കാലികമായി നിർത്തും, അത് ടെസ്റ്റ് ടൈമർ നിർത്താനിടയാക്കാം. ടെസ്റ്റ് സ്ക്രീൻ മുൻപിലില്ലാത്തപ്പോൾ ടൈമർ സ്വയം നിർത്തും, ടെസ്റ്റ് വീണ്ടും തുറക്കുമ്പോൾ നിർത്തിയിടത്തുനിന്ന് തുടരും.</string>
+    <string name="sec_how_to_use">എങ്ങനെ ഉപയോഗിക്കാം</string>
+    <string name="howto_intro">ഇവിടെയുള്ളതെല്ലാം TalkBack ഉപയോഗിച്ച് പ്രവർത്തിക്കും. മുന്നോട്ട് പോകാൻ വലത്തോട്ടും പിന്നോട്ട് പോകാൻ ഇടത്തോട്ടും സ്വൈപ്പ് ചെയ്യുക. തിരഞ്ഞെടുക്കാൻ ഇരട്ടി ടാപ്പ് ചെയ്യുക.</string>
+    <string name="howto_question_title">ചോദ്യ സ്ക്രീൻ</string>
+    <string name="howto_question_body">ചോദ്യം മുകളിലാണ്, പിന്നെ നാല് ഓപ്ഷനുകൾ, പിന്നെ ബട്ടണുകൾ. ഓരോ ഓപ്ഷനും അതിന്റെ നമ്പറോടെയാണ് വായിക്കുന്നത്, ഉദാഹരണത്തിന് ഓപ്ഷൻ 2: 322. ശ്രേണി പദങ്ങൾക്കിടയിൽ ഇടവേളകളോടെ വായിക്കുന്നു, വിട്ടുപോയ പദം ചോദ്യചിഹ്നം എന്നാണ് വായിക്കുന്നത്. വിശദീകരണം കാണിക്കുക ശരിയായ ഉത്തരവും അതിന്റെ കാരണവും വായിക്കും.</string>
+    <string name="howto_practice_title">പ്രാക്ടീസ് മോഡ്</string>
+    <string name="howto_practice_body">പ്രാക്ടീസ് മോഡിൽ ടൈമർ ഇല്ല. ക്രമങ്ങൾ പഠിക്കുന്നത് ഇവിടെയാണ്.\n\nഹോം സ്ക്രീനിൽ പ്രാക്ടീസ് മോഡ് തുറക്കുക. സെറ്റിലെ ചോദ്യങ്ങളുടെ എണ്ണവും അവ വരുന്ന ക്രമവും ഒരു തുടക്ക സ്ക്രീൻ പറയും. രണ്ടും സെറ്റിംഗ്സിൽ മാറ്റാം. പ്രാക്ടീസ് തുടങ്ങുക അമർത്തുക.\n\nചോദ്യം മുകളിലാണ്. അതിനു താഴെ നാല് ഓപ്ഷനുകളുണ്ട്, ഓപ്ഷൻ 1, ഓപ്ഷൻ 2, ഓപ്ഷൻ 3, ഓപ്ഷൻ 4 എന്നിങ്ങനെ വായിക്കും. അവയിലൂടെ നീങ്ങാൻ വലത്തോട്ട് സ്വൈപ്പ് ചെയ്യുക, തിരഞ്ഞെടുക്കാൻ ഇരട്ടി ടാപ്പ് ചെയ്യുക.\n\nതെറ്റായ ഓപ്ഷൻ തിരഞ്ഞെടുത്താൽ ആപ്പ് തെറ്റായ ശബ്ദം കേൾപ്പിക്കുകയും ആ ഓപ്ഷൻ തെറ്റാണെന്ന് അടയാളപ്പെടുത്തുകയും ചെയ്യും. ശരിയാകുന്നതുവരെ അതേ ചോദ്യത്തിൽ വീണ്ടും ശ്രമിക്കാം.\n\nശരിയായ ഓപ്ഷൻ തിരഞ്ഞെടുത്താൽ ആപ്പ് ശരിയായ ശബ്ദം കേൾപ്പിക്കും.\n\nവിശദീകരണം കാണിക്കുക ശരിയായ ഉത്തരവും ക്രമവും വായിക്കും.\n\nഅടുത്തത്, മുൻപത്തേത് എന്നിവ ചോദ്യങ്ങൾക്കിടയിൽ നീങ്ങും. നിങ്ങളുടെ സ്ഥാനം സൂക്ഷിക്കുന്നതിനാൽ ആപ്പ് വിട്ട് പിന്നീട് തുടരാം.\n\nറീസെറ്റ് സ്ക്രീനിന്റെ മുകളിൽ ഇടതുവശത്താണ്. അത് നിങ്ങളുടെ സ്ഥാനം മായ്ച്ച് പ്രാക്ടീസ് ആദ്യ ചോദ്യത്തിൽ നിന്ന് വീണ്ടും തുടങ്ങും.</string>
+    <string name="howto_test_title">ടെസ്റ്റ് മോഡ്</string>
+    <string name="howto_test_body">ഒരു ടെസ്റ്റിൽ ഓരോ ചോദ്യത്തിനും ഒരു ശ്രമം മാത്രം, ടെസ്റ്റ് മുഴുവനും ഒരു ടൈമർ.
+
+ഹോം സ്ക്രീനിൽ ടെസ്റ്റ് സീരീസ് തുറക്കുക. എത്ര ചോദ്യങ്ങളുണ്ട്, ടെസ്റ്റ് എത്ര സമയമെടുക്കും എന്ന് തുടക്ക സ്ക്രീൻ പറയും. രണ്ടും സെറ്റിംഗ്സിൽ മാറ്റാം. ടെസ്റ്റ് തുടങ്ങുക അമർത്തുക.
+
+സ്ക്രീനിന്റെ മുകളിൽ ടെസ്റ്റ് അടയ്ക്കുക, ചോദ്യ നമ്പർ, ബാക്കി സമയം എന്നിവയുണ്ട്.
+
+ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുത്ത് അത് അടയാളപ്പെടുത്തുക. സേവ് ചെയ്യുന്നതുവരെ മനസ്സ് മാറ്റാം. സേവ് ചെയ്ത് അടുത്തത് ഉത്തരം ഉറപ്പിച്ച് അടുത്ത ചോദ്യത്തിലേക്ക് പോകും. സേവ് ചെയ്യുന്നതിനു മുൻപ് ഉത്തരം മായ്ക്കുക അടയാളം ഒഴിവാക്കും. അവലോകനത്തിനായി അടയാളപ്പെടുത്തുക ഒരു ചോദ്യത്തിൽ ഫ്ലാഗ് ഇടും, പിന്നീട് അതിലേക്ക് തിരികെ വരാം.
+
+ചോദ്യ പാലറ്റ് ഓരോ ചോദ്യവും അതിന്റെ നിലയോടെ കാണിക്കും: ഉത്തരം നൽകി, ഉത്തരം നൽകിയിട്ടില്ല, അവലോകനത്തിനായി അടയാളപ്പെടുത്തി. ഒന്നിൽ ഇരട്ടി ടാപ്പ് ചെയ്താൽ അതിലേക്ക് പോകാം.
+
+മുൻപത്തേത് ഒരു ചോദ്യം പിന്നോട്ട് പോകും. ടെസ്റ്റ് സമർപ്പിക്കുക ടെസ്റ്റ് നേരത്തെ അവസാനിപ്പിക്കുന്നതിന് മുൻപ് ചോദിക്കും.
+
+പകുതി സമയത്ത് ടൈമർ രണ്ട് തവണ ബീപ്പ് ചെയ്യും, തൊണ്ണൂറു ശതമാനത്തിൽ മൂന്ന് തവണ, സമയം തീരുമ്പോൾ നാല് തവണ. സമയം തീരുമ്പോൾ ടെസ്റ്റ് സ്വയം അടഞ്ഞ് ഫലം കാണിക്കും.
+
+റീസെറ്റ് സ്ക്രീനിന്റെ മുകളിൽ ഇടതുവശത്താണ്. അത് നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റും അതിന്റെ സേവ് ചെയ്ത ഉത്തരങ്ങളും മായ്ക്കും.
+
+അവസാന ചോദ്യത്തിനു ശേഷം ഒരു റിപ്പോർട്ടുണ്ട്: എത്ര ശരി, എത്ര തെറ്റ്, എത്ര ശ്രമിക്കാതെ വിട്ടു, സ്കോർ, എടുത്ത സമയം, നിങ്ങളുടെ ക്രമങ്ങളെക്കുറിച്ച് ഈ ടെസ്റ്റ് എന്ത് കാണിക്കുന്നു എന്നിവ. റിപ്പോർട്ടിൽ നിന്ന് തെറ്റായ ചോദ്യങ്ങൾ ഉടനെ പ്രാക്ടീസ് ചെയ്യാം.</string>
+    <string name="howto_settings_title">സെറ്റിംഗ്സ്</string>
+    <string name="howto_settings_body">ആപ്പിലെ എല്ലാ തിരഞ്ഞെടുപ്പുകളും സെറ്റിംഗ്സിലുണ്ട്. ഹോം സ്ക്രീനിന്റെ മുകളിൽ ഇടതുവശത്തുനിന്ന് ഇത് തുറക്കാം. ഓരോ ഇനവും അതിന്റേതായ സ്ക്രീനിൽ തുറക്കും, ബാക്ക് ബട്ടൺ ലിസ്റ്റിലേക്ക് തിരികെ കൊണ്ടുവരും.\n\nഭാഷ ആപ്പിലെ വാക്കുകളും ചോദ്യങ്ങളുടെ ഭാഷയും മാറ്റും. ഇംഗ്ലീഷ്, മലയാളം, ഹിന്ദി, തമിഴ് എന്നിവയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക. ആപ്പ് വീണ്ടും തുറക്കേണ്ടതില്ല, മാറ്റം ഉടനെ പ്രാബല്യത്തിൽ വരും.\n\nടെസ്റ്റ് സെറ്റിംഗ്സിൽ ഒരു ടെസ്റ്റിലെ ചോദ്യങ്ങളുടെ എണ്ണം, ഓരോ ചോദ്യത്തിനുമുള്ള മിനിറ്റ്, ടൈമർ ഓണാണോ, ചോദ്യങ്ങൾ വരുന്ന ക്രമം എന്നിവയുണ്ട്. ഒരു ടെസ്റ്റിന്റെ ആകെ സമയം ഓരോ ചോദ്യത്തിനുമുള്ള മിനിറ്റ് ചോദ്യങ്ങളുടെ എണ്ണം കൊണ്ട് ഗുണിച്ചതാണ്.\n\nപ്രാക്ടീസ് സെറ്റിംഗ്സിൽ പ്രാക്ടീസിനുള്ള ചോദ്യങ്ങളുടെ ക്രമമുണ്ട്.\n\nശബ്ദ സെറ്റിംഗ്സിൽ ശബ്ദവും വൈബ്രേറ്റും ഒരുമിച്ച് ഓണോ ഓഫോ ആക്കുന്ന ഒരു ടിക്കുണ്ട്. അതിനു താഴെ മൂന്ന് തിരഞ്ഞെടുപ്പുകളുണ്ട്: ശരിയായ ഉത്തരത്തിന്റെ ശബ്ദം, തെറ്റായ ഉത്തരത്തിന്റെ ശബ്ദം, ടൈമർ ശബ്ദം. കേൾക്കാൻ ഒരു തിരഞ്ഞെടുപ്പിൽ ടാപ്പ് ചെയ്യുക. ടാപ്പ് ചെയ്ത ഉടനെ അത് സേവ് ആകും, ബാക്ക് ബട്ടണും അത് നിലനിർത്തും.\n\nആക്സസിബിലിറ്റി അക്ഷരവലിപ്പം സാധാരണ, വലുത്, വളരെ വലുത് എന്നിവയിൽ ഒന്നാക്കി ക്രമീകരിക്കും.\n\nഎങ്ങനെ ഉപയോഗിക്കാം എന്നത് മൂന്ന് ഭാഗങ്ങളുള്ള ഈ ഗൈഡാണ്.\n\nആപ്പിനെക്കുറിച്ച് എന്നത് ആപ്പ് എന്താണെന്നും ചോദ്യങ്ങൾ എവിടെനിന്ന് വരുന്നുവെന്നും പറയുന്നു.\n\nഫീഡ്ബാക്ക് ആപ്പ് ഉണ്ടാക്കിയ ആളുമായി ഒരു ഇമെയിലോ WhatsApp ചാറ്റോ തുറക്കും.</string>
+    <string name="howto_new_title">പതിപ്പ് 1.7 ലെ പുതിയത്</string>
+    <string name="howto_new_body">പുതിയ പ്രതിഫല ശബ്ദങ്ങൾ: പഴയ ബീപ്പിനു പകരം മണിയൊച്ച, കൈയടി, തിളക്കം, മണി, ഫാൻഫെയർ എന്നിവ, അതിനൊപ്പം തെറ്റായ ഉത്തരത്തിനുള്ള ശബ്ദവും, അവ തിരഞ്ഞെടുക്കാൻ ഒരു ശബ്ദ സെറ്റിംഗ്സ് സ്ക്രീനും. ഇപ്പോൾ ഒരു ടിക്ക് ശബ്ദവും വൈബ്രേറ്റും ഒരുമിച്ച് ഓണോ ഓഫോ ആക്കും. പ്രാക്ടീസിലും ടെസ്റ്റിലും ചോദ്യങ്ങളുടെ ക്രമം കലർത്താം, ഷഫിൾ ചെയ്യാം, എളുപ്പത്തിൽ നിന്ന് ബുദ്ധിമുട്ടിലേക്കോ ബുദ്ധിമുട്ടിൽ നിന്ന് എളുപ്പത്തിലേക്കോ ആക്കാം. ഹോം സ്ക്രീനിലെ റീസെറ്റ് ബട്ടൺ നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റ് മായ്ക്കും. ആപ്പ് ഇപ്പോൾ Android 10 ലും അതിനു മുകളിലും പ്രവർത്തിക്കുന്നു.</string>
+    <string name="reset">റീസെറ്റ്</string>
+    <string name="reset_title">നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റ് റീസെറ്റ് ചെയ്യുക</string>
+    <string name="reset_msg">ഇത് നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റും സേവ് ചെയ്ത ഉത്തരങ്ങളും മായ്ക്കും, അതിനാൽ അടുത്ത ടെസ്റ്റ് ആദ്യ ചോദ്യത്തിൽ നിന്ന് വീണ്ടും തുടങ്ങും. നിങ്ങളുടെ സെറ്റിംഗ്സും ലെവലും നിലനിൽക്കും.</string>
+    <string name="reset_confirm">റീസെറ്റ്</string>
+    <string name="reset_done">നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റ് മായ്ച്ചു.</string>
+    <string name="reset_nothing">നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റ് ഒന്നുമില്ല.</string>
+    <string name="about_source_body">ഈ ആപ്പിൽ 1500 സംഖ്യാ ശ്രേണി ചോദ്യങ്ങളുണ്ട്.\n\nഅതിൽ 1005 എണ്ണം കഴിഞ്ഞ വർഷങ്ങളിലെ ചോദ്യപേപ്പറുകളിൽ നിന്നുള്ള യഥാർത്ഥ ചോദ്യങ്ങളാണ്: SSC CGL, SSC CHSL, SSC MTS, SSC CPO, SSC Stenographer, SSC GD Constable, SSC Selection Post, RRB NTPC, RRB Group D, RRB ALP, IBPS PO, IBPS Clerk, SBI PO, SBI Clerk, LIC Assistant, UPSC Civil Services Prelims CSAT. ചോദ്യപേപ്പറുകൾ 2015 മുതൽ 2026 വരെയുള്ളതാണ്.\n\nബാക്കിയുള്ള 495 ചോദ്യങ്ങൾ ഇതേ പ്രയാസത്തിൽ ഞങ്ങൾ തന്നെ എഴുതിയതാണ്, കാരണം ഈ രീതിയിലുള്ള സംഖ്യാ ശ്രേണി ചോദ്യങ്ങൾ 1500 എത്താൻ ഈ പരീക്ഷകളിൽ മതിയാകുന്നില്ല. ഇവ ഏതെങ്കിലും ചോദ്യപേപ്പറിൽ നിന്ന് എടുത്തതല്ല.\n\nഓരോ ഉത്തരവും ക്രമം പരിഹരിച്ചാണ് കണ്ടെത്തിയത്. ഒരു ചോദ്യപേപ്പറിലെ അച്ചടിച്ച ഉത്തരസൂചിക ക്രമവുമായി യോജിക്കാത്തിടത്ത്, ചോദ്യം തിരുത്തുന്നതിനു പകരം അത് ഒഴിവാക്കി.\n\nപ്രയാസം: 128 എളുപ്പം, 791 ഇടത്തരം, 581 ബുദ്ധിമുട്ട്.</string>
+    <string name="loading_questions">ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു</string>
+    <string name="load_failed">ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ആപ്പ് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
+    <string name="test_state_stale">സേവ് ചെയ്ത ടെസ്റ്റ് ഇപ്പോൾ ലഭ്യമല്ല. പുതിയ ടെസ്റ്റ് തുടങ്ങുക.</string>
+    <string name="about_version">പതിപ്പ് %1$s, ബിൽഡ് %2$d</string>
+    <string name="about_source_title">ചോദ്യങ്ങൾ എവിടെനിന്ന് വരുന്നു</string>
+    <string name="about_app_body">സംഖ്യാ ശ്രേണി - അഫ്സൽ, SSC, RRB, IBPS, SBI, LIC, UPSC പരീക്ഷകളിലെ സംഖ്യാ ശ്രേണി ചോദ്യങ്ങൾക്കുള്ള പ്രാക്ടീസാണ്.\n\nഇതിൽ %5$d ചോദ്യങ്ങളുണ്ട്, ഓരോന്നിനും നാല് ഓപ്ഷനുകളും ഒരു ശരിയായ ഉത്തരവും ക്രമം കാണിക്കുന്ന ഒരു ചെറിയ വിശദീകരണവുമുണ്ട്.\n\nചോദ്യങ്ങൾ ആ പരീക്ഷകളുടെ കഴിഞ്ഞ വർഷങ്ങളിലെ ചോദ്യപേപ്പറുകളിൽ നിന്നാണ്, %1$d മുതൽ %2$d വരെ: അവയിൽ %3$d എണ്ണം ആ ചോദ്യപേപ്പറുകളിലെ യഥാർത്ഥ ചോദ്യങ്ങളാണ്, %4$d എണ്ണം ഇതേ നിലവാരത്തിൽ ഈ ആപ്പിനുവേണ്ടി എഴുതിയതാണ്.\n\nആപ്പ് ഇംഗ്ലീഷ്, മലയാളം, ഹിന്ദി, തമിഴ് എന്നിവയിൽ പ്രവർത്തിക്കും. സെറ്റിംഗ്സിൽ ഭാഷ മാറ്റാം.\n\nഎല്ലാം TalkBack ഉപയോഗിച്ച് പ്രവർത്തിക്കും. ആദ്യം ചോദ്യം വായിക്കും, പിന്നെ നാല് ഓപ്ഷനുകൾ, പിന്നെ ബട്ടണുകൾ. അക്ഷരങ്ങൾ വലുതാണ്, ബട്ടണുകൾ വലുതാണ്, കോൺട്രാസ്റ്റ് കൂടുതലാണ്. സെറ്റിംഗ്സിൽ അക്ഷരവലിപ്പം കൂട്ടാം.\n\nഇന്റർനെറ്റ് ഇല്ലാതെയും ആപ്പ് പ്രവർത്തിക്കും. നിങ്ങളുടെ സെറ്റിംഗ്സും, പ്രാക്ടീസിലെ സ്ഥാനവും, നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റും ഈ ഫോണിൽ തന്നെ സൂക്ഷിക്കുന്നു, ഒന്നും എവിടേക്കും അയയ്ക്കുന്നില്ല.</string>
+    <string name="menu_test_series">ടെസ്റ്റ് സീരീസ്</string>
+    <string name="menu_practice_mode">പ്രാക്ടീസ് മോഡ്</string>
+    <string name="start_questions">ഈ ടെസ്റ്റിലെ ചോദ്യങ്ങൾ</string>
+    <string name="start_total_time">ആകെ സമയം</string>
+    <string name="start_change_in_settings">രണ്ടും സെറ്റിംഗ്സിൽ മാറ്റാം.</string>
+    <string name="start_practice_questions">ഈ സെറ്റിലെ ചോദ്യങ്ങൾ</string>
+    <string name="start_order">ക്രമം</string>
+    <string name="start_practice">പ്രാക്ടീസ് തുടങ്ങുക</string>
+    <string name="report_title">ഈ ടെസ്റ്റ് എന്ത് കാണിക്കുന്നു.</string>
+    <string name="rep_fastest">നിങ്ങൾ ഏറ്റവും വേഗത്തിൽ ചെയ്തത് %1$s ആണ്, ഓരോന്നിനും ഏകദേശം %2$d സെക്കൻഡ്.</string>
+    <string name="rep_slowest">ഏറ്റവും സമയമെടുത്തത് %1$s ആണ്, ഓരോന്നിനും ഏകദേശം %2$d സെക്കൻഡ്.</string>
+    <string name="rep_wrong_type">നിങ്ങൾ കൂടുതൽ തെറ്റിയത് %1$s എന്നതിലാണ്.</string>
+    <string name="rep_steady">%1$s എന്നതിൽ നിങ്ങൾ സ്ഥിരമാണ്.</string>
+    <string name="rep_rushing">തെറ്റായവ ശരിയായവയെക്കാൾ വേഗത്തിൽ ഉത്തരം നൽകി, ഏകദേശം %1$d സെക്കൻഡ് എതിരെ %2$d. അറിയാത്തതല്ല, ധൃതിയാണെന്ന് തോന്നുന്നു.</string>
+    <string name="rep_hard">%2$d ബുദ്ധിമുട്ടുള്ള ചോദ്യങ്ങളിൽ %1$d എണ്ണം തെറ്റിയിട്ടുണ്ട്.</string>
+    <string name="rep_none">ഒരു ക്രമം കാണിക്കാൻ ഈ ടെസ്റ്റിൽ മതിയായതില്ല.</string>
+    <string name="pt_increasing_difference">കൂടിവരുന്ന വ്യത്യാസം</string>
+    <string name="pt_constant_difference">സ്ഥിരമായ വ്യത്യാസം</string>
+    <string name="pt_multiplication">ഗുണനം</string>
+    <string name="pt_square_cube">വർഗമോ ക്യൂബോ ആധാരമായത്</string>
+    <string name="pt_alternating">മാറി മാറി വരുന്നത്</string>
+    <string name="pt_mixed">കലർന്നത്</string>
+    <string name="settings_intro">ആപ്പിലെ എല്ലാ തിരഞ്ഞെടുപ്പുകളും സെറ്റിംഗ്സിലുണ്ട്. ഓരോ ഇനവും അതിന്റേതായ സ്ക്രീനിൽ തുറക്കും, ബാക്ക് ബട്ടൺ ലിസ്റ്റിലേക്ക് തിരികെ കൊണ്ടുവരും.</string>
+    <string name="sec_about_app">ആപ്പിനെക്കുറിച്ച്</string>
+    <string name="reset_practice_title">പ്രാക്ടീസ് റീസെറ്റ് ചെയ്യുക</string>
+    <string name="reset_practice_msg">ഇത് പ്രാക്ടീസിലെ നിങ്ങളുടെ സ്ഥാനം മായ്ച്ച് ആദ്യ ചോദ്യത്തിൽ നിന്ന് വീണ്ടും തുടങ്ങും.</string>
+    <string name="reset_test_title">ടെസ്റ്റ് റീസെറ്റ് ചെയ്യുക</string>
+    <string name="reset_test_msg">ഇത് നടന്നുകൊണ്ടിരിക്കുന്ന ടെസ്റ്റും സേവ് ചെയ്ത ഉത്തരങ്ങളും മായ്ക്കും, അതുകൊണ്ട് അടുത്ത ടെസ്റ്റ് ആദ്യ ചോദ്യത്തിൽ നിന്ന് വീണ്ടും തുടങ്ങും.</string>
+    <string name="palette_current">നിലവിലെ ചോദ്യം</string>
+</resources>

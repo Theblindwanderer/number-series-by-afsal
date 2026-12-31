@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FFFFFF</color>
+    <color name="text">#111111</color>
+    <color name="text_soft">#333333</color>
+    <color name="brand">#14395C</color>
+    <color name="brand_dark">#0B2338</color>
+    <color name="btn">#14395C</color>
+    <color name="btn_pressed">#0A2A45</color>
+    <color name="btn_focus">#1D4E7A</color>
+    <color name="btn_disabled">#D5DAE0</color>
+    <color name="btn_border">#0B1F33</color>
+    <color name="accent">#FFB300</color>
+    <color name="correct">#0B5D1E</color>
+    <color name="wrong">#8E1B1B</color>
+    <color name="pending">#6B3E00</color>
+    <color name="secondary_bg">#E8EDF3</color>
+    <color name="secondary_text">#0B2338</color>
+    <color name="divider">#B9C2CC</color>
+    <color name="saved">#2E4053</color>
+</resources>
