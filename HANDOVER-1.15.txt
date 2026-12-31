@@ -1,0 +1,179 @@
+NUMBER SERIES BY AFSAL - HANDOVER NOTE
+======================================
+Release:     1.15
+VersionCode: 17
+Package:     com.afsal.numberseries
+Built:       2026-12-31
+Signed with: keystore.jks, alias numberseries
+APK:         NumberSeries-by-Afsal-1.15.apk (1018846 bytes)
+Runs on:     Android 10 (API 29) and up, targets Android 14 (API 34)
+Languages:   English, Malayalam, Hindi, Tamil, Kannada, complete for the interface and
+             the questions, except one new button label, change_time, still in English
+Questions:   2000 per language, five banks inside the APK
+
+WHAT IS IN THIS PACK
+  NumberSeries-by-Afsal-1.15.apk          the signed app, ready to install
+  numberseries-1.15-source.zip            the full source tree, buildable
+  numberseries-1.15-signing.zip           the keystore and its password (PRIVATE)
+  questions_en/ml/hi/ta/kn.json           the five banks exactly as shipped
+  NumberSeries-handover-1.15.txt          this note
+  NumberSeries-blueprint-1.15.txt         the reusable specification, for building a
+                                          sibling app on another reasoning topic
+
+WHAT CHANGED IN 1.15
+  Home
+  - The tagline under the app name is gone. The home screen is the Settings button, the
+    app name, and the two big buttons, nothing else.
+  - A Resume row appears under them, only when a session was left unfinished, and it names
+    the mode: "Resume test, question 7 of 20" or "Resume practice, question 4 of 20". With
+    nothing in progress the row does not exist at all, and on a fresh install nothing about
+    resuming appears anywhere.
+  Unfinished sessions
+  - A test has always been saved after every answer. Practice now is too: the questions,
+    the place, the answers, the marks and the elapsed seconds, written after every answer,
+    every move and when the screen is left. Both survive the app closing, a call arriving,
+    or Android killing the app.
+  - Opening Test series or Practice mode with an unfinished session asks one question
+    first: "Continue from where you stopped" or "Start fresh", with Continue on the focused
+    button. It is a dialog on the start screen, not a screen of its own.
+  - Both start screens carry a Reset saved session button, with a confirmation that says
+    what is lost. On the test screen and the practice screen the existing Reset stays where
+    it was.
+  - Time still counts only while the screen is in front, so time with the app closed never
+    eats into a test or a practice clock.
+  Daily test reminder
+  - New Settings screen, Daily test reminder: a switch, the time (default 20:30), a Change
+    time button, and a sentence saying when it comes. The sentence names the part of the
+    day: "between 8:30 and 8:45 in the evening" at 20:30, "... in the morning" at 08:30,
+    "... in the afternoon" at 12:30, "... at night" at 00:30. Every half hour of the day
+    was checked against those four parts.
+  - The alarm is inexact, by his choice: setAndAllowWhileIdle, no exact alarm permission,
+    so it can arrive up to fifteen minutes after the set time. That window is what the
+    sentence describes.
+  - The notification opens a ten question test: five questions drawn from the pattern types
+    he gets wrong most often in his stored history, five spread across all types. With less
+    than twenty answered questions behind it, all ten are mixed. It runs like any test, ten
+    questions in ten minutes, with the palette, the report and the wrong question practice
+    at the bottom, and it counts in the normal test history.
+  - Test series shows a "Today's 10-question test" button until the daily test is finished
+    that day, then says it is done and the next one comes tomorrow. The notification still
+    arrives every day either way, as he asked.
+  First open setup
+  - After the questions load on first launch, a setup screen opens once. It says what the
+    reminder is for, why the phone needs two things, and gives instructions for this phone:
+    Xiaomi and Redmi, Realme, Oppo, Vivo, Samsung, OnePlus, or stock Android, chosen from
+    the phone's manufacturer. Both the notification permission and the battery optimisation
+    are covered, with a general rule underneath.
+  - Buttons: Allow notifications, which raises the system dialog, and Continue without
+    reminders. Granting it switches the daily reminder on; declining leaves it off and
+    nothing asks again until he turns it on in Settings, which asks for the permission
+    then. The screen can also be left with the back key, which is the same as declining.
+  - New Settings row, "If the reminder does not come, tap here", opens the phone's battery
+    optimisation list.
+  Permissions
+  - The app now declares POST_NOTIFICATIONS alongside VIBRATE, and asks for it only when he
+    chooses to allow notifications. Nothing else was added.
+
+WHAT WAS REPLACED OR TAKEN OUT
+  - The home tagline (app_subtitle) is no longer shown. The string is still in the files,
+    unused.
+  - Practice used to start the moment Start practice was pressed, with no question asked
+    about an earlier set. It now asks when a set is unfinished.
+  - Nothing else was removed.
+
+WHAT IS STILL OPEN
+  - One string is still English: change_time, the label of the Change time button on the
+    daily reminder screen. It was written after the list went to the translator and has not
+    come back yet. Every other new string is in all five languages.
+  - The alarm does not survive a reboot on its own: there is no boot receiver, because that
+    would add a permission he did not ask for. Instead the app re-arms the alarm every time
+    it is opened, so after a reboot the next reminder arrives once the app has been opened
+    at least once. If that is not good enough, the fix is a BOOT_COMPLETED receiver and one
+    more permission, which is his call.
+  - No Android device or emulator is available in the build workspace, so the APK was not
+    installed or opened. The alarm, the notification, the permission dialog and the setup
+    screen have never been seen running.
+  - The battery row opens the phone's battery optimisation list, not a page for this app:
+    the per-app page needs a further permission (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) which
+    he did not ask for. From the list he can find the app and set it to unrestricted.
+  - Three translated labels were composed by me in 1.10 and have never been confirmed by
+    the translator: Language settings, Accessibility settings, and Current question.
+  - The Kannada name of the language in the Malayalam, Hindi and Tamil pickers, and the
+    Kannada addition to the About language list in those three, were composed by me.
+  - The history file has no migration path yet: a future version that changes the fields
+    must keep reading the old file. Fields are read with defaults, so an older file loads.
+  - Still in the files but not shown anywhere: app_subtitle, sec_permissions and the perm_*
+    strings, level_bank_info, questions_in_level, howto_new_title and howto_new_body,
+    vibration, and the old practice place keys.
+
+WHERE EACH FILE LIVES
+  Source (public):      numberseries-1.15-source.zip
+      AndroidManifest.xml                 package, versionCode 17, versionName 1.15,
+                                          POST_NOTIFICATIONS, the alarm receiver
+      build.sh                            the whole build, six steps
+      check-bank.py                       structural check for a bank
+      README.txt                          what the tree is
+      res/values/strings.xml              English interface, 303 strings
+      res/values-ml|hi|ta|kn/strings.xml  the four translations
+      res/layout/, res/drawable/, res/raw/ screens, shapes, the thirteen sounds
+      assets/questions_*.json             the five banks, 2000 each
+      java/com/afsal/numberseries/        the app code, 37 files
+  Signing (PRIVATE):    numberseries-1.15-signing.zip
+      keystore.jks, ks.pass, README.txt
+
+HOW TO BUILD
+  Needs a JDK 17 and the Android SDK with platform android-34 and build-tools 34.0.0.
+      unzip numberseries-1.15-source.zip
+      cp keystore.jks ks.pass numberseries-1.15/       (only for a signed build)
+      cd numberseries-1.15
+      SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
+  build.sh runs aapt2 compile, aapt2 link (--min-sdk-version 29 --target-sdk-version 34
+  --version-code 17 --version-name 1.15 -A assets), javac, d8, zip the dex, zipalign,
+  apksigner sign. It stops if javac reports an error and stops if the dex comes out without
+  MainActivity, so a half-built APK cannot be signed by accident.
+
+HOW TO SIGN
+  Keystore:   keystore.jks (JKS, RSA 2048, validity 10950 days)
+  Alias:      numberseries
+  Password:   the first line of ks.pass
+  Certificate: CN=Number Series by Afsal, O=Afsal, L=Kerala, C=IN
+  SHA-256: bde35bfccb30302764f3bac2337437238ed479c8597a44536d56d2634848114e
+  SHA-1:   152f70a4e4fe933ddb92136852158bd4fb1d8a01
+  apksigner signs v1, v2 and v3. If the keystore or the password is lost, no further
+  version can be installed over an installed one. Keep a copy that is not the public
+  repository and not only one laptop.
+
+WHAT A FUTURE BUILD MUST NOT FORGET
+  - Bump versionCode and versionName in AndroidManifest.xml AND in build.sh.
+  - Keep the five string files in step: same names, same placeholders. app_label is the one
+    string with no translations, on purpose.
+  - The launcher label is app_label, English only. Do not point the manifest back at
+    app_name.
+  - Sessions: a test is saved in TestState, a practice set in PracticeState, both after
+    every answer. Anything new that can be interrupted has to be saved the same way, and
+    the home Resume row and the start screen question both read from those two.
+  - A test must never reveal whether an answer was right before the test ends, and must
+    never offer a hint.
+  - The practice clock and the test clock count only time on screen.
+  - The daily reminder is an inexact alarm, re-armed on every app open. If a boot receiver
+    is ever added, it must reschedule the same way.
+  - The reminder sentence must keep naming the right part of the day for the chosen time;
+    the four parts are 05:00 to 11:59 morning, 12:00 to 16:59 afternoon, 17:00 to 23:59
+    evening, 00:00 to 04:59 night.
+  - The daily test draws five from his weakest types and five spread across types, and
+    needs twenty answered questions before it calls anything weak.
+  - The history keeps 50 records, newest first, and stores no question text.
+  - About the app builds its numbers from the loaded bank (2000 questions, 1096 from
+    papers, 904 written for the app, papers from 2015 to 2026).
+  - Default sounds: Chime correct, Buzz wrong, Beep timer. Vibration on with them.
+  - Accessibility: buttons at least 56 dp, no truncated text, focus moves to what was just
+    revealed, the setup screen must be skippable, and the test screen's top bar is last in
+    the reading order.
+  - The sounds are generated files in res/raw, so no licensing attaches to them.
+
+WHAT MUST NEVER GO INTO A PUBLIC REPOSITORY
+  keystore.jks and ks.pass. Together they let anyone sign a fake update that Android will
+  accept over the real app. They belong in the signing zip only, never in the source zip,
+  never in a git repository that is public or shared.
+  Nothing else in this pack is secret. The question banks are the app's own content;
+  whether they are published is a choice about the content, not about security.

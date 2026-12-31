@@ -23,6 +23,9 @@ public class Prefs {
     public static final String K_PRACTICE_SEED = "practice_seed";
     public static final String K_PRACTICE_INDEX = "practice_index";
     public static final String K_PRACTICE_COUNT = "practice_count";
+    public static final String K_PRACTICE_STATE = "practice_state";
+    public static final String K_SETUP_DONE = "setup_done";
+    public static final String K_DAILY_DONE = "daily_done";
     public static final String K_PRACTICE_ORDER = "practice_order";
     public static final String K_TEST_ORDER = "test_order";
 
@@ -101,6 +104,19 @@ public class Prefs {
 
     public int practiceIndex() { return sp.getInt(K_PRACTICE_INDEX, 0); }
     public void setPracticeIndex(int v) { sp.edit().putInt(K_PRACTICE_INDEX, v).apply(); }
+
+    public String practiceStateRaw() { return sp.getString(K_PRACTICE_STATE, null); }
+    public void savePracticeState(PracticeState st) {
+        if (st == null) return;
+        sp.edit().putString(K_PRACTICE_STATE, st.toJson()).commit();
+    }
+    public void clearPracticeState() { sp.edit().remove(K_PRACTICE_STATE).commit(); }
+
+    public boolean setupDone() { return sp.getBoolean(K_SETUP_DONE, false); }
+    public void setSetupDone(boolean v) { sp.edit().putBoolean(K_SETUP_DONE, v).commit(); }
+
+    public String dailyDone() { return sp.getString(K_DAILY_DONE, ""); }
+    public void setDailyDone(String day) { sp.edit().putString(K_DAILY_DONE, day).commit(); }
 
     public String testStateRaw() { return sp.getString(K_STATE, null); }
     public void saveTestState(TestState st) {

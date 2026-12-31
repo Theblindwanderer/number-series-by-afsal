@@ -43,6 +43,16 @@ public class SettingsActivity extends BaseActivity {
                 startActivity(new Intent(SettingsActivity.this, HistoryActivity.class));
             }
         });
+        Panel.button(this, container, getString(R.string.sec_daily), true, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent it = new Intent(SettingsActivity.this, SettingsSectionActivity.class);
+                it.putExtra(SettingsSectionActivity.EXTRA_SECTION, SettingsSectionActivity.DAILY);
+                startActivity(it);
+            }
+        });
+        Panel.button(this, container, getString(R.string.sec_battery), true, new View.OnClickListener() {
+            @Override public void onClick(View v) { openBattery(); }
+        });
         Panel.button(this, container, getString(R.string.sec_how_to_use), true, new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(SettingsActivity.this, HowToActivity.class));
@@ -63,6 +73,21 @@ public class SettingsActivity extends BaseActivity {
             @Override public void onClick(View v) { finish(); }
         });
         applyScale();
+    }
+
+    private void openBattery() {
+        try {
+            startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+        } catch (Exception e) {
+            try {
+                Intent i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                i.setData(android.net.Uri.parse("package:" + getPackageName()));
+                startActivity(i);
+            } catch (Exception ignored) {
+                android.widget.Toast.makeText(this, R.string.battery_no_settings,
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     @Override

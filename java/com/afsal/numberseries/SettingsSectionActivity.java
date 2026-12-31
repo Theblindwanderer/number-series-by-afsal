@@ -17,6 +17,7 @@ public class SettingsSectionActivity extends BaseActivity {
     public static final int SOUND = 3;
     public static final int ACCESS = 4;
     public static final int FEEDBACK = 5;
+    public static final int DAILY = 6;
 
     private static final String[] LANG_CODES = {"en", "ml", "hi", "ta", "kn"};
     private static final int[] COUNTS = {10, 20, 25, 30, 35, 40};
@@ -47,6 +48,7 @@ public class SettingsSectionActivity extends BaseActivity {
             case SOUND: buildSound(); break;
             case ACCESS: buildAccess(); break;
             case FEEDBACK: buildFeedback(); break;
+            case DAILY: buildDaily(); break;
             default: buildFeedback(); break;
         }
 
@@ -62,6 +64,7 @@ public class SettingsSectionActivity extends BaseActivity {
             case PRACTICE: return R.string.sec_practice;
             case SOUND: return R.string.sec_sound;
             case ACCESS: return R.string.sec_accessibility;
+            case DAILY: return R.string.daily_title;
             default: return R.string.sec_feedback;
         }
     }
@@ -171,6 +174,79 @@ public class SettingsSectionActivity extends BaseActivity {
                 recreate();
             }
         });
+    }
+
+    private void buildDaily() {
+        Panel.body(this, container, getString(R.string.daily_switch_hint));
+
+        Panel.check(this, container, getString(R.string.daily_switch), Reminder.on(this), new Panel.OnInt() {
+            @Override public void on(int value) {
+                boolean want = value == 1;
+                if (want && !notificationsAllowed()) {
+                    askForNotifications();
+                    return;
+                }
+                Reminder.setOn(SettingsSectionActivity.this, want);
+                build();
+            }
+        });
+
+        Panel.label(this, container, getString(R.string.daily_time_label));
+        Panel.body(this, container, Reminder.hhmm(Reminder.minutes(this)));
+        Panel.body(this, container, getString(R.string.daily_window_line,
+                Reminder.window(this, Reminder.minutes(this))));
+        Panel.button(this, container, getString(R.string.change_time), false, new View.OnClickListener() {
+            @Override public void onClick(View v) { pickTime(); }
+        });
+
+        if (Reminder.on(this)) {
+            Panel.body(this, container, getString(R.string.daily_weak_note));
+        }
+        if (!notificationsAllowed()) {
+            Panel.body(this, container, getString(R.string.daily_permission_needed));
+        }
+    }
+
+    private void pickTime() {
+        int minutes = Reminder.minutes(this);
+        android.app.TimePickerDialog d = new android.app.TimePickerDialog(this,
+                new android.app.TimePickerDialog.OnTimeSetListener() {
+                    @Override public void onTimeSet(android.widget.TimePicker view, int hour, int minute) {
+                        Reminder.setMinutes(SettingsSectionActivity.this, hour * 60 + minute);
+                        build();
+                    }
+                }, (minutes / 60) % 24, minutes % 60, true);
+        d.show();
+    }
+
+    private boolean notificationsAllowed() {
+        try {
+            android.app.NotificationManager nm =
+                    (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            return nm != null && nm.areNotificationsEnabled();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private void askForNotifications() {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
+        } else {
+            // nothing to ask here: the system settings hold the switch
+            Reminder.setOn(this, false);
+            build();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(code, perms, results);
+        if (code != 77) return;
+        boolean granted = results != null && results.length > 0
+                && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        Reminder.setOn(this, granted);
+        build();
     }
 
     private void buildFeedback() {

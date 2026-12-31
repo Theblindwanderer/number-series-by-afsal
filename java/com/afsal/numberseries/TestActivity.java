@@ -526,6 +526,7 @@ public class TestActivity extends BaseActivity {
         int usedSeconds = st.timerOn ? (st.totalSeconds - remainingFromClock()) : elapsedFromClock();
         if (usedSeconds < 0) usedSeconds = 0;
         History.add(this, record(wrong, unanswered, usedSeconds));
+        if (st.daily) prefs.setDailyDone(TestStartActivity.today());
 
         prefs.clearTestState();
 

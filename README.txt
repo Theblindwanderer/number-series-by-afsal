@@ -13,15 +13,14 @@ Build:
     SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
 
 Languages: English, Malayalam, Hindi, Tamil and Kannada, complete for the interface
-(res/values*) and the questions (assets/questions_*.json), 2000 questions each.
-The launcher label is app_label, English only and never translated, so the app keeps
-its place in the app drawer. app_name is the translated name used on the screens.
+and the questions, 2000 questions each. The launcher label is app_label, English only.
+The app declares VIBRATE and POST_NOTIFICATIONS; the notification permission is asked
+for only when the user chooses to allow the daily reminder.
 
-See the handover note and the blueprint that came with this release for versions,
-changes, the full build and signing steps, and the design rules.
+See the handover note and the blueprint that came with this release.
 
 Layout:
-    AndroidManifest.xml        package, version code and name, screens
+    AndroidManifest.xml        package, version code and name, screens, alarm receiver
     build.sh                   aapt2 -> javac -> d8 -> zipalign -> apksigner
     check-bank.py              structural check for a question bank
     res/values/strings.xml     English interface

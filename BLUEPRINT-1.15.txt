@@ -1,6 +1,6 @@
 NUMBER SERIES BY AFSAL - BLUEPRINT
 ==================================
-A reusable specification of the app as built in version 1.14 (versionCode 16), written
+A reusable specification of the app as built in version 1.15 (versionCode 17), written
 for whoever builds the next app on the same pattern. It describes the design, not the
 history: read it as the rules a sibling app should follow, with a section at the end
 saying what carries over unchanged and what is specific to number series.
@@ -11,7 +11,7 @@ CHANGE RECORD
   1.10  First edition, written from the app as built in 1.10 (versionCode 12).
   1.11  The word level is gone from everything the user sees: Series 1, Next series. A
         hint button in practice, one hint per pattern type. Test history and a progress
-        screen (new sections 2.18 and 2.19, new rules in 4.10), the result screen's wrong
+        screen (new sections 2.18 and 2.19, new rules in 4.13), the result screen's wrong
         question practice made to stand out, and the test history record's shape. Nothing
         was removed from the design in this version.
   1.12  Practice rebuilt: it is a set built on a start screen from a count and one of six
@@ -26,6 +26,11 @@ CHANGE RECORD
   1.14  The launcher label split out of app_name into app_label, English only and never
         translated, so the name under the icon does not move with the phone's language.
         app_name stays translated for the screens.
+  1.15  The home tagline removed. Sessions saved and offered back: the home Resume row and
+        the Continue / Start fresh question on both start screens, with a Reset saved
+        session control. A daily ten question test with an inexact reminder at a chosen
+        time, and a one time setup screen that explains the notification permission and the
+        battery exemption for this phone's maker.
 
 
 1. WHAT THE APP IS
@@ -56,10 +61,12 @@ setting scales everything on every screen.
 
 2.1 Home
   What is on it, top to bottom: a small Settings button at the top left; the app name as
-  a heading; the one-line promise as a subtitle; a "Loading questions" line that
-  disappears once the bank is ready; then two large buttons, Test series and Practice
-  mode. Nothing else. There is deliberately no count of questions, no level line and no
-  reset on this screen.
+  a heading; a Resume row when a session was left unfinished; a "Loading questions" line
+  that disappears once the bank is ready; then two large buttons, Test series and Practice
+  mode. Nothing else: no tagline, no count of questions, no reset.
+  The Resume row names its mode, "Resume test, question 7 of 20" or "Resume practice,
+  question 4 of 20", and opens that session. With nothing unfinished the row is not there
+  at all, not greyed out, and on a fresh install nothing about resuming appears.
   What each control does: Settings opens the settings list. Test series opens the test
   start screen. Practice mode opens the practice start screen.
   What the screen reader says: the buttons read as their names. While the bank loads both
@@ -130,7 +137,7 @@ setting scales everything on every screen.
   then three labelled groups:
     Correct answer sound: Off, Chime, Applause, Sparkle, Bell, Fanfare. Default Chime.
     Wrong answer sound: Off, Buzz, Thud, Descend, Click, Womp. Default Buzz.
-    Timer sound: Off, Beep, Tick, Chime. Default Chime.
+    Timer sound: Off, Beep, Tick, Chime. Default Beep.
   What it does: tapping a choice plays that sound straight away and saves it at once, so
   the user hears what he is choosing. The check box turns the sounds and the vibration on
   or off together, because they are one idea for this user: a sign that an answer landed.
@@ -176,13 +183,22 @@ setting scales everything on every screen.
   Why: two routes, because a blind user may have one and not the other.
 
 2.11 Test start screen
+  When a test is unfinished this screen asks one question first, in a dialog: "A test is
+  unfinished, at question 7 of 20. Continue from where you stopped, or start fresh?" with
+  Continue on the focused button. It is asked once per visit, and it is a dialog on this
+  screen rather than a screen of its own.
   What is on it, in order: heading Test series; a line "Series N"; if a test is in progress,
   a Resume test button reading "Resume test, question 7 of 20"; the label "Questions in
   this test" with the number underneath; the label "Total time" with the total spoken as
   words ("12 minutes") underneath, or "No time limit for this test"; the line "Both can be
   changed in Settings."; then Start test; then Back to menu.
+  It also carries, when a test is unfinished, a Resume test button and a Reset saved
+  session button, and always a "Today's 10-question test" button until the daily test has
+  been finished that day, after which a line says it is done and the next comes tomorrow.
   What each control does: Resume test reopens the saved test exactly where it was. Start
-  test builds a new test from the current settings and opens it. Back to menu returns.
+  test builds a new test from the current settings and opens it. Reset saved session clears
+  the unfinished test after a confirmation. Today's 10-question test builds the daily test
+  described in 4.12. Back to menu returns.
   What the screen reader says: labels and values as separate items, so it hears
   "Questions in this test", "20", "Total time", "20 minutes", not a run-on sentence.
   Why: the values are labels with the number underneath rather than pickers. A picker on
@@ -249,9 +265,12 @@ setting scales everything on every screen.
   series with a different question set.
 
 2.15 Practice start screen
-  What is on it: heading Practice mode; the label Order with the six practice orders; the
-  label "Questions in this set" with the six counts; Start practice; Back to menu. Both
-  choices are made here and saved as they are tapped.
+  When a practice set is unfinished this screen asks the same one question first, in a
+  dialog, with the same two buttons.
+  What is on it: heading Practice mode; a Resume practice and a Reset saved session button
+  when a set is unfinished; the label Order with the six practice orders; the label
+  "Questions in this set" with the six counts; Start practice; Back to menu. Both choices
+  are made here and saved as they are tapped.
   Start practice builds a new set from those two choices and opens question 1. Nothing is
   carried over from an earlier set.
 
@@ -328,11 +347,35 @@ setting scales everything on every screen.
   before he moves on, so those numbers would say nothing. A question counts as attempted
   when he picked an option on it.
 
+2.21 Daily test reminder screen
+  What is on it: heading Daily test reminder; a sentence saying a notification comes every
+  day at the time below with a ten question test; a check box, Daily test reminder, off by
+  default; the label Time with the time under it; the sentence that says when it comes, for
+  example "It comes between 8:30 and 8:45 in the evening."; a Change time button; when it
+  is on, a line explaining the composition; when notifications are not allowed, a line
+  saying so and why it matters.
+  Turning the check box on asks for the notification permission if it has not been granted,
+  and only switches the reminder on once it is. Changing the time opens a time picker and
+  reschedules at once.
+
+2.22 First open setup
+  Opens once, after the questions load on first launch. What is on it: heading Before you
+  start; what the reminder is for; why the phone needs two things, notifications and
+  freedom from battery saving; the label "How to grant them on this phone"; instructions
+  written for this phone's maker, one of Xiaomi and Redmi, Realme, Oppo, Vivo, Samsung,
+  OnePlus or stock Android; the general rule; then Allow notifications, Battery settings for
+  this app, and Continue without reminders.
+  Allow notifications raises the system permission dialog and, when it is granted, switches
+  the daily reminder on. Continue without reminders leaves it off and the screen does not
+  come back. The back key does the same. The screen is never a wall: everything about
+  reminders can be changed later in Settings, and turning the reminder on there asks for the
+  permission at that point.
+
 3. EVERY SETTING
 ----------------
 Name (as it appears) | Where | Options | Default | What it changes
-  Language settings | Settings | English, Malayalam, Hindi, Tamil | English | interface and
-    question language, applied at once
+  Language settings | Settings | English, Malayalam, Hindi, Tamil, Kannada | English |
+    interface and question language, applied at once
   Questions in this test | Test settings | 10, 20, 25, 30, 35, 40 | 20 | how many questions a
     new test has
   Time per question | Test settings | 1, 1:30, 2, 2:30, 3 minutes | 1 minute | total test
@@ -340,16 +383,23 @@ Name (as it appears) | Where | Options | Default | What it changes
   Timer | Test settings | On, Off | On | whether a new test is timed at all
   Question order (test) | Test settings | six orders | Mixed | order of questions in a new
     test
-  Question order (practice) | Practice settings | six orders | Mixed | order in practice
+  Question order (practice) | Practice settings | six practice orders | Easy to hard |
+    order in practice
+  Questions in this set | Practice settings | 10, 20, 25, 30, 35, 40 | 20 | how many
+    questions a practice set has
   Sound and vibration | Sound settings | on, off | on | both the sounds and the vibration
   Correct answer sound | Sound settings | Off, Chime, Applause, Sparkle, Bell, Fanfare |
     Chime | the sound for a right answer in practice
   Wrong answer sound | Sound settings | Off, Buzz, Thud, Descend, Click, Womp | Buzz | the
     sound for a wrong answer in practice
-  Timer sound | Sound settings | Off, Beep, Tick, Chime | Chime | the beep used for half
+  Timer sound | Sound settings | Off, Beep, Tick, Chime | Beep | the beep used for half
     time, ninety percent and time up
   Text size | Accessibility settings | Normal, Large, Extra large | Normal | every label on
     every screen
+  Daily test reminder | Daily test reminder | on, off | off | the daily notification and its
+    ten question test
+  Time | Daily test reminder | any time, default 20:30 | 20:30 | when the reminder comes, up
+    to fifteen minutes late
 Every setting is saved the moment it is chosen; there is no Save button anywhere.
 
 
@@ -444,7 +494,41 @@ Every setting is saved the moment it is chosen; there is no Save button anywhere
   the set in place and restarts the clock. Practice opened from a result screen is limited
   to the questions answered wrongly in that test and ends in the same summary.
 
-4.10 Test history and the progress statement
+4.10 Sessions, and how they are offered back
+  A test and a practice set are both saved after every answer: which questions, the place,
+  the answers, the marked for review flags, and for a test the time left. They survive the
+  app being closed, a call arriving, or Android killing it.
+  When a session exists, the home screen shows a Resume row naming its mode, and opening
+  that mode's start screen asks Continue from where you stopped or Start fresh, with
+  Continue focused. Both start screens also carry a Reset saved session button with a
+  confirmation.
+  A finished session is cleared: a test clears its state when the result is shown, a
+  practice set when its summary is shown. A fresh install has nothing to resume and says
+  nothing about it.
+  Time rules do not change: both clocks count only time on screen.
+
+4.11 The daily ten question test
+  Composition: five questions drawn from the pattern types he gets wrong most often across
+  his stored history, five spread across all types. A type is only called weak when there
+  are at least twenty answered questions behind the history; with less than that, all ten
+  are mixed. No question appears twice.
+  It runs as a normal test: ten questions, one minute each, countdown clock, mark for
+  review, palette, result, report and wrong question practice. It saves a normal history
+  record, and finishing it marks today's daily test as done.
+  Test series offers it as "Today's 10-question test" until it is done that day.
+
+4.12 The reminder, its timing and its wording
+  One inexact alarm a day at the chosen time, set with setAndAllowWhileIdle, so no exact
+  alarm permission is needed and it may arrive up to fifteen minutes late. That window is
+  stated in words on the settings screen: the time and the time fifteen minutes later, in
+  the part of the day the chosen time falls in.
+  The parts of the day are morning 05:00 to 11:59, afternoon 12:00 to 16:59, evening 17:00
+  to 23:59, night 00:00 to 04:59. Every half hour of the day was checked against them.
+  The alarm is re-armed whenever the app is opened, because a reboot clears it and the app
+  asks for no boot permission. The notification arrives every day whether or not a test was
+  taken that day.
+
+4.13 Test history and the progress statement
   Every finished test, whether submitted, timed out or closed, saves one compact record:
   the date and time, the number of questions, correct, wrong, unattempted, seconds taken,
   and for each pattern type that appeared: attempted, correct and seconds. Question text
@@ -477,6 +561,8 @@ These are rules for any sibling app, not preferences:
     answers, the place and any elapsed time. Save it in onSaveInstanceState and put it back
     on create.
   - A clock that measures his work counts only time on screen, never background time.
+  - A screen that asks for a phone permission must say what it is for, how to grant it on
+    this phone, and offer a way past it. Nothing that needs a permission may be a wall.
   - A test must never reveal correctness before it ends: no colour, no sound, no words.
     Not on an option, not in the feedback line, not in the palette. A test also never
     offers a hint: help belongs where the point is learning, not where the point is
@@ -564,8 +650,8 @@ These are rules for any sibling app, not preferences:
 7.2 Version numbers
   Package name: com.afsal.numberseries. Key alias: numberseries.
   versionCode increases by one on every release and is never reused: 1.8 was 10, 1.9 was
-  11, 1.10 was 12, 1.11 was 13, 1.12 was 14, 1.13 was 15, 1.14 is 16. versionName is the
-  number the user sees and follows major.minor.
+  11, 1.10 was 12, 1.11 was 13, 1.12 was 14, 1.13 was 15, 1.14 was 16, 1.15 is 17.
+  versionName is the number the user sees and follows major.minor.
   Both live in AndroidManifest.xml, and build.sh passes the same values to aapt2 link. The
   link flags do not override attributes already set in the manifest, so the two must be
   changed together, and the APK file name should carry the version name.
@@ -614,6 +700,11 @@ Copy as is, because none of it is about number series:
     type, in practice only.
   - The practice set builder: a count, an order, a seed, and a summary of attempted count
     and time instead of a score.
+  - Saved sessions offered back: the Resume row on the home screen and the Continue or
+    Start fresh question on the start screens, driven by the same two saved states.
+  - The daily reminder pattern: one inexact alarm, a window sentence in words rather than a
+    clock time alone, a first open screen that explains the permission and the battery
+    exemption for this phone's maker, and a way past it that never nags.
   - The settings shape: a list of categories, each on its own screen, saved on tap, with
     labels spoken before their choices.
   - The five-language resource layout, the loader with English fallback, applying a

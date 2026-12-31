@@ -19,6 +19,7 @@ public class TestState {
     public int remaining = 0;
     public int elapsed = 0;
     public boolean timerOn = true;
+    public boolean daily = false;
     public long endsAt = 0;      // wall clock when the test clock runs out
     public long startWall = 0;   // wall clock when this stretch of counting began
     public String[] ids = new String[0];
@@ -26,6 +27,29 @@ public class TestState {
     public boolean[] submitted = new boolean[0];
     public boolean[] marked = new boolean[0];
     public int[] seconds = new int[0];
+
+    /** A state from a list of ids the caller chose, used by the daily ten question test. */
+    public static TestState createFromIds(Bank bank, List<String> ids, int rate) {
+        TestState s = new TestState();
+        s.level = 1;
+        s.count = ids.size();
+        s.rate = rate;
+        s.timerOn = true;
+        s.daily = true;
+        s.ids = new String[ids.size()];
+        for (int i = 0; i < ids.size(); i++) s.ids[i] = ids.get(i);
+        s.chosen = new int[s.count];
+        Arrays.fill(s.chosen, -1);
+        s.submitted = new boolean[s.count];
+        s.marked = new boolean[s.count];
+        s.seconds = new int[s.count];
+        s.totalSeconds = (int) Math.round(s.count * rate * 6.0);
+        s.remaining = s.totalSeconds;
+        s.elapsed = 0;
+        s.endsAt = 0;
+        s.startWall = 0;
+        return s;
+    }
 
     public static TestState create(Bank bank, int level, int count, int rate, boolean timerOn, int orderMode) {
         TestState s = new TestState();
@@ -119,6 +143,7 @@ public class TestState {
             o.put("remaining", remaining);
             o.put("elapsed", elapsed);
             o.put("timerOn", timerOn);
+            o.put("daily", daily);
             o.put("endsAt", endsAt);
             o.put("startWall", startWall);
             JSONArray a = new JSONArray();
@@ -156,6 +181,7 @@ public class TestState {
             s.remaining = o.optInt("remaining", 0);
             s.elapsed = o.optInt("elapsed", 0);
             s.timerOn = o.optBoolean("timerOn", true);
+            s.daily = o.optBoolean("daily", false);
             s.endsAt = o.optLong("endsAt", 0);
             s.startWall = o.optLong("startWall", 0);
             JSONArray a = o.optJSONArray("ids");
