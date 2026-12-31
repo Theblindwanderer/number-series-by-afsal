@@ -95,7 +95,8 @@ public class MainActivity extends BaseActivity {
     private void openDaily() {
         if (!Bank.isLoaded()) return;
         TestState st = TestState.createFromIds(Bank.get(this),
-                DailyTest.pick(Bank.get(this), History.load(this), System.currentTimeMillis()), 10);
+                DailyTest.pick(Bank.get(this), History.load(this), System.currentTimeMillis(),
+                        prefs.dailyCompleted()), 10);
         prefs.saveTestState(st);
         startActivity(new Intent(this, TestActivity.class));
     }

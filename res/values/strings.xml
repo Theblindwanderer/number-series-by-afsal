@@ -292,7 +292,7 @@ Some phones pause apps that are in the background, which can stop a test clock. 
     <string name="daily_today_done">Today\'s 10-question test is done. The next one comes tomorrow.</string>
     <string name="daily_notif_title">Today\'s 10-question test</string>
     <string name="daily_notif_text">Ten questions in ten minutes. Tap to start.</string>
-    <string name="daily_weak_note">Five questions come from the pattern types you get wrong most often, and five are mixed.</string>
+    <string name="daily_weak_note">Some of these questions now come from the pattern types you get wrong most often, and the rest are mixed. The share grows as you do more tests.</string>
     <string name="change_time">Change time</string>
     <string name="setup_title">Before you start</string>
     <string name="setup_intro">This app can send you one notification a day with a ten question test. Nothing else is ever sent.</string>

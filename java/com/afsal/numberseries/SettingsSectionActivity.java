@@ -199,7 +199,9 @@ public class SettingsSectionActivity extends BaseActivity {
             @Override public void onClick(View v) { pickTime(); }
         });
 
-        if (Reminder.on(this)) {
+        // the note is only true once the weak share has actually started
+        if (Reminder.on(this) && DailyTest.weakSlots(prefs.dailyCompleted(),
+                DailyTest.attempts(History.load(this))) > 0) {
             Panel.body(this, container, getString(R.string.daily_weak_note));
         }
         if (!notificationsAllowed()) {

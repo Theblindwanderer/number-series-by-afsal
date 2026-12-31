@@ -76,18 +76,7 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void openBattery() {
-        try {
-            startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-        } catch (Exception e) {
-            try {
-                Intent i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                i.setData(android.net.Uri.parse("package:" + getPackageName()));
-                startActivity(i);
-            } catch (Exception ignored) {
-                android.widget.Toast.makeText(this, R.string.battery_no_settings,
-                        android.widget.Toast.LENGTH_LONG).show();
-            }
-        }
+        Battery.open(this);
     }
 
     @Override

@@ -1,6 +1,6 @@
 NUMBER SERIES BY AFSAL - BLUEPRINT
 ==================================
-A reusable specification of the app as built in version 1.15 (versionCode 17), written
+A reusable specification of the app as built in version 1.16 (versionCode 18), written
 for whoever builds the next app on the same pattern. It describes the design, not the
 history: read it as the rules a sibling app should follow, with a section at the end
 saying what carries over unchanged and what is specific to number series.
@@ -31,6 +31,12 @@ CHANGE RECORD
         session control. A daily ten question test with an inexact reminder at a chosen
         time, and a one time setup screen that explains the notification permission and the
         battery exemption for this phone's maker.
+  1.16  The daily test's weak share starts only after seven finished daily tests and then
+        grows with the evidence, counted by finished tests rather than calendar days (4.11
+        rewritten). The reminder survives a restart and an app update through a boot
+        receiver, and the battery row opens this app's own battery optimisation page (4.12).
+        The settings list gained its Daily test reminder and battery rows in this edition of
+        the text, which 1.15 had left out.
 
 
 1. WHAT THE APP IS
@@ -41,7 +47,8 @@ result is designed to be heard rather than seen, and to be operated with one fin
 swiping and double tapping.
 
 Who it is for: one person preparing for SSC, RRB, IBPS, SBI, LIC and UPSC exams, in
-English, Malayalam, Hindi or Tamil. The design assumes the screen is not looked at.
+English, Malayalam, Hindi, Tamil or Kannada. The design assumes the screen is not looked
+at.
 
 The promise on the home screen, in one line, is the subtitle under the app name:
 "Number series practice and tests for SSC, RRB and bank exams".
@@ -81,12 +88,14 @@ setting scales everything on every screen.
   What is on it: the heading Settings; one short paragraph saying that every choice in
   the app is in Settings and that each item opens its own screen; then, in order,
   Language settings, Test settings, Practice settings, Sound settings, Accessibility
-  settings; then Test history; then How to use, About the app, Feedback; then Back to
+  settings; then Test history; then Daily test reminder; then the battery row, "If the
+  reminder does not come, tap here"; then How to use, About the app, Feedback; then Back to
   menu.
   What each row does: the first five open one settings screen each. Test history opens
-  the history and progress screen (2.18). How to use opens the guide's index. About the
-  app opens the About screen. Feedback opens the feedback screen. Back to menu returns to
-  the home screen.
+  the history and progress screen (2.18). Daily test reminder opens that screen (2.21). The
+  battery row opens this app's own battery optimisation page (2.22), not the list of all
+  apps. How to use opens the guide's index. About the app opens the About screen. Feedback
+  opens the feedback screen. Back to menu returns to the home screen.
   What the screen reader says: the five settings rows are announced as their labels with
   no role word, so it hears "Language settings" and then "double tap to activate". The
   other rows are ordinary buttons and say "button". The reason for the difference is the
@@ -352,8 +361,13 @@ setting scales everything on every screen.
   day at the time below with a ten question test; a check box, Daily test reminder, off by
   default; the label Time with the time under it; the sentence that says when it comes, for
   example "It comes between 8:30 and 8:45 in the evening."; a Change time button; when it
-  is on, a line explaining the composition; when notifications are not allowed, a line
-  saying so and why it matters.
+  is on and the weak share has started, a line explaining the composition; when
+  notifications are not allowed, a line saying so and why it matters.
+  The composition line appears only once the weak share has actually begun, and says what
+  is true then: some of these questions now come from the pattern types he gets wrong most
+  often, the rest are mixed, and the share grows as he does more tests. Before that the
+  screen says nothing about composition, because for the first seven daily tests there is
+  nothing to say.
   Turning the check box on asks for the notification permission if it has not been granted,
   and only switches the reminder on once it is. Changing the time opens a time picker and
   reschedules at once.
@@ -364,7 +378,9 @@ setting scales everything on every screen.
   freedom from battery saving; the label "How to grant them on this phone"; instructions
   written for this phone's maker, one of Xiaomi and Redmi, Realme, Oppo, Vivo, Samsung,
   OnePlus or stock Android; the general rule; then Allow notifications, Battery settings for
-  this app, and Continue without reminders.
+  this app, and Continue without reminders. Battery settings for this app opens this
+  app's own battery optimisation page, with the allow dialog; the list of all apps is only
+  the fallback when a phone has no such page.
   Allow notifications raises the system permission dialog and, when it is granted, switches
   the daily reminder on. Continue without reminders leaves it off and the screen does not
   come back. The back key does the same. The screen is never a wall: everything about
@@ -508,13 +524,23 @@ Every setting is saved the moment it is chosen; there is no Save button anywhere
   Time rules do not change: both clocks count only time on screen.
 
 4.11 The daily ten question test
-  Composition: five questions drawn from the pattern types he gets wrong most often across
-  his stored history, five spread across all types. A type is only called weak when there
-  are at least twenty answered questions behind the history; with less than that, all ten
-  are mixed. No question appears twice.
+  Composition, in two stages. The first seven daily tests he finishes are ten questions
+  mixed across the whole syllabus, with no weak type weighting at all: the stored history
+  has no effect on them. From the eighth finished daily test on, the pattern types he gets
+  wrong most often take a share that grows one question at a time: one more weak question
+  per finished daily test and one more per forty answers behind the picture, whichever is
+  slower, and never more than five of the ten. The rest is spread across all types, one
+  from each type in turn, so the weak share cannot crowd the syllabus out.
+  A type is only called weak when it has at least twenty answered questions behind it and
+  at least one wrong answer. With nothing weak, all ten are mixed whatever the count. No
+  question appears twice.
+  Daily tests are counted as finished tests, not as calendar days since install, so a
+  missed day is not progress he did not make. The app decides the pace and the numbers
+  itself and never asks him about it.
   It runs as a normal test: ten questions, one minute each, countdown clock, mark for
   review, palette, result, report and wrong question practice. It saves a normal history
-  record, and finishing it marks today's daily test as done.
+  record, and finishing it marks today's daily test as done and adds one to the finished
+  count.
   Test series offers it as "Today's 10-question test" until it is done that day.
 
 4.12 The reminder, its timing and its wording
@@ -524,9 +550,17 @@ Every setting is saved the moment it is chosen; there is no Save button anywhere
   the part of the day the chosen time falls in.
   The parts of the day are morning 05:00 to 11:59, afternoon 12:00 to 16:59, evening 17:00
   to 23:59, night 00:00 to 04:59. Every half hour of the day was checked against them.
-  The alarm is re-armed whenever the app is opened, because a reboot clears it and the app
-  asks for no boot permission. The notification arrives every day whether or not a test was
-  taken that day.
+  The alarm is set again after the phone restarts, by a boot receiver that answers
+  BOOT_COMPLETED and, on the phones that send it instead, QUICKBOOT_POWERON; and after the
+  app is updated, by the same receiver answering MY_PACKAGE_REPLACED, because installing an
+  update clears pending alarms too. It is also re-armed whenever the app is opened. The
+  receiver is declared not exported, so only the system can send it those broadcasts, and
+  it does nothing but call the same schedule method the settings screen uses.
+  The notification arrives every day whether or not a test was taken that day.
+  The battery row and the setup screen's battery button open this app's own battery
+  optimisation page, ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS with this package, which
+  is why the app declares REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. The list of all apps is
+  tried when a phone has no such page, and a spoken sentence is the last fallback.
 
 4.13 Test history and the progress statement
   Every finished test, whether submitted, timed out or closed, saves one compact record:
@@ -650,7 +684,7 @@ These are rules for any sibling app, not preferences:
 7.2 Version numbers
   Package name: com.afsal.numberseries. Key alias: numberseries.
   versionCode increases by one on every release and is never reused: 1.8 was 10, 1.9 was
-  11, 1.10 was 12, 1.11 was 13, 1.12 was 14, 1.13 was 15, 1.14 was 16, 1.15 is 17.
+  11, 1.10 was 12, 1.11 was 13, 1.12 was 14, 1.13 was 15, 1.14 was 16, 1.15 was 17, 1.16 is 18.
   versionName is the number the user sees and follows major.minor.
   Both live in AndroidManifest.xml, and build.sh passes the same values to aapt2 link. The
   link flags do not override attributes already set in the manifest, so the two must be
@@ -673,8 +707,12 @@ These are rules for any sibling app, not preferences:
 
 7.5 What a future build must not forget
   - Bump versionCode and versionName in the manifest and in build.sh together.
-  - Keep the four string files in step: same names, same placeholders. A missing name
+  - Keep the five string files in step: same names, same placeholders. A missing name
     falls back to English, which is how an untranslated label would appear.
+  - Anything that re-arms the reminder goes through Reminder.schedule, including the boot
+    receiver; the time, the window and the notification live in one place.
+  - The battery path lives in Battery.open: this app's own page, then the system list, then
+    the spoken fallback. Do not put those intents back into the screens.
   - Never edit a bank file at runtime; format at display time.
   - Never show correctness during a test.
   - Compute the About numbers from the bank, never type them.
@@ -702,9 +740,12 @@ Copy as is, because none of it is about number series:
     and time instead of a score.
   - Saved sessions offered back: the Resume row on the home screen and the Continue or
     Start fresh question on the start screens, driven by the same two saved states.
-  - The daily reminder pattern: one inexact alarm, a window sentence in words rather than a
-    clock time alone, a first open screen that explains the permission and the battery
-    exemption for this phone's maker, and a way past it that never nags.
+  - The daily reminder pattern: one inexact alarm, re-armed after a restart and an update
+    and on every open, a window sentence in words rather than a clock time alone, a first
+    open screen that explains the permission and the battery exemption for this phone's
+    maker, and a way past it that never nags.
+  - The daily practice rule: hold the weighting back until there is evidence, then let its
+    share grow with the evidence and count progress by finished sessions rather than days.
   - The settings shape: a list of categories, each on its own screen, saved on tap, with
     labels spoken before their choices.
   - The five-language resource layout, the loader with English fallback, applying a

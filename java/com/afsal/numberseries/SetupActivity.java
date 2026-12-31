@@ -82,15 +82,7 @@ public class SetupActivity extends BaseActivity {
     }
 
     private void openBattery() {
-        try {
-            startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-        } catch (Exception e) {
-            try {
-                Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                i.setData(Uri.parse("package:" + getPackageName()));
-                startActivity(i);
-            } catch (Exception ignored) { }
-        }
+        Battery.open(this);
     }
 
     @Override

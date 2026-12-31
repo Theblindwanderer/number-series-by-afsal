@@ -26,6 +26,7 @@ public class Prefs {
     public static final String K_PRACTICE_STATE = "practice_state";
     public static final String K_SETUP_DONE = "setup_done";
     public static final String K_DAILY_DONE = "daily_done";
+    public static final String K_DAILY_COMPLETED = "daily_completed";
     public static final String K_PRACTICE_ORDER = "practice_order";
     public static final String K_TEST_ORDER = "test_order";
 
@@ -117,6 +118,12 @@ public class Prefs {
 
     public String dailyDone() { return sp.getString(K_DAILY_DONE, ""); }
     public void setDailyDone(String day) { sp.edit().putString(K_DAILY_DONE, day).commit(); }
+
+    /** How many daily tests he has finished, counted one by one and not by calendar days. */
+    public int dailyCompleted() { return sp.getInt(K_DAILY_COMPLETED, 0); }
+    public void bumpDailyCompleted() {
+        sp.edit().putInt(K_DAILY_COMPLETED, dailyCompleted() + 1).commit();
+    }
 
     public String testStateRaw() { return sp.getString(K_STATE, null); }
     public void saveTestState(TestState st) {
